@@ -1,0 +1,742 @@
+Scope all compact 37 modules plus entry point. 473 theorems.
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Checked OpenSquares 26.58
+
+Checked PrizeQuestions 2.75
+
+Checked Touching 4.3
+'OpenSquares.wall_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.same_question12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.same_question13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked Conventions 2.88
+'FourByFourQuestion.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.labels_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.no_target_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked SquareMoves 4.72
+Checked SquaredThirteen 29.59
+Checked Coordinates 4.06
+'FourByFourQuestion.integral_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.sameMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked StripCore 11.73
+Checked GroupLogic 1.98
+Checked StripIndex 10.39
+Checked GroupResult 5.66
+Checked VectorTest 7.47
+Checked RankBoard 10.31
+Checked GridCensus 8.48
+Checked Moves 3.38
+Checked Detector 2.11
+Checked Independent 8.31
+Checked PhysicalWalks 2.08
+Checked BoardGeometry 7.45
+Checked CellsRaw 3.48
+Checked LoopsAndCycles 2.55
+Checked IntegralClassification 8.19
+Checked CentreMap 8.91
+Checked FullCentres 12.53
+Checked WithCentres 3.19
+'FourByFourQuestion.square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.split_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.injective13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked Answers 3.38
+'FourByFourQuestion.integer_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.inclusion_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.rational_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.rational_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.mod_two_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.mod_two_answers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.integer_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked Readback 4.01
+'Readback.integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.rationals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Readback.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked GeometricAnswers 3.17
+'OpenSquares.integers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.rationals' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked SharpLength 5.86
+Checked EightSlides 3.25
+'FourByFourQuestion.no_shorter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.word_is_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.readWord' does not depend on any axioms
+'FourByFourQuestion.star_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.contracts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.kernel_of_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked SchedulesData 152.19
+Checked AllShapes 56.81
+Checked LowerData 206.7
+Checked Distances 11.53
+Checked ShortestPrograms 54.41
+Checked PrescribedStart 8.31
+'FourByFourQuestion.Starts.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.pathClass_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.attainable_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.distance_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.saving_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.every_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.to_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.worst_triples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.worst_case' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked StraightGap 3.55
+'FourByFourQuestion.Starts.gap_along_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.constant_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.interpolate_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.Starts.shortest_and_clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked CheckQuestions 2.58
+LEAN PASS seconds 708.86
+Rejected by type mismatch: exclude contact, widen the box, use degree two, allow repeated points, change coefficients, separate both axes, duplicate twelve, reverse the second answer
+Exporting 473 theorems.
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 03450fff84ff21962f55dd4159f3455b6a7a77b71ea3f3c2e30b3d28f840fae2 bytes 272944113
+declaration records {'meta': 1, 'inductive': 1017, 'def': 10003, 'thm': 28498, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 473
+OpenSquares.wall_test
+OpenSquares.pair_test
+OpenSquares.fits_iff
+OpenSquares.fits_eq
+OpenSquares.same_question12
+OpenSquares.same_question13
+FourByFourQuestion.labels_matter
+FourByFourQuestion.diagonal
+FourByFourQuestion.no_target_wall
+FourByFourQuestion.gaps
+FourByFourQuestion.recover_corner
+FourByFourQuestion.sameMap
+FourByFourQuestion.integral_obstruction
+FourByFourQuestion.square
+FourByFourQuestion.changeDomain
+FourByFourQuestion.iso12_value
+FourByFourQuestion.split_value
+FourByFourQuestion.onto13
+FourByFourQuestion.injective13
+FourByFourQuestion.integer_answers
+FourByFourQuestion.inclusion_maps
+FourByFourQuestion.rational_maps
+FourByFourQuestion.rational_answers
+FourByFourQuestion.mod_two_maps
+FourByFourQuestion.mod_two_answers
+FourByFourQuestion.integer_coordinates
+Readback.integers
+Readback.rationals
+Readback.binary
+OpenSquares.integers
+OpenSquares.rationals
+OpenSquares.binary
+FourByFourQuestion.readWord
+FourByFourQuestion.star_eq
+FourByFourQuestion.contracts
+FourByFourQuestion.kernel_of_inclusion
+FourByFourQuestion.no_shorter
+FourByFourQuestion.word_is_star
+FourByFourQuestion.Starts.run_iff
+FourByFourQuestion.Starts.pathClass_eq
+FourByFourQuestion.Starts.attainable_iff
+FourByFourQuestion.Starts.holes_eq
+FourByFourQuestion.Starts.distance_eq
+FourByFourQuestion.Starts.saving_eq
+FourByFourQuestion.Starts.formula_eq
+FourByFourQuestion.Starts.every_start
+FourByFourQuestion.Starts.to_eight
+FourByFourQuestion.Starts.worst_triples
+FourByFourQuestion.Starts.worst_case
+FourByFourQuestion.Starts.gap_along_chord
+FourByFourQuestion.Starts.constant_gap
+FourByFourQuestion.Starts.interpolate_solver
+FourByFourQuestion.Starts.shortest_and_clear
+FourByFour.CrossWord.legal
+FourByFour.CrossWord.size
+FourByFour.CrossWord.holes
+FourByFour.CrossWord.winding
+FourByFour.CrossWord.turns_zero
+FourByFour.CrossWord.pulled
+FourByFour.CrossWord.negative
+FourByFour.CrossWord.blocked
+LabelledSquare.Hex.Chordless.stripe
+LabelledSquare.Hex.Chordless.opposite
+LabelledSquare.Hex.Chordless.corners
+LabelledSquare.Hex.Chordless.changes
+LabelledSquare.Hex.conflict
+LabelledSquare.Hex.either_corner
+LabelledSquare.Hex.fill
+LabelledSquare.Hex.hexagon
+LabelledSquare.Hex.short
+LabelledSquare.Eight.separated
+LabelledSquare.Eight.points_contract
+LabelledSquare.Eight.all_times
+LabelledSquare.Eight.winding_zero
+LabelledSquare.Eight.lives
+LabelledSquare.Eight.nonzero
+LabelledSquare.Eight.dies
+LabelledSquare.Eight.same_class
+LabelledSquare.Eight.classification
+LabelledSquare.Shortest.walk
+LabelledSquare.Shortest.short_sum
+LabelledSquare.Shortest.short_grid
+LabelledSquare.Shortest.vanishes
+LabelledSquare.Shortest.eight_is_least
+LabelledSquare.Shortest.least
+LabelledSquare.Shortest.pair12
+LabelledSquare.Shortest.pair13
+FourByFour.Signed.unsigned
+FourByFour.Signed.fibre
+FourByFour.Signed.doubled
+FourByFour.Signed.Signs.localSigns
+FourByFour.Signed.Signs.unsigned
+FourByFour.Signed.Signs.bound
+FourByFour.Signed.bound_words
+FourByFour.Signed.Data.finish
+FourByFour.Signed.Data.laws
+FourByFour.Signed.Data.generates
+FourByFour.Signed.Data.bound
+FourByFour.Words.Splice.extract
+FourByFour.Words.Splice.certify_sound
+FourByFour.Nine.second_corner
+FourByFour.Nine.transported
+FourByFour.Nine.nine_bound
+FourByFour.Book.Trace.apart
+FourByFour.Book.Trace.nested
+FourByFour.Book.Trace.interleaved
+FourByFour.Book.template_sound
+FourByFour.Book.record12
+FourByFour.Book.record13
+FourByFour.Census.Directory.sound
+FourByFour.Census.directories
+FourByFour.Census.forward
+FourByFour.Circuit.both
+FourByFour.Circuit.all_ready
+FourByFour.basis
+LabelledSquare.FieldCase.two_field
+LabelledSquare.FieldCase.dimensions
+LabelledSquare.FieldCase.loses_one
+LabelledSquare.FieldCase.pure13
+LabelledSquare.FieldCase.scalar_single
+LabelledSquare.FieldCase.actual_smul
+LabelledSquare.AnyGroup.twelve_iso
+LabelledSquare.AnyGroup.mark_coordinates
+LabelledSquare.AnyGroup.commute13
+LabelledSquare.AnyGroup.commute12
+LabelledSquare.Coefficients.reduce_one
+LabelledSquare.AnyGroup.surjective13
+LabelledSquare.AnyGroup.mark_zero
+LabelledSquare.AnyGroup.full_result
+LabelledSquare.AnyGroup.kernel
+LabelledSquare.AnyGroup.lifted_fixed
+LabelledSquare.AnyGroup.equivariant
+LabelledSquare.AnyGroup.characteristic_two
+LabelledSquare.AnyGroup.rationals
+LabelledSquare.AnyGroup.half_field
+LabelledSquare.AnyGroup.thirteen_iso
+LabelledSquare.AnyGroup.centre_maps
+LabelledSquare.AnyGroup.injective13_iff
+LabelledSquare.AnyGroup.bijective12
+LabelledSquare.AnyGroup.mark_value
+LabelledSquare.Coefficients.natural_mixed
+LabelledSquare.Coefficients.natural_free
+LabelledSquare.Coefficients.divisible
+LabelledSquare.Coefficients.comparison_naturality
+LabelledSquare.Coefficients.ext_value
+LabelledSquare.Coefficients.universal
+LabelledSquare.Coefficients.ext_H
+LabelledSquare.Coefficients.read_natural
+LabelledSquare.Coefficients.cut
+LabelledSquare.Coefficients.weigh_nat
+LabelledSquare.Coefficients.by_scalars
+LabelledSquare.Rename.equivariance
+LabelledSquare.Rename.point_action
+LabelledSquare.Rename.fixed_class
+LabelledSquare.Rename.invariant_bit
+LabelledSquare.Rename.natural_winding
+LabelledSquare.Rename.symmetry
+LabelledSquare.Rename.no_shear
+LabelledSquare.Rename.parity_circle
+LabelledSquare.Rename.with_squares
+LabelledSquare.Rename.interchange
+LabelledSquare.Statement.centre_classification
+LabelledSquare.Statement.exact_thirteen
+LabelledSquare.Statement.identifies
+LabelledSquare.Statement.normal13
+LabelledSquare.Statement.normal12
+LabelledSquare.Statement.positive_twelve
+LabelledSquare.Projection.full13
+LabelledSquare.Projection.full12
+LabelledSquare.Projection.inject13
+LabelledSquare.Projection.inject12
+LabelledSquare.Crossing.complete
+LabelledSquare.Crossing.upper
+LabelledSquare.Crossing.span
+LabelledSquare.Crossing.primitive
+LabelledSquare.Crossing.regularSegment
+LabelledSquare.Crossing.resolved
+LabelledSquare.Crossing.sweep
+LabelledSquare.Crossing.Adj.fewer
+LabelledSquare.Crossing.pick
+LabelledSquare.Crossing.single_zero
+LabelledSquare.Crossing.retag
+LabelledSquare.Crossing.transport
+LabelledSquare.Crossing.reverse
+LabelledSquare.Crossing.prism
+LabelledSquare.Crossing.flat
+LabelledSquare.Crossing.across
+LabelledSquare.Projection.kernel13
+LabelledSquare.Projection.mono12
+LabelledSquare.Projection.recover13
+LabelledSquare.Projection.recover12
+LabelledSquare.Projection.winding_loop
+LabelledSquare.Angles.Sensor.additive
+LabelledSquare.Character.evaluates
+LabelledSquare.Classification.integral_classification
+LabelledSquare.Statement.order_two_kernel
+LabelledSquare.Realize.right_inverse
+LabelledSquare.Realize.left_inverse
+LabelledSquare.Realize.coboundary
+LabelledSquare.Realize.any_path
+LabelledSquare.Realize.respects
+LabelledSquare.Realize.path_count
+LabelledSquare.Reading.evaluates
+LabelledSquare.Hull.price_square
+LabelledSquare.Hull.short
+LabelledSquare.Box.quad
+LabelledSquare.Chain.square
+LabelledSquare.Statement.negative_thirteen
+LabelledSquare.Statement.genuine_kernel
+LabelledSquare.Statement.nonzero
+LabelledSquare.Statement.vanishes
+LabelledSquare.Statement.formula
+LabelledSquare.Thirteen.not_iso
+LabelledSquare.Thirteen.not_mono
+LabelledSquare.Thirteen.singular_nonzero
+LabelledSquare.Thirteen.grid_nonzero
+LabelledSquare.Thirteen.project_cycle
+LabelledSquare.Thirteen.points_contract
+LabelledSquare.Thirteen.witness
+LabelledSquare.Thirteen.all_orders
+LabelledSquare.Thirteen.value_witness
+LabelledSquare.Motion.real_count
+LabelledSquare.Singular.nontrivial
+LabelledSquare.Measurement.walk_total
+LabelledSquare.Corners.triangle
+LabelledSquare.Dyadic.square
+LabelledSquare.Winding.invariant
+FourByFour.Spin.obstruction
+LabelledSquare.actual
+LabelledSquare.reduce_to_grid
+LabelledSquare.inclusion_H1
+FourByFour.discrete_result
+FourByFour.Motion.board_result
+FourByFour.Census.realize
+FourByFour.Census.equivalence
+FourByFour.Motion.winding
+FourByFour.two_classes
+FourByFour.Book.twoOrders
+FourByFour.Book.More.signInvariant
+FourByFour.Book.rotate
+FourByFour.Book.More.certificate
+FourByFour.Motion.onto
+FourByFour.Motion.twice_only
+FourByFour.Book.Catalogue.unique
+FourByFour.Book.Ab.unique
+FourByFour.Compression.Weights.snakeLoop
+FourByFour.Compression.raw_universal
+FourByFour.Compression.unranked
+FourByFour.Compression.bothDown
+FourByFour.Compression.makePair
+FourByFour.Compression.allRect
+FourByFour.Compression.grid_face
+FourByFour.Compression.physicalLocal
+FourByFour.Compression.fromMoves
+FourByFour.Compression.grid_universal
+FourByFour.Compression.all_grid_tests
+FourByFour.Compression.Deform.endpoint
+FourByFour.Compression.Deform.stable
+FourByFour.Compression.Origin.based
+FourByFour.Compression.Abel.endpoint
+FourByFour.Compression.Origin.exact_edits
+FourByFour.Compression.Origin.total
+FourByFour.Compression.Origin.grid12
+FourByFour.Compression.Origin.grid13
+FourByFour.Compression.Origin.count12
+FourByFour.Compression.Origin.count13
+FourByFour.Compression.precise_order
+FourByFour.Compression.grid_homology
+FourByFour.Compression.labelled_connected
+FourByFour.Compression.Origin.loops_iff
+FourByFour.Compression.Origin.representCycle
+FourByFour.Compression.Origin.flux_complete
+FourByFour.Compression.Cells.cyclesAbelian
+FourByFour.Compression.Cells.balance_test
+FourByFour.Compression.Cells.chain_order
+FourByFour.Compression.Cells.cellular_result
+FourByFour.Compression.Cells.same_cycle
+LabelledSquare.Statement.no_embedding_thirteen
+LabelledSquare.Statement.ordered_answers
+FourByFour.Schedule.tokens
+FourByFour.Schedule.name_inj
+FourByFour.Schedule.follows
+FourByFour.Schedule.abstract_moves
+FourByFour.Schedule.individual
+FourByFour.Schedule.balance
+FourByFour.Schedule.paid
+FourByFour.Schedule.leaves
+FourByFour.Schedule.incarnate
+FourByFour.Schedule.shorten
+FourByFour.Schedule.Essential.cyclic
+FourByFour.Schedule.Essential.clear
+FourByFour.Schedule.tree_all
+FourByFour.Schedule.cover
+FourByFour.Schedule.pattern_test
+FourByFour.Schedule.alternatives
+FourByFour.Schedule.only_if
+FourByFour.Schedule.records_fee
+FourByFour.Schedule.records_nonzero
+FourByFour.Schedule.silent_zero
+FourByFour.Schedule.KernelWord.rot
+FourByFour.Schedule.KernelWord.rev
+FourByFour.Schedule.audit_all
+FourByFour.Schedule.enough
+FourByFour.Schedule.positions_iff
+FourByFour.Schedule.cross_iff
+FourByFour.Schedule.exact_shape
+FourByFour.Schedule.occupancy
+FourByFour.Schedule.missing
+FourByFour.Schedule.reassigned
+FourByFour.Schedule.at_board
+FourByFour.Schedule.any_labels
+FourByFour.Schedule.total_triples
+FourByFour.Schedule.holes_count
+FourByFour.Schedule.triple_is_real
+FourByFour.Schedule.total_words
+FourByFour.Schedule.match_board
+FourByFour.Schedule.table
+FourByFour.Schedule.by_board
+FourByFour.Schedule.histogram
+FourByFour.Schedule.monotonicity
+FourByFour.Schedule.lined_up
+FourByFour.Schedule.all_contract
+FourByFour.Schedule.hits_iff
+FourByFour.Schedule.hits_transfer
+FourByFour.Schedule.exists_eight
+FourByFour.Schedule.transport_class
+FourByFour.Schedule.detour
+FourByFour.Schedule.lower_even
+FourByFour.Schedule.outside_ten
+FourByFour.Schedule.travel
+FourByFour.Schedule.along_vacancies
+FourByFour.Schedule.check12
+FourByFour.Schedule.sixteen
+FourByFour.Schedule.ready
+FourByFour.Schedule.double_passage
+FourByFour.Schedule.correct
+FourByFour.Schedule.plan_census
+FourByFour.Schedule.all_boards
+FourByFour.Schedule.exact_first_two
+FourByFour.Schedule.bound_profile
+FourByFour.Schedule.up_to_eighteen
+LabelledSquare.Chamber.linear_safe
+LabelledSquare.Chamber.linear_joint
+FourByFour.Schedule.site16
+FourByFour.Schedule.invSite
+FourByFour.Schedule.gridAction
+FourByFour.Schedule.all_climbs
+FourByFour.Schedule.site_inj
+FourByFour.Schedule.edge_image
+FourByFour.Schedule.moving
+FourByFour.Schedule.transport_run
+FourByFour.Schedule.gaps_image
+FourByFour.Schedule.seats_image
+FourByFour.Schedule.invol_p
+FourByFour.Schedule.image_tiles
+FourByFour.Schedule.invol_s
+FourByFour.Schedule.unique_double
+FourByFour.Schedule.fixes
+FourByFour.Schedule.isoPath
+FourByFour.Schedule.image_closed
+FourByFour.Schedule.mapped_class
+FourByFour.Schedule.isometric
+FourByFour.Schedule.compositions
+FourByFour.Schedule.ascend
+FourByFour.Schedule.climb_census
+FourByFour.Schedule.sharp_of_nine
+FourByFour.Schedule.nine_iff
+FourByFour.Schedule.which_nine
+FourByFour.Schedule.test_one_order
+FourByFour.Schedule.least_at
+FourByFour.Schedule.starts_iff
+FourByFour.Schedule.census_eq
+FourByFour.Schedule.distribution
+FourByFour.Schedule.worst
+FourByFour.Schedule.corners_only
+FourByFour.Schedule.side_cases
+FourByFour.Schedule.side_info
+FourByFour.Schedule.closed_formula
+FourByFour.Schedule.side_saving
+FourByFour.Fence.index_data
+FourByFour.Fence.recovers
+FourByFour.Fence.oneBit
+FourByFour.Fence.selected
+FourByFour.Fence.step_included
+FourByFour.Fence.masks
+FourByFour.Fence.all_open
+FourByFour.Fence.update_open
+FourByFour.Fence.window
+FourByFour.Fence.update_bit
+FourByFour.Fence.joint_digits
+FourByFour.Fence.begin_at
+FourByFour.Fence.next_tags
+FourByFour.Fence.end_code
+FourByFour.Fence.complete
+FourByFour.Fence.choose_best
+FourByFour.Fence.Best.tail
+FourByFour.Fence.exchange
+FourByFour.Fence.bubble
+FourByFour.Fence.blocked
+FourByFour.Fence.flip
+FourByFour.Fence.skip_back
+FourByFour.Fence.best_normal
+FourByFour.Fence.halve
+FourByFour.Fence.bisect
+FourByFour.Fence.obstruction_pair
+FourByFour.Fence.Tight.noDeletion
+FourByFour.Fence.extract
+FourByFour.Fence.across
+FourByFour.Fence.Tight.noShared
+FourByFour.Fence.distinct_pair
+FourByFour.Fence.Bad.grid
+FourByFour.Fence.Bad.fee
+FourByFour.Fence.marker_commutes
+FourByFour.Fence.Bad.negative
+FourByFour.Fence.Bad.not_neutral
+FourByFour.Fence.delete_pair
+FourByFour.Fence.Marked.cut
+FourByFour.Fence.Bad.rev
+FourByFour.Fence.Marked.flip
+FourByFour.Fence.Marked.roll
+FourByFour.Fence.Marked.prune
+FourByFour.Fence.Marked.thin
+FourByFour.Fence.Marked.act
+FourByFour.Fence.Bad.zero
+FourByFour.Fence.Reason.valid
+FourByFour.Fence.one_valid
+FourByFour.Fence.opposite_loop
+FourByFour.Fence.paired
+FourByFour.Fence.sheet_excludes
+FourByFour.Fence.lower
+FourByFour.Fence.traverse_all
+FourByFour.Fence.join_front
+FourByFour.Fence.models_pass
+FourByFour.Fence.bound0
+FourByFour.Fence.bound1
+FourByFour.Fence.bound2
+FourByFour.Fence.bound3
+FourByFour.Fence.bound4
+FourByFour.Fence.bound5
+FourByFour.Fence.bound6
+FourByFour.Fence.bound7
+FourByFour.Fence.bound8
+FourByFour.Fence.all_nine
+FourByFour.Schedule.hop
+FourByFour.Schedule.adjust
+FourByFour.Schedule.row_hop
+FourByFour.Schedule.path_cost
+FourByFour.Schedule.cross_zero
+FourByFour.Schedule.access_lower
+FourByFour.Schedule.side_paths
+FourByFour.Schedule.menu_lengths
+FourByFour.Schedule.main_paths
+FourByFour.Schedule.access_upper
+FourByFour.Schedule.access_distance
+FourByFour.Schedule.every_turn
+FourByFour.Schedule.aligned_all
+FourByFour.Schedule.identity_transfer
+FourByFour.Schedule.realizes_end
+FourByFour.Schedule.realizes_plan
+FourByFour.Schedule.solver_domain
+FourByFour.Schedule.solver_spec
+FourByFour.Schedule.within_one
+FourByFour.Schedule.by_axis
+FourByFour.Schedule.fixed_side
+FourByFour.Schedule.all_pairs
+FourByFour.Schedule.preserves_pairs
+FourByFour.Schedule.optimal_linear
+FourByFour.Schedule.local_track
+FourByFour.Schedule.unit_bound
+FourByFour.Schedule.first_peak
+FourByFour.Schedule.first_slide
+FourByFour.Schedule.optimal_size
+FourByFour.Schedule.all_guarantees
+[anonymous]:thmDecl FourByFour.Book.matches13._proof_1_1: lean4lean took 1606
+[anonymous]:thmDecl FourByFour.Full.Squares.topSq._proof_1_1: lean4lean took 2721
+[anonymous]:thmDecl FourByFour.Full.Squares.bottomSq._proof_1_1: lean4lean took 3869
+[anonymous]:thmDecl FourByFour.Shadow.certified._proof_1_1: lean4lean took 2632
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_1: lean4lean took 1075
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_2: lean4lean took 1116
+[anonymous]:thmDecl FourByFour.Nine.cancels._proof_1_1: lean4lean took 1900
+[anonymous]:thmDecl FourByFour.Book.matches12._proof_1_1: lean4lean took 3088
+[anonymous]:thmDecl FourByFour.Motion.pair_test._proof_1_1: lean4lean took 1114
+[anonymous]:thmDecl FourByFour.Book.Dozen.represented._proof_1_1: lean4lean took 1081
+[anonymous]:thmDecl FourByFour.Census.from1._proof_1_1: lean4lean took 1356
+[anonymous]:thmDecl FourByFour.Census.match13._proof_1_1: lean4lean took 2688
+[anonymous]:thmDecl FourByFour.Assembly.Result.distinctPairs._proof_1_1: lean4lean took 1173
+[anonymous]:thmDecl FourByFour.Strip.distinctPairs._proof_1_1: lean4lean took 1105
+[anonymous]:thmDecl FourByFour.Fence.R8.portion23._proof_1_1: lean4lean took 6050
+[anonymous]:thmDecl FourByFour.Fence.R6.portion46._proof_1_1: lean4lean took 3073
+[anonymous]:thmDecl FourByFour.Fence.R5.stops._proof_1_1: lean4lean took 4661
+[anonymous]:thmDecl FourByFour.Schedule.vertical._proof_1_1: lean4lean took 5209
+[anonymous]:thmDecl FourByFour.Fence.R6.buckets._proof_1_1: lean4lean took 4575
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked3._proof_1_1: lean4lean took 2230
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked9._proof_1_1: lean4lean took 2236
+[anonymous]:thmDecl FourByFour.Fence.R6.portion38._proof_1_1: lean4lean took 3799
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu5._proof_1_1: lean4lean took 1093
+[anonymous]:thmDecl FourByFour.Fence.R6.portion31._proof_1_1: lean4lean took 2249
+[anonymous]:thmDecl FourByFourQuestion.Starts.saving_eq._proof_1_1: lean4lean took 2528
+[anonymous]:thmDecl FourByFour.Fence.R6.portion70._proof_1_1: lean4lean took 2183
+[anonymous]:thmDecl FourByFour.Schedule.node012345._proof_1_1: lean4lean took 3548
+[anonymous]:thmDecl FourByFour.Schedule.side_cases._proof_1_1: lean4lean took 3294
+[anonymous]:thmDecl FourByFour.Fence.R8.portion13._proof_1_1: lean4lean took 2237
+[anonymous]:thmDecl FourByFour.Schedule.node010305._proof_1_1: lean4lean took 10954
+[anonymous]:thmDecl FourByFour.Schedule.node012145._proof_1_1: lean4lean took 3319
+[anonymous]:thmDecl FourByFour.Schedule.four0._proof_1_1: lean4lean took 6513
+[anonymous]:thmDecl FourByFour.Schedule.hop._proof_1_2: lean4lean took 2867
+[anonymous]:thmDecl FourByFour.Schedule.node012141._proof_1_1: lean4lean took 3146
+[anonymous]:thmDecl FourByFour.Fence.R3.portion15._proof_1_1: lean4lean took 1604
+[anonymous]:thmDecl FourByFour.Fence.sample5._proof_1_1: lean4lean took 1769
+[anonymous]:thmDecl FourByFour.Fence.sample0._proof_1_1: lean4lean took 1621
+[anonymous]:thmDecl FourByFour.Fence.sample4._proof_1_1: lean4lean took 4188
+[anonymous]:thmDecl FourByFour.Fence.sample6._proof_1_1: lean4lean took 4040
+[anonymous]:thmDecl FourByFour.Schedule.arms_test._proof_1_1: lean4lean took 3116
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked1._proof_1_1: lean4lean took 2998
+[anonymous]:thmDecl FourByFour.Schedule.four8._proof_1_1: lean4lean took 12778
+[anonymous]:thmDecl FourByFour.Schedule.aligned2._proof_1_1: lean4lean took 7666
+[anonymous]:thmDecl FourByFour.Fence.R8.portion5._proof_1_1: lean4lean took 2738
+[anonymous]:thmDecl FourByFour.Fence.masks._proof_1_1: lean4lean took 3470
+[anonymous]:thmDecl FourByFour.Schedule.node010343._proof_1_1: lean4lean took 14147
+[anonymous]:thmDecl FourByFour.Schedule.node010341._proof_1_1: lean4lean took 11805
+[anonymous]:thmDecl FourByFour.Schedule.node010345._proof_1_1: lean4lean took 12930
+[anonymous]:thmDecl FourByFour.Schedule.node010301._proof_1_1: lean4lean took 7273
+[anonymous]:thmDecl FourByFour.Schedule.node012325._proof_1_1: lean4lean took 8508
+[anonymous]:thmDecl FourByFour.Schedule.node012343._proof_1_1: lean4lean took 4259
+[anonymous]:thmDecl FourByFour.Schedule.node012341._proof_1_1: lean4lean took 4404
+[anonymous]:thmDecl FourByFour.Schedule.node012305._proof_1_1: lean4lean took 8295
+[anonymous]:thmDecl FourByFour.Schedule.node012321._proof_1_1: lean4lean took 13551
+[anonymous]:thmDecl FourByFour.Schedule.node012303._proof_1_1: lean4lean took 18359
+[anonymous]:thmDecl FourByFour.Schedule.node012125._proof_1_1: lean4lean took 14266
+[anonymous]:thmDecl FourByFour.Schedule.node012105._proof_1_1: lean4lean took 8372
+[anonymous]:thmDecl FourByFour.Schedule.node012101._proof_1_1: lean4lean took 8113
+[anonymous]:thmDecl FourByFour.Schedule.audit_all._proof_1_1: lean4lean took 10159
+[anonymous]:thmDecl FourByFour.Schedule.faces_test._proof_1_1: lean4lean took 5032
+[anonymous]:thmDecl FourByFour.Schedule.three._proof_1_1: lean4lean took 3488
+[anonymous]:thmDecl FourByFour.Schedule.no_missing._proof_1_1: lean4lean took 4788
+[anonymous]:thmDecl FourByFour.Schedule.into_positions._proof_1_1: lean4lean took 3845
+[anonymous]:thmDecl FourByFour.Schedule.from_positions._proof_1_1: lean4lean took 3081
+[anonymous]:thmDecl FourByFour.Schedule.two_test._proof_1_1: lean4lean took 1901
+[anonymous]:thmDecl FourByFour.Schedule.four_test._proof_1_1: lean4lean took 2947
+[anonymous]:thmDecl FourByFour.Fence.R6.portion13._proof_1_1: lean4lean took 1241
+[anonymous]:thmDecl FourByFour.Fence.R6.portion9._proof_1_1: lean4lean took 2537
+[anonymous]:thmDecl FourByFour.Fence.R6.portion74._proof_1_1: lean4lean took 1991
+[anonymous]:thmDecl FourByFour.Fence.R6.portion66._proof_1_1: lean4lean took 1574
+[anonymous]:thmDecl FourByFour.Fence.R6.portion68._proof_1_1: lean4lean took 2292
+[anonymous]:thmDecl FourByFour.Fence.R6.portion19._proof_1_1: lean4lean took 2645
+[anonymous]:thmDecl FourByFour.Fence.R6.portion47._proof_1_1: lean4lean took 1100
+[anonymous]:thmDecl FourByFour.Fence.R6.portion48._proof_1_1: lean4lean took 1741
+[anonymous]:thmDecl FourByFour.Fence.R6.portion40._proof_1_1: lean4lean took 1298
+[anonymous]:thmDecl FourByFour.Fence.R6.portion72._proof_1_1: lean4lean took 1359
+[anonymous]:thmDecl FourByFour.Fence.R6.portion50._proof_1_1: lean4lean took 1076
+[anonymous]:thmDecl FourByFour.Fence.R6.portion44._proof_1_1: lean4lean took 2064
+[anonymous]:thmDecl FourByFour.Fence.R6.portion77._proof_1_1: lean4lean took 1535
+[anonymous]:thmDecl FourByFour.Fence.R6.portion54._proof_1_1: lean4lean took 1164
+[anonymous]:thmDecl FourByFour.Fence.R6.portion8._proof_1_1: lean4lean took 3387
+[anonymous]:thmDecl FourByFour.Fence.R6.portion32._proof_1_1: lean4lean took 5109
+[anonymous]:thmDecl FourByFour.Fence.R6.portion37._proof_1_1: lean4lean took 1953
+[anonymous]:thmDecl FourByFour.Fence.R6.portion21._proof_1_1: lean4lean took 2303
+[anonymous]:thmDecl FourByFour.Schedule.computed._proof_1_1: lean4lean took 3911
+[anonymous]:thmDecl FourByFour.Schedule.every_turn._proof_1_1: lean4lean took 1184
+[anonymous]:thmDecl FourByFour.Fence.R3.portion14._proof_1_1: lean4lean took 3970
+[anonymous]:thmDecl FourByFour.Fence.R7.portion5._proof_1_1: lean4lean took 2151
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked5._proof_1_1: lean4lean took 2329
+[anonymous]:thmDecl FourByFour.Schedule.four4._proof_1_1: lean4lean took 9526
+[anonymous]:thmDecl FourByFour.Schedule.four12._proof_1_1: lean4lean took 17104
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu0._proof_1_1: lean4lean took 1709
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu1._proof_1_1: lean4lean took 2670
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu3._proof_1_1: lean4lean took 2566
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu7._proof_1_1: lean4lean took 1821
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu2._proof_1_1: lean4lean took 1409
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu9._proof_1_1: lean4lean took 1426
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu4._proof_1_1: lean4lean took 1750
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu6._proof_1_1: lean4lean took 2079
+[anonymous]:thmDecl FourByFour.Schedule.verifyMenu8._proof_1_1: lean4lean took 1829
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked6._proof_1_1: lean4lean took 2210
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked4._proof_1_1: lean4lean took 2265
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked0._proof_1_1: lean4lean took 2947
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked7._proof_1_1: lean4lean took 1852
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked8._proof_1_1: lean4lean took 2037
+[anonymous]:thmDecl FourByFour.Schedule.ascChecked2._proof_1_1: lean4lean took 1967
+[anonymous]:thmDecl FourByFour.Fence.R1.stops._proof_1_1: lean4lean took 1787
+[anonymous]:thmDecl FourByFour.Fence.R7.portion10._proof_1_1: lean4lean took 1813
+[anonymous]:thmDecl FourByFour.Fence.R7.portion4._proof_1_1: lean4lean took 3044
+[anonymous]:thmDecl FourByFour.Fence.R7.portion25._proof_1_1: lean4lean took 1002
+[anonymous]:thmDecl FourByFour.Fence.R7.portion18._proof_1_1: lean4lean took 1775
+[anonymous]:thmDecl FourByFour.Fence.R7.portion20._proof_1_1: lean4lean took 4554
+[anonymous]:thmDecl FourByFour.Fence.R7.portion21._proof_1_1: lean4lean took 3032
+[anonymous]:thmDecl FourByFour.Fence.R7.portion19._proof_1_1: lean4lean took 2949
+[anonymous]:thmDecl FourByFour.Fence.R7.portion15._proof_1_1: lean4lean took 1556
+[anonymous]:thmDecl FourByFour.Fence.R7.portion30._proof_1_1: lean4lean took 3313
+[anonymous]:thmDecl FourByFour.Fence.R7.portion29._proof_1_1: lean4lean took 3912
+[anonymous]:thmDecl FourByFour.Fence.R7.portion31._proof_1_1: lean4lean took 3171
+[anonymous]:thmDecl FourByFour.Fence.R7.buckets._proof_1_1: lean4lean took 2791
+[anonymous]:thmDecl FourByFour.Fence.R3.portion6._proof_1_1: lean4lean took 1096
+[anonymous]:thmDecl FourByFour.Fence.R3.portion19._proof_1_1: lean4lean took 1652
+[anonymous]:thmDecl FourByFour.Fence.R3.portion7._proof_1_1: lean4lean took 2778
+[anonymous]:thmDecl FourByFour.Fence.R3.portion18._proof_1_1: lean4lean took 1457
+[anonymous]:thmDecl FourByFour.Fence.R3.portion8._proof_1_1: lean4lean took 1180
+[anonymous]:thmDecl FourByFour.Fence.R3.portion9._proof_1_1: lean4lean took 2088
+[anonymous]:thmDecl FourByFour.Fence.R3.portion13._proof_1_1: lean4lean took 1102
+[anonymous]:thmDecl FourByFour.Fence.R3.portion21._proof_1_1: lean4lean took 2951
+[anonymous]:thmDecl FourByFour.Fence.R4.stops._proof_1_1: lean4lean took 3023
+[anonymous]:thmDecl FourByFour.Fence.R0.stops._proof_1_1: lean4lean took 1730
+[anonymous]:thmDecl FourByFour.Fence.R2.stops._proof_1_1: lean4lean took 1661
+[anonymous]:thmDecl FourByFour.Fence.R8.buckets._proof_1_1: lean4lean took 2252
+[anonymous]:thmDecl FourByFour.Fence.R8.portion35._proof_1_1: lean4lean took 3596
+[anonymous]:thmDecl FourByFour.Fence.R8.portion6._proof_1_1: lean4lean took 1043
+[anonymous]:thmDecl FourByFour.Fence.R8.portion28._proof_1_1: lean4lean took 1275
+[anonymous]:thmDecl FourByFour.Fence.R8.portion19._proof_1_1: lean4lean took 1863
+[anonymous]:thmDecl FourByFour.Fence.R8.portion25._proof_1_1: lean4lean took 4465
+[anonymous]:thmDecl FourByFour.Fence.R8.portion36._proof_1_1: lean4lean took 1003
+[anonymous]:thmDecl FourByFour.Fence.R8.portion21._proof_1_1: lean4lean took 1637
+[anonymous]:thmDecl FourByFour.Fence.R8.portion34._proof_1_1: lean4lean took 1345
+[anonymous]:thmDecl FourByFour.Fence.R8.portion33._proof_1_1: lean4lean took 3217
+[anonymous]:thmDecl FourByFour.Fence.R8.portion37._proof_1_1: lean4lean took 2963
+[anonymous]:thmDecl FourByFour.Fence.R8.portion4._proof_1_1: lean4lean took 2506
+[anonymous]:thmDecl FourByFour.Schedule.aligned4._proof_1_1: lean4lean took 5654
+[anonymous]:thmDecl FourByFour.Schedule.menu_lengths._proof_1_1: lean4lean took 4579
+[anonymous]:thmDecl FourByFourQuestion.Starts.distance_eq._proof_1_1: lean4lean took 2006
+[anonymous]:thmDecl FourByFour.Schedule.aligned6._proof_1_1: lean4lean took 7627
+[anonymous]:thmDecl FourByFour.Schedule.aligned3._proof_1_1: lean4lean took 6478
+[anonymous]:thmDecl FourByFour.Schedule.aligned7._proof_1_1: lean4lean took 5653
+[anonymous]:thmDecl FourByFour.Schedule.aligned1._proof_1_1: lean4lean took 5854
+[anonymous]:thmDecl FourByFour.Schedule.aligned5._proof_1_1: lean4lean took 6364
+[anonymous]:thmDecl FourByFour.Schedule.aligned8._proof_1_1: lean4lean took 9685
+[anonymous]:thmDecl FourByFour.Schedule.aligned9._proof_1_1: lean4lean took 10215
+[anonymous]:thmDecl FourByFour.Schedule.aligned0._proof_1_1: lean4lean took 5949
+[anonymous]:thmDecl FourByFour.Schedule.corners_only._proof_1_1: lean4lean took 5524
+[anonymous]:thmDecl FourByFour.Schedule.unique_stars._proof_1_1: lean4lean took 4281
+[anonymous]:thmDecl FourByFour.Schedule.horizontal._proof_1_1: lean4lean took 4142
+[anonymous]:thmDecl FourByFour.Schedule.unique._proof_1_1: lean4lean took 4821
+checked 39524 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 1557.78

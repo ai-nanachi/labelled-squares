@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; form-action 'none'; base-uri 'none'">
+<title>13枚の正方形の最短ループ</title>
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fafaf7,#12191f);--sheet:light-dark(#fff,#1a232b);--ink:light-dark(#142d3e,#ecf3f5);--hint:light-dark(#506574,#b1c1cd);--line:light-dark(#ced9de,#354957);--accent:light-dark(#006858,#70ddc0);--tint:light-dark(#e5f5ef,#163a34);--box:light-dark(#e6edf0,#283945);--plate:light-dark(#f3f6f7,#18242c);--primaryText:light-dark(#fff,#0e241e);--ochre:light-dark(#994413,#ffb286);--tileInk:light-dark(#fff,#0b1620);--c0:light-dark(#007564,#63dbc3);--c1:light-dark(#315ea4,#8fb9ff);--c2:light-dark(#ac4b1a,#ffac75);--c3:light-dark(#7852a4,#cdb2ff);--c4:light-dark(#93546b,#efa5c3);--c5:light-dark(#5e7423,#c7db80);--c6:light-dark(#1b738c,#70cce5);font-family:Inter,"Segoe UI","Yu Gothic UI","Hiragino Sans",sans-serif;font-size:16px;line-height:1.55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1176px;margin:auto;padding:22px clamp(14px,3.4vw,46px) 28px}
+button,input,select{color:inherit;font:inherit}
+button,select{background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer}
+button:hover:not(:disabled),select:hover{background:var(--tint);border-color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--c1);outline-offset:3px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(25px,2.65vw,35px);line-height:1.28;letter-spacing:-.025em;font-weight:700}
+h2{font-size:17px;letter-spacing:.005em}
+header,.heading,.between,.presets,.player,.badge,.chip{display:flex;align-items:center}
+header,.between,.heading{justify-content:space-between;gap:8px}
+header{padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+header>div{display:flex;align-items:center;gap:9px;color:var(--accent);letter-spacing:.13em;font-weight:700;font-size:12px}
+header svg{width:25px}
+#lang{font-size:13px;padding:5px 10px}
+.heading{flex-wrap:wrap;gap:18px;margin-bottom:20px}
+.lead{color:var(--hint);font-size:14px;max-width:70ch;margin-top:6px}
+.presets{flex-wrap:wrap;gap:6px}
+.presets button{font-size:14px;padding:8px 11px;white-space:nowrap}
+button[aria-pressed=true].example,.moves button[aria-current=step]{background:var(--tint);border-color:var(--accent);color:var(--accent);font-weight:650}
+.lab{display:grid;grid-template-columns:minmax(206px,.77fr) repeat(2,minmax(0,1fr));gap:clamp(12px,2.6vw,34px);align-items:start;padding:23px clamp(16px,2.7vw,34px) 20px;background:var(--sheet);border:1px solid var(--line);border-radius:15px}
+.lab section{min-width:0}
+.between{flex-wrap:wrap;min-height:29px;margin-bottom:12px}
+.badge{gap:4px;font-size:13px;color:var(--hint)}
+.badge b{color:var(--ink);font-weight:650}
+.diagram{display:block;width:100%;background:var(--plate);border:1.5px solid var(--hint);aspect-ratio:1}
+.diagram text{font-family:inherit;dominant-baseline:central;text-anchor:middle}
+.gridLine{stroke:var(--line);stroke-width:1;stroke-dasharray:3 4}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#grid button{border-color:transparent;padding:0;aspect-ratio:1;font-size:clamp(15px,1.35vw,19px);background:var(--box);font-weight:550}
+#grid button[aria-pressed=true]{background:var(--sheet);border:1.5px dashed var(--accent);color:var(--accent)}
+#grid button:hover,#grid button.pick{border:2px solid var(--accent);background:var(--tint)}
+#grid button.pick{outline:2px solid var(--accent);outline-offset:-6px}
+.hint{font-size:13px;color:var(--hint);line-height:1.6;margin-top:9px}
+#gridHint{min-height:3.4em}
+.answer{padding-top:10px;border-top:1px solid var(--line);margin-top:12px}
+.answer .between{margin-bottom:1px;align-items:baseline}
+#length{font-size:32px;line-height:1.12;letter-spacing:-.035em;font-weight:700;color:var(--accent)}
+#reason{font-size:13px;color:var(--hint);margin-top:6px;line-height:1.5}
+#lengthLabel{color:var(--ink);font-weight:600}
+#formula{font-family:Consolas,monospace;letter-spacing:.015em;color:var(--ink);font-size:15px}
+#stage{font-weight:600;color:var(--accent)}
+.key{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;background:var(--accent)}
+.quant{display:flex;align-items:center;gap:10px;margin:8px 0 0}
+.quant label{font-size:13px;white-space:nowrap}
+.quant input{min-width:0;flex:auto}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{margin:0;display:block;width:100%;accent-color:var(--accent);height:30px;cursor:pointer}
+.player{grid-column:1/-1;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.player button{min-height:41px;font-size:14px;white-space:nowrap;font-weight:600;padding:7px 12px}
+.player #play{border-color:var(--accent);background:var(--accent);color:var(--primaryText);min-width:83px}
+#scrub{min-width:60px;flex:1}
+#counter{min-width:61px;font-size:15px;font-weight:600;text-align:right}
+.list{margin-top:20px}
+.list .between{margin-bottom:8px}
+.moves{display:flex;flex-wrap:wrap;gap:6px}
+.moves button{font-size:14px;display:flex;gap:7px;align-items:center;padding:8px 11px}
+.moves button i{font-style:normal;color:var(--hint);font-size:11px}
+.moves button[aria-current=step] i{font-weight:600;color:inherit}
+details{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+summary{font-weight:650;cursor:pointer}
+details p{font-size:14px;margin-top:8px;max-width:88ch}
+footer{color:var(--hint);font-size:12px;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-top:24px}
+html[lang=en] .heading h1{font-size:clamp(24px,2.25vw,30px)}
+@media(max-width:900px){
+.lab{grid-template-columns:1fr 1fr}
+.input{grid-column:1/-1;display:grid;grid-template-columns:minmax(204px,.9fr) 1.3fr;align-items:center;gap:0 22px}
+#grid{grid-column:1;grid-row:1/4;max-width:243px}
+.input .between{margin:0}
+#gridHint{min-height:0;margin:0}
+.answer{margin:4px 0 0;padding-top:8px}
+}
+@media(max-width:605px){
+main{padding:14px}header{margin-bottom:15px}.heading{gap:12px;margin-bottom:14px}
+header>div{font-size:10px;letter-spacing:.085em}.lab{grid-template-columns:1fr;gap:14px;padding:15px}
+.input{display:block}#grid{max-width:none;gap:5px}
+.diagram{max-width:min(100%,clamp(245px,30svh,330px));margin-inline:auto}
+.lab section:not(.input){max-width:370px;width:100%;margin-inline:auto}
+.lab section:not(.input) .hint{margin-top:5px}
+.player{padding-top:11px}
+#grid button{aspect-ratio:1.33}#gridHint{min-height:0;margin:9px 0 13px}
+.between,.input>.between{margin-bottom:8px}.answer{padding-top:12px}#length{font-size:27px}
+.player{flex-wrap:wrap;gap:8px}.player button{flex:1;min-height:44px;padding:5px 8px}
+#scrub{flex:1 1 66%;order:4}#counter{order:5}.moves button{padding:8px 10px}
+.presets button{font-size:13px}
+}
+@media(max-width:365px){
+main{padding:10px}.lab{padding:12px}.heading{gap:9px}.presets button{padding:7px}
+}
+@media(prefers-reduced-motion: reduce){*{scroll-behavior:auto}}
+@media print{button:not(.example){border-color:var(--line)}.player,header button,details{display:none}main{padding:0}.lab{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header><div><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="currentColor"><rect x="1" y="1" width="11" height="11" rx="2"/><rect x="14" y="14" width="11" height="11" rx="2"/><rect x="14" y="1" width="11" height="11" rx="2" fill-opacity=".38"/><rect x="1" y="14" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/></g></svg>HARD SQUARES  /  4 × 4</div><button type="button" id="lang">English</button></header>
+<div class="heading">
+<div><h1 data-k="title">13枚の正方形の最短ループ</h1><p class="lead" data-k="lead"></p></div>
+<div class="presets" id="presets"></div>
+</div>
+<div class="lab">
+<section class="input" aria-labelledby="choose">
+<div class="between"><h2 id="choose" data-k="input"></h2><span class="badge" id="key"></span></div>
+<div id="grid" role="group"></div>
+<p class="hint" id="gridHint" aria-live="polite"></p>
+<div class="answer" aria-live="polite">
+<div class="between"><span id="lengthLabel" data-k="minimum"></span><output id="length"></output></div>
+<div id="formula"></div>
+<p id="reason"></p>
+</div></section>
+<section aria-labelledby="boardhead">
+<div class="between"><h2 id="boardhead" data-k="board"></h2><span class="badge" id="stage"></span></div>
+<svg class="diagram" id="squares" role="img" viewBox="0 0 400 400"></svg>
+<p class="hint" id="moveNow"></p><p class="hint" data-k="tiles"></p>
+</section>
+<section aria-labelledby="pointshead">
+<div class="between"><h2 id="pointshead" data-k="points"></h2><span class="badge"><b id="factor">50%</b></span></div>
+<svg class="diagram" id="centres" role="img" viewBox="0 0 400 400"></svg>
+<div class="quant"><label for="contract" data-k="contract"></label><input id="contract" type="range" min="0" max="100" value="50"></div>
+<p class="hint" id="separation"></p>
+</section>
+<div class="player">
+<button type="button" id="play"></button>
+<button type="button" id="back" data-k="back"></button>
+<button type="button" id="next" data-k="next"></button>
+<input id="scrub" type="range" min="0" step="0.01" value="3">
+<output id="counter"></output>
+</div>
+</div>
+<section class="list" aria-labelledby="chronology"><div class="between"><h2 id="chronology" data-k="list"></h2><span class="badge" data-k="order"></span></div><div class="moves" id="steps"></div></section>
+<details><summary data-k="how"></summary><p data-k="model"></p><p data-k="target"></p><p data-k="metric"></p><p data-k="formula"></p><p data-k="proof"></p></details>
+<footer><span data-k="source"></span><span>FourByFour.Schedule.all_guarantees</span></footer>
+<noscript>JavaScript is required for this offline demonstration.</noscript>
+</main>
+<script id="solutions" type="application/json">{"012":"624051955415564559650426","013":"216223125110213226120115","014":"511065519554155645590115","015":"40655195541556455904","016":"40519554155645596504","017":"674051955415564559650476","018":"984051655915549556450489","019":"40516559155495564504","01a":"6a40519554155645596504a6","01b":"7b674051955415564559650476b7","01c":"8c984051655915549556450489c8","01d":"9d40516559155495564504d9","01e":"ae6a40519554155645596504a6ea","01f":"bf7b674051955415564559650476b7fb","023":"622312511021322612011521","024":"621051955415564559650126","025":"401265519554155645592104","026":"401251955415564559652104","027":"105162a6652667566a761501","028":"6248105195541556455965018426","029":"401251655915549556452104","02a":"105162766a2665a667561501","02b":"7b105162a6652667566a761501b7","02c":"8c6248105195541556455965018426c8","02d":"9d401251655915549556452104d9","02e":"ae105162766a2665a667561501ea","02f":"bf7b105162a6652667566a761501b7fb","034":"2362105195541556455965012632","035":"152162231251102132261201","036":"231251102132261201152162","037":"10512362a6652667566a76321501","038":"23624810519554155645596501842632","039":"4023125165591554955645213204","03a":"10512362766a2665a66756321501","03b":"7b10512362a6652667566a76321501b7","03c":"8c23624810519554155645596501842632c8","03d":"9d4023125165591554955645213204d9","03e":"ae10512362766a2665a66756321501ea","03f":"bf7b10512362a6652667566a76321501b7fb","045":"10655195541556455901","046":"10519554155645596501","047":"671051955415564559650176","048":"981051655915549556450189","049":"10516559155495564501","04a":"6a10519554155645596501a6","04b":"7b671051955415564559650176b7","04c":"544084988c48044584c88948","04d":"9d10516559155495564501d9","04e":"ae6a10519554155645596501a6ea","04f":"bf7b671051955415564559650176b7fb","056":"10455195561554655901","057":"671045519556155465590176","058":"481065519554155645590184","059":"10455165591554955601","05a":"6a10455195561554655901a6","05b":"7b671045519556155465590176b7","05c":"4084988c48044584c8894854","05d":"9d10455165591554955601d9","05e":"ae6a10455195561554655901a6ea","05f":"bf7b671045519556155465590176b7fb","067":"10215662a6672665766a1201","068":"481051955415564559650184","069":"10514559155695546501","06a":"9a10514559155695546501a9","06b":"ab9a10514559155695546501a9ba","06c":"8c481051955415564559650184c8","06d":"9d10514559155695546501d9","06e":"ae9a10514559155695546501a9ea","06f":"bfab9a10514559155695546501a9bafb","078":"6748105195541556455965018476","079":"671051455915569554650176","07a":"102162566a2667a665761201","07b":"ab102162566a2667a665761201ba","07c":"8c6748105195541556455965018476c8","07d":"9d671051455915569554650176d9","07e":"ae102162566a2667a665761201ea","07f":"bfab102162566a2667a665761201bafb","089":"481051655915549556450184","08a":"105195d998599a899da91501","08b":"ab105195d998599a899da91501ba","08c":"48544084988c48044584c889","08d":"105195a99d5998d99a891501","08e":"ae105195d998599a899da91501ea","08f":"bfab105195d998599a899da91501bafb","09a":"6a10514559155695546501a6","09b":"7b671051455915569554650176b7","09c":"8948544084988c48044584c8","09d":"10518995a99d5998d99a1501","09e":"ae6a10514559155695546501a6ea","09f":"bf7b671051455915569554650176b7fb","0ab":"7b102162566a2667a665761201b7","0ac":"8c105195d998599a899da91501c8","0ad":"105195899d599ad998a91501","0ae":"de105195899d599ad998a91501ed","0af":"bf7b102162566a2667a665761201b7fb","0bc":"ab8c105195d998599a899da91501c8ba","0bd":"ab105195899d599ad998a91501ba","0be":"102162a69aae6aabeaa9ba261201","0bf":"ef102162a69aae6aabeaa9ba261201fe","0cd":"8c105195a99d5998d99a891501c8","0ce":"ae8c105195d998599a899da91501c8ea","0cf":"bfab8c105195d998599a899da91501c8bafb","0de":"ae105195899d599ad998a91501ea","0df":"bfab105195899d599ad998a91501bafb","0ef":"bf102162a69aae6aabeaa9ba261201fb","123":"735162a6652667566a761537","124":"62519554155645596526","125":"62455195561554655926","126":"517662a6652667566a15","127":"5162a6652667566a7615","128":"624851955415564559658426","129":"62514559155695546526","12a":"5162766a2665a6675615","12b":"7b5162a6652667566a7615b7","12c":"8c624851955415564559658426c8","12d":"9d62514559155695546526d9","12e":"ae5162766a2665a6675615ea","12f":"bf7b5162a6652667566a7615b7fb","134":"236251955415564559652632","135":"236245519556155465592632","136":"51237662a6652667566a3215","137":"512362a6652667566a763215","138":"2362485195541556455965842632","139":"236251455915569554652632","13a":"512362766a2665a667563215","13b":"7b512362a6652667566a763215b7","13c":"8c2362485195541556455965842632c8","13d":"9d236251455915569554652632d9","13e":"ae512362766a2665a667563215ea","13f":"bf7b512362a6652667566a763215b7fb","145":"6551955415564559","146":"5195541556455965","147":"67519554155645596576","148":"98516559155495564589","149":"5165591554955645","14a":"6a5195541556455965a6","14b":"7b67519554155645596576b7","14c":"8c98516559155495564589c8","14d":"9d5165591554955645d9","14e":"ae6a5195541556455965a6ea","14f":"bf7b67519554155645596576b7fb","156":"4551955615546559","157":"67455195561554655976","158":"48655195541556455984","159":"4551655915549556","15a":"6a4551955615546559a6","15b":"7b67455195561554655976b7","15c":"8c48655195541556455984c8","15d":"9d4551655915549556d9","15e":"ae6a4551955615546559a6ea","15f":"bf7b67455195561554655976b7fb","167":"215662a6672665766a12","168":"48519554155645596584","169":"5145591556955465","16a":"9a5145591556955465a9","16b":"ab9a5145591556955465a9ba","16c":"8c48519554155645596584c8","16d":"9d5145591556955465d9","16e":"ae9a5145591556955465a9ea","16f":"bfab9a5145591556955465a9bafb","178":"674851955415564559658476","179":"67514559155695546576","17a":"2162566a2667a6657612","17b":"ab2162566a2667a6657612ba","17c":"8c674851955415564559658476c8","17d":"9d67514559155695546576d9","17e":"ae2162566a2667a6657612ea","17f":"bfab2162566a2667a6657612bafb","189":"48516559155495564584","18a":"5195d998599a899da915","18b":"ab5195d998599a899da915ba","18c":"dc5195a99d5998d99a8915cd","18d":"5195a99d5998d99a8915","18e":"ae5195d998599a899da915ea","18f":"bfab5195d998599a899da915bafb","19a":"6a5145591556955465a6","19b":"7b67514559155695546576b7","19c":"8c48516559155495564584c8","19d":"518995a99d5998d99a15","19e":"ae6a5145591556955465a6ea","19f":"bf7b67514559155695546576b7fb","1ab":"7b2162566a2667a6657612b7","1ac":"8c5195d998599a899da915c8","1ad":"5195899d599ad998a915","1ae":"de5195899d599ad998a915ed","1af":"bf7b2162566a2667a6657612b7fb","1bc":"ab8c5195d998599a899da915c8ba","1bd":"ab5195899d599ad998a915ba","1be":"2162a69aae6aabeaa9ba2612","1bf":"ef2162a69aae6aabeaa9ba2612fe","1cd":"8c5195a99d5998d99a8915c8","1ce":"ae8c5195d998599a899da915c8ea","1cf":"bfab8c5195d998599a899da915c8bafb","1de":"ae5195899d599ad998a915ea","1df":"bfab5195899d599ad998a915bafb","1ef":"bf2162a69aae6aabeaa9ba2612fb","234":"735462a6652667566a764537","235":"7362a6652667566a7637","236":"735662a6672665766a37","237":"62235662a6672665766a3226","238":"73485462a6652667566a76458437","239":"735962a6652667566a769537","23a":"7362566a2667a6657637","23b":"ab7362566a2667a6657637ba","23c":"8c73485462a6652667566a76458437c8","23d":"9d735962a6652667566a769537d9","23e":"ae7362566a2667a6657637ea","23f":"bfab7362566a2667a6657637bafb","245":"12655195541556455921","246":"12519554155645596521","247":"5462a6652667566a7645","248":"981251655915549556452189","249":"12516559155495564521","24a":"5462766a2665a6675645","24b":"7b5462a6652667566a7645b7","24c":"8c981251655915549556452189c8","24d":"9d12516559155495564521d9","24e":"ae5462766a2665a6675645ea","24f":"bf7b5462a6652667566a7645b7fb","256":"7662a6652667566a","257":"62a6652667566a76","258":"481265519554155645592184","259":"12455165591554955621","25a":"62766a2665a66756","25b":"7b62a6652667566a76b7","25c":"8c481265519554155645592184c8","25d":"9d12455165591554955621d9","25e":"ae62766a2665a66756ea","25f":"bf7b62a6652667566a76b7fb","267":"5662a6672665766a","268":"481251955415564559652184","269":"12514559155695546521","26a":"5662766a2665a667","26b":"7b5662a6672665766ab7","26c":"8c481251955415564559652184c8","26d":"9d12514559155695546521d9","26e":"ae5662766a2665a667ea","26f":"bf7b5662a6672665766ab7fb","278":"485462a6652667566a764584","279":"5962a6652667566a7695","27a":"62566a2667a66576","27b":"ab62566a2667a66576ba","27c":"8c485462a6652667566a764584c8","27d":"9d5962a6652667566a7695d9","27e":"ae62566a2667a66576ea","27f":"bfab62566a2667a66576bafb","289":"481251655915549556452184","28a":"485462766a2665a667564584","28b":"9862a6eaa96aab9aaeba2689","28c":"dc125195a99d5998d99a891521cd","28d":"125195a99d5998d99a891521","28e":"9862a6baae6aa9eaab9a2689","28f":"bf9862a6eaa96aab9aaeba2689fb","29a":"5962766a2665a6675695","29b":"62a6eaa96aab9aaeba26","29c":"8c481251655915549556452184c8","29d":"12518995a99d5998d99a1521","29e":"62a6baae6aa9eaab9a26","29f":"bf62a6eaa96aab9aaeba26fb","2ab":"7b62566a2667a66576b7","2ac":"8c485462766a2665a667564584c8","2ad":"9d5962766a2665a6675695d9","2ae":"629aa6baae6aa9eaab26","2af":"bf7b62566a2667a66576b7fb","2bc":"8c9862a6eaa96aab9aaeba2689c8","2bd":"9d62a6eaa96aab9aaeba26d9","2be":"62a69aae6aabeaa9ba26","2bf":"ef62a69aae6aabeaa9ba26fe","2cd":"8c125195a99d5998d99a891521c8","2ce":"8c9862a6baae6aa9eaab9a2689c8","2cf":"bf8c9862a6eaa96aab9aaeba2689c8fb","2de":"9d62a6baae6aa9eaab9a26d9","2df":"bf9d62a6eaa96aab9aaeba26d9fb","2ef":"bf62a69aae6aabeaa9ba26fb","345":"231265519554155645592132","346":"231251955415564559652132","347":"542362a6652667566a763245","348":"9823125165591554955645213289","349":"231251655915549556452132","34a":"542362766a2665a667563245","34b":"7b542362a6652667566a763245b7","34c":"8c9823125165591554955645213289c8","34d":"9d231251655915549556452132d9","34e":"ae542362766a2665a667563245ea","34f":"bf7b542362a6652667566a763245b7fb","356":"237662a6652667566a32","357":"2362a6652667566a7632","358":"4823126551955415564559213284","359":"231245516559155495562132","35a":"2362766a2665a6675632","35b":"7b2362a6652667566a7632b7","35c":"8c4823126551955415564559213284c8","35d":"9d231245516559155495562132d9","35e":"ae2362766a2665a6675632ea","35f":"bf7b2362a6652667566a7632b7fb","367":"235662a6672665766a32","368":"4823125195541556455965213284","369":"231251455915569554652132","36a":"235662766a2665a66732","36b":"7b235662a6672665766a32b7","36c":"8c4823125195541556455965213284c8","36d":"9d231251455915569554652132d9","36e":"ae235662766a2665a66732ea","36f":"76b7abbf7b6773b7fbba7b37","378":"48542362a6652667566a76324584","379":"592362a6652667566a763295","37a":"2362566a2667a6657632","37b":"ab2362566a2667a6657632ba","37c":"8c48542362a6652667566a76324584c8","37d":"9d592362a6652667566a763295d9","37e":"ae2362566a2667a6657632ea","37f":"b7abbf7b6773b7fbba7b3776","389":"4823125165591554955645213284","38a":"48542362766a2665a66756324584","38b":"982362a6eaa96aab9aaeba263289","38c":"dc23125195a99d5998d99a89152132cd","38d":"23125195a99d5998d99a89152132","38e":"982362a6baae6aa9eaab9a263289","38f":"bf982362a6eaa96aab9aaeba263289fb","39a":"592362766a2665a667563295","39b":"2362a6eaa96aab9aaeba2632","39c":"8c4823125165591554955645213284c8","39d":"2312518995a99d5998d99a152132","39e":"2362a6baae6aa9eaab9a2632","39f":"bf2362a6eaa96aab9aaeba2632fb","3ab":"7b2362566a2667a6657632b7","3ac":"8c48542362766a2665a66756324584c8","3ad":"9d592362766a2665a667563295d9","3ae":"23629aa6baae6aa9eaab2632","3af":"bf7b6773b7fbba7b3776b7ab","3bc":"8c982362a6eaa96aab9aaeba263289c8","3bd":"9d2362a6eaa96aab9aaeba2632d9","3be":"2362a69aae6aabeaa9ba2632","3bf":"abbf7b6773b7fbba7b3776b7","3cd":"8c23125195a99d5998d99a89152132c8","3ce":"8c982362a6baae6aa9eaab9a263289c8","3cf":"bf8c982362a6eaa96aab9aaeba263289c8fb","3de":"9d2362a6baae6aa9eaab9a2632d9","3df":"bf9d2362a6eaa96aab9aaeba2632d9fb","3ef":"bf2362a69aae6aabeaa9ba2632fb","456":"1554955645516559","457":"67155495564551655976","458":"98155465594551955689","459":"1554655945519556","45a":"6a1554955645516559a6","45b":"7b67155495564551655976b7","45c":"8c98155465594551955689c8","45d":"9d1554655945519556d9","45e":"ae6a1554955645516559a6ea","45f":"bf7b67155495564551655976b7fb","467":"542665a6675662766a45","468":"98541556455965519589","469":"5415564559655195","46a":"9a5415564559655195a9","46b":"ab9a5415564559655195a9ba","46c":"8c98541556455965519589c8","46d":"9d5415564559655195d9","46e":"ae9a5415564559655195a9ea","46f":"bfab9a5415564559655195a9bafb","478":"986754155645596551957689","479":"67541556455965519576","47a":"54652667566a7662a645","47b":"ab54652667566a7662a645ba","47c":"8c986754155645596551957689c8","47d":"9d67541556455965519576d9","47e":"ae54652667566a7662a645ea","47f":"bfab54652667566a7662a645bafb","489":"54a995d998599a899d45","48a":"5495d998599a899da945","48b":"ab5495d998599a899da945ba","48c":"dc5495a99d5998d99a8945cd","48d":"5495a99d5998d99a8945","48e":"ae5495d998599a899da945ea","48f":"bfab5495d998599a899da945bafb","49a":"6a5415564559655195a6","49b":"7b67541556455965519576b7","49c":"8c54a995d998599a899d45c8","49d":"548995a99d5998d99a45","49e":"ae6a5415564559655195a6ea","49f":"bf7b67541556455965519576b7fb","4ab":"7b54652667566a7662a645b7","4ac":"8c5495d998599a899da945c8","4ad":"5495899d599ad998a945","4ae":"de5495899d599ad998a945ed","4af":"bf7b54652667566a7662a645b7fb","4bc":"ab8c5495d998599a899da945c8ba","4bd":"ab5495899d599ad998a945ba","4be":"5465a69aae6aabeaa9ba5645","4bf":"ef5465a69aae6aabeaa9ba5645fe","4cd":"8c5495a99d5998d99a8945c8","4ce":"ae8c5495d998599a899da945c8ea","4cf":"bfab8c5495d998599a899da945c8bafb","4de":"ae5495899d599ad998a945ea","4df":"bfab5495899d599ad998a945bafb","4ef":"bf5465a69aae6aabeaa9ba5645fb","567":"2665a6675662766a","568":"48155495564551655984","569":"1556455965519554","56a":"2665766a5662a667","56b":"7b2665a6675662766ab7","56c":"8c48155495564551655984c8","56d":"9d1556455965519554d9","56e":"ae2665766a5662a667ea","56f":"bf7b2665a6675662766ab7fb","578":"674815549556455165598476","579":"67155645596551955476","57a":"652667566a7662a6","57b":"ab652667566a7662a6ba","57c":"8c674815549556455165598476c8","57d":"9d67155645596551955476d9","57e":"ae652667566a7662a6ea","57f":"bfab652667566a7662a6bafb","589":"a995d998599a899d","58a":"95d998599a899da9","58b":"ab95d998599a899da9ba","58c":"dc95a99d5998d99a89cd","58d":"95a99d5998d99a89","58e":"ae95d998599a899da9ea","58f":"bfab95d998599a899da9bafb","59a":"8995d99a5998a99d","59b":"ab8995d99a5998a99dba","59c":"8ca995d998599a899dc8","59d":"8995a99d5998d99a","59e":"ae8995d99a5998a99dea","59f":"bfab8995d99a5998a99dbafb","5ab":"7b652667566a7662a6b7","5ac":"8c95d998599a899da9c8","5ad":"95899d599ad998a9","5ae":"de95899d599ad998a9ed","5af":"bf7b652667566a7662a6b7fb","5bc":"ab8c95d998599a899da9c8ba","5bd":"ab95899d599ad998a9ba","5be":"65a69aae6aabeaa9ba56","5bf":"ef65a69aae6aabeaa9ba56fe","5cd":"8c95a99d5998d99a89c8","5ce":"ae8c95d998599a899da9c8ea","5cf":"bfab8c95d998599a899da9c8bafb","5de":"ae95899d599ad998a9ea","5df":"bfab95899d599ad998a9bafb","5ef":"bf65a69aae6aabeaa9ba56fb","678":"48542665a6675662766a4584","679":"592665a6675662766a95","67a":"2667566a7662a665","67b":"ab2667566a7662a665ba","67c":"8c48542665a6675662766a4584c8","67d":"9d592665a6675662766a95d9","67e":"ae2667566a7662a665ea","67f":"bfab2667566a7662a665bafb","689":"48541556455965519584","68a":"5695d998599a899da965","68b":"98a6eaa96aab9aaeba89","68c":"dc5695a99d5998d99a8965cd","68d":"5695a99d5998d99a8965","68e":"98a6baae6aa9eaab9a89","68f":"bf98a6eaa96aab9aaeba89fb","69a":"baa6eaa96aab9aae","69b":"a6eaa96aab9aaeba","69c":"8c48541556455965519584c8","69d":"568995a99d5998d99a65","69e":"a6baae6aa9eaab9a","69f":"bfa6eaa96aab9aaebafb","6ab":"9aa6eaab6aa9baae","6ac":"8c5695d998599a899da965c8","6ad":"5695899d599ad998a965","6ae":"9aa6baae6aa9eaab","6af":"bf9aa6eaab6aa9baaefb","6bc":"8c98a6eaa96aab9aaeba89c8","6bd":"9da6eaa96aab9aaebad9","6be":"a69aae6aabeaa9ba","6bf":"efa69aae6aabeaa9bafe","6cd":"8c5695a99d5998d99a8965c8","6ce":"8c98a6baae6aa9eaab9a89c8","6cf":"bf8c98a6eaa96aab9aaeba89c8fb","6de":"9da6baae6aa9eaab9ad9","6df":"bf9da6eaa96aab9aaebad9fb","6ef":"bfa69aae6aabeaa9bafb","789":"674854155645596551958476","78a":"4854652667566a7662a64584","78b":"9867a6eaa96aab9aaeba7689","78c":"dc675695a99d5998d99a896576cd","78d":"675695a99d5998d99a896576","78e":"9867a6baae6aa9eaab9a7689","78f":"bf9867a6eaa96aab9aaeba7689fb","79a":"59652667566a7662a695","79b":"67a6eaa96aab9aaeba76","79c":"8c674854155645596551958476c8","79d":"67568995a99d5998d99a6576","79e":"67a6baae6aa9eaab9a76","79f":"bf67a6eaa96aab9aaeba76fb","7ab":"679aa6eaab6aa9baae76","7ac":"8c4854652667566a7662a64584c8","7ad":"9d59652667566a7662a695d9","7ae":"679aa6baae6aa9eaab76","7af":"bf679aa6eaab6aa9baae76fb","7bc":"8c9867a6eaa96aab9aaeba7689c8","7bd":"9d67a6eaa96aab9aaeba76d9","7be":"67a69aae6aabeaa9ba76","7bf":"ef67a69aae6aabeaa9ba76fe","7cd":"8c675695a99d5998d99a896576c8","7ce":"8c9867a6baae6aa9eaab9a7689c8","7cf":"bf8c9867a6eaa96aab9aaeba7689c8fb","7de":"9d67a6baae6aa9eaab9a76d9","7df":"bf9d67a6eaa96aab9aaeba76d9fb","7ef":"bf67a69aae6aabeaa9ba76fb","89a":"5998d99a8995a99d","89b":"ab5998d99a8995a99dba","89c":"dc5998a99d8995d99acd","89d":"5998a99d8995d99a","89e":"ae5998d99a8995a99dea","89f":"bfab5998d99a8995a99dbafb","8ab":"986aa9eaab9aa6baae89","8ac":"dc98599a899da995d9cd","8ad":"98599a899da995d9","8ae":"de98599a899da995d9ed","8af":"efde98599a899da995d9edfe","8bc":"dcab98599a899da995d9bacd","8bd":"ab98599a899da995d9ba","8be":"98a96aab9aaebaa6ea89","8bf":"ef98a96aab9aaebaa6ea89fe","8cd":"988c5998a99d8995d99ac889","8ce":"dcae98599a899da995d9eacd","8cf":"dcbfab98599a899da995d9bafbcd","8de":"ae98599a899da995d9ea","8df":"bfab98599a899da995d9bafb","8ef":"bf98a96aab9aaebaa6ea89fb","9ab":"6aa9eaab9aa6baae","9ac":"8c5998d99a8995a99dc8","9ad":"599a899da995d998","9ae":"6aa9baae9aa6eaab","9af":"bf6aa9eaab9aa6baaefb","9bc":"ab8c5998d99a8995a99dc8ba","9bd":"ab599a899da995d998ba","9be":"a96aab9aaebaa6ea","9bf":"efa96aab9aaebaa6eafe","9cd":"8c5998a99d8995d99ac8","9ce":"ae8c5998d99a8995a99dc8ea","9cf":"dcedaeefdecdd9edfeeade9d","9de":"ae599a899da995d998ea","9df":"bfab599a899da995d998bafb","9ef":"bfa96aab9aaebaa6eafb","abc":"8c986aa9eaab9aa6baae89c8","abd":"9d6aa9eaab9aa6baaed9","abe":"6aab9aaebaa6eaa9","abf":"ef6aab9aaebaa6eaa9fe","acd":"8c98599a899da995d9c8","ace":"de8c98599a899da995d9c8ed","acf":"eade9ddcedaeefdecdd9edfe","ade":"9d6aa9baae9aa6eaabd9","adf":"bf9d6aa9eaab9aa6baaed9fb","aef":"bf6aab9aaebaa6eaa9fb","bcd":"ab8c98599a899da995d9c8ba","bce":"8c98a96aab9aaebaa6ea89c8","bcf":"ef8c98a96aab9aaebaa6ea89c8fe","bde":"9da96aab9aaebaa6ead9","bdf":"ef9da96aab9aaebaa6ead9fe","bef":"abbf6aab9aaebaa6eaa9fbba","cde":"ae8c98599a899da995d9c8ea","cdf":"9ddcedaeefdecdd9edfeeade","cef":"de9ddcedaeefdecdd9edfeea","def":"bf9da96aab9aaebaa6ead9fb"}</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const book=JSON.parse($("solutions").textContent);
+const I18N={
+ja:{
+title:"13枚の正方形の最短ループ",
+lead:"すべての正方形が元の場所へ戻る動きを、形と中心点で見比べます。",
+input:"最初の空きマス",holes:"空き",full:"正方形",scale:"空きマスを選択",
+choose:"点線の空きマスと移動先を順に選びます。",pick:"と入れ替える",cancel:"同じ番号で取り消せます。",
+minimum:"最短手数",unit:"手",board:"正方形の動き",points:"中心点の収縮",contract:"元へ戻す割合",stage:"手順",
+tiles:"番号は出発地点です。動く正方形を色で示します。",
+list:"手順をたどる",order:"出発マス → 到着マス",back:"前の手",next:"次の手",play:"再生",pause:"一時停止",replay:"もう一度",frame:"手目",
+now:"正方形",home:"初期配置",returned:"全13枚が元の位置に戻りました。",
+approach:"十字へ移動",cross:"十字のループ",fork:"12手の短縮形",retracing:"逆順で戻る",sep:"最も近い2点の間隔",sep2:"マス（最大値ノルム）",
+reason0:"このまま十字形で8手のループができます。十字の初期例では駒1がマス4へ進みます。短答の例は左右の腕を入れ替えたもう一方の型です（命題6）。",
+reason1:d=>"十字形まで片道"+d+"手。8手のループのあと、来た道を戻ります。",
+reason2:"十字形を使うと14手ですが、この配置なら別の12手のループで2手節約できます。",
+reason3:"角をふさぐ2つの空きマスがあるため、十字形へ移るのに2手必要です。",
+presets:["十字・8手","短縮・12手","最長・18手"],how:"何を最短にしたのか",
+model:"4 × 4 の箱に、向きの変わらない一辺1の正方形が13枚あります。辺や頂点が触れても構いません。1枚だけを隣の空きマスへ動かすと1手です。",
+target:"初期配置ごとに、正方形の配置空間の整数係数の一次ホモロジーで非零になり、中心点の配置空間に移すと零になるループの最短手数を求めました。どの空きマスを選んでも、表示される手順はこの条件を満たします。",
+metric:"中心点は、各時刻の点をそれぞれ自分の初期位置へ同じ割合で近づけたものです。100%ではループが1つの配置に縮みます。この途中で点は衝突しません。正方形に元の大きさを持たせ続けると、この収縮はできません。最小間隔は縦と横の差の大きい方で測ります。",
+formula:"内側のマスとその上下左右を合わせた5マスが十字形です。3つの空きをその中へ集める最少手数を d とすると、通常は8 + 2d 手です。同じ辺の両隅と、その間の2マスか1マス内側のどちらかが空いた16配置だけは、14手を12手に短縮できます。",
+proof:"全560配置の手順をLeanの解法表から読み出しています。証明は移動の連続性を含みます。画面上では各手に同じ時間を割り当て、点を見やすくするために丸で示しています。丸の大きさに数学的意味はありません。",
+source:"Hikaru Nakashima　｜　定理7・13枚・空き配置560通り",
+flip:"English",status:(v,vac)=>v+" 番、"+(vac?"空き":"正方形あり"),
+pickmsg:(x,vac)=>x+" 番と入れ替える"+(vac?"正方形":"空きマス")+"を選択。同じ番号で取り消せます。",
+word:(i,t,a,b)=>i+"手目　"+t+"番の正方形をマス"+a+"から"+b+"へ",
+tick:(v,l)=>v+" / "+l+" 手",value:(s,n)=>s+"手目、全"+n+"手"},
+en:{
+title:"Shortest loops of thirteen squares",
+lead:"Follow each labelled square and compare its motion with the contraction of the centres.",
+input:"Initial vacancies",holes:"Holes",full:"Tile",scale:"Choose the three holes",
+choose:"Select a dashed hole and a tile to exchange their starting sites.",minimum:"Minimum",unit:" slides",
+board:"Unit squares",points:"Centres",contract:"Contraction",stage:"Slide",
+tiles:"The numbers are starting sites. Only coloured tiles move.",
+list:"Trace the loop",order:"Source site → target site",back:"Back",next:"Next",play:"Play",pause:"Pause",replay:"Replay",
+home:"Initial position",returned:"All 13 tiles are home.",
+approach:"Approach",cross:"Cross",fork:"Shortcut",retracing:"Return",sep:"Minimum gap",sep2:" units in max norm",
+reason0:"The holes already fit in a cross. In the cross preset tile 1 goes to site 4. The one-page answer swaps the arms to give the other type in Proposition 6.",
+reason1:d=>"Reach a cross in "+d+(d===1?" slide.":" slides.")+" Run the eight-slide loop, then retrace the approach.",
+reason2:"A shortcut saves two slides. The route via a cross would take fourteen.",
+reason3:"Both neighbours of a corner are vacant. Reaching a cross takes two slides.",
+presets:["Cross · 8","Shortcut · 12","Longest · 18"],how:"What does shortest mean?",
+model:"Thirteen labelled open unit squares lie in a closed four by four box. They stay parallel to its sides. Boundary contact is allowed. One slide takes a single tile to an adjacent empty site.",
+target:"At each initial position we minimize the number of slides in a closed labelled loop whose integral first homology class is nonzero and maps to zero under the centre map. The displayed word achieves this minimum.",
+metric:"Each point is moved a common fraction of the way from its current centre back to its own start. At 100% the entire loop has contracted to its starting configuration. The points never collide. Performing the same contraction with full-sized squares would force an overlap. Distances use the larger absolute coordinate difference.",
+formula:"Each interior site forms a cross together with its four neighbours. Let d be the fewest slides required to place all three holes in a single cross. The minimum is 8 + 2d except at sixteen starts. If both corners on a side are empty and the third hole is between them or immediately inward from one of the intervening sites, twelve slides replace fourteen.",
+proof:"All 560 words come from the Lean solver table. The proof covers the full continuous slide. Playback uses equal time per slide, and the dots are markers with no physical radius.",
+source:"Hikaru Nakashima · Theorem 7 · All 560 starts",flip:"日本語",
+status:(v,vac)=>"Site "+v+(vac?", vacant":", occupied"),
+pickmsg:(x,vac)=>"Choose "+(vac?"a tile":"a hole")+" to swap with site "+x+". Select it again to cancel.",
+word:(i,t,a,b)=>"Slide "+i+" · Tile "+t+" from "+a+" → "+b,tick:(v,l)=>v+" / "+l,value:(s,n)=>"Slide "+s+" of "+n}
+};
+let lng=location.hash==="#en"?"en":"ja",T=I18N[lng],sites=[0,3,5],selected=null,word=[],frames=[],paint={},base={},moves=[],moving,rate=.5,
+    phase=3,active=false,prior=0,raf=0,special=false,access=0,signal=0;
+const Arr=n=>Array.from({length:n},(_,i)=>i), xy=n=>[n%4,Math.floor(n/4)], dot=(a,b,k)=>a.map((v,i)=>(1-k)*v+k*b[i]);
+const label=(n)=>n<10?String(n):n.toString(16);
+const keys=()=>sites.map(label).join("");
+const presets=[[4,5,6],[0,3,5],[0,3,12]];
+const NS="http://www.w3.org/2000/svg";
+function svg(host,tag,att,text){
+ const e=document.createElementNS(NS,tag);
+ for(const [k,v] of Object.entries(att))e.setAttribute(k,String(v));
+ if(text!==undefined)e.textContent=String(text);
+ host.append(e);
+ return e;
+}
+function btn(text,fn){
+ const e=document.createElement("button");e.type="button";e.textContent=text;e.addEventListener("click",fn);return e;
+}
+function prep(){
+ const hex=book[keys()];
+ if(!hex||hex.length%2)throw Error("Invalid input");
+ word=hex.match(/../g).map(x=>[parseInt(x[0],16),parseInt(x[1],16)]);
+ const occupied=Arr(16).map(j=>sites.includes(j)?-1:j);
+ const positions=occupied.filter(i=>i>=0);
+ let pos=Object.fromEntries(positions.map(k=>[k,xy(k)]));
+ paint={};base={...pos};frames=[base];moving=[];let k=0;
+ for(const [a,b] of word){
+   const t=occupied[a];
+   if(t<0||occupied[b]!==-1||Math.abs(a%4-b%4)+Math.abs(Math.floor(a/4)-Math.floor(b/4))!==1)throw Error("Illegal slide");
+   occupied[a]=-1;occupied[b]=t;
+   if(!paint[t])paint[t]="var(--c"+(k++)+")";
+   moving.push(t);
+   pos={...pos,[t]:xy(b)};
+   frames.push(pos);
+ }
+ if(positions.some(i=>occupied[i]!==i))throw Error("Label mismatch");
+ const norm=(i,j)=>Math.abs(i%4-j%4)+Math.abs(Math.floor(i/4)-Math.floor(j/4));
+ const tip=[0,3,12,15].some(j=>sites.includes(j)&&sites.every(i=>norm(i,j)<=1));
+ access=tip?2:Math.min(...[5,6,9,10].map(j=>sites.reduce((s,i)=>s+Math.max(0,norm(i,j)-1),0)));
+ special=word.length===8+2*access-2;
+ if(!(word.length===8+2*access||special&&word.length===12))throw Error("Length mismatch");
+ $("reason").textContent=special?T.reason2:tip?T.reason3:access?T.reason1(access):T.reason0;
+ $("length").textContent=word.length+T.unit;
+ $("formula").textContent="8 + 2 × "+access+(special?" − 2":"")+" = "+word.length;
+ $("scrub").max=word.length;
+ $("scrub").setAttribute("aria-label",T.stage);
+ $("grid").setAttribute("aria-label",T.scale);
+ const el=$("steps");el.replaceChildren();
+ moves=word.map(([a,b],i)=>{
+   const e=btn("",()=>go(i+1));
+   const n=document.createElement("i");n.textContent=String(i+1).padStart(2,"0");
+   const z=document.createElement("span");z.textContent=a+"→"+b;
+   e.append(n,z);e.setAttribute("aria-label",T.word(i+1,moving[i],a,b));el.append(e);
+   return e;
+ });
+ fields();draw(true);
+}
+function fields(){
+ $("key").textContent=sites.join(" · ");
+ $("gridHint").textContent=selected===null?T.choose:T.pickmsg(selected,sites.includes(selected));
+ [...$("grid").children].forEach((q,i)=>{
+   q.setAttribute("aria-pressed",String(sites.includes(i)));
+   q.setAttribute("aria-label",T.status(i,sites.includes(i)));
+   q.classList.toggle("pick",selected===i);
+ });
+ [...$("presets").children].forEach((q,j)=>{
+   q.setAttribute("aria-pressed",String(sites.join()===presets[j].join()));
+   q.textContent=T.presets[j];
+ });
+}
+function choose(i){
+ stop();
+ if(selected===null||selected===i){selected=selected===i?null:i;fields();return}
+ if(sites.includes(selected)===sites.includes(i)){selected=i;fields();return}
+ const z=sites.includes(i)?[i,selected]:[selected,i];
+ swap(sites.map(s=>s===z[0]?z[1]:s));
+}
+function swap(H){stop();sites=[...H].sort((a,b)=>a-b);selected=null;phase=0;prep()}
+function frame(p){
+ const k=Math.min(word.length-1,Math.floor(p)),f=p-k;
+ const pts={...frames[k]};pts[moving[k]]=dot(frames[k][moving[k]],frames[k+1][moving[k]],f);
+ return pts;
+}
+function stepName(index){
+ if(special)return T.fork;
+ if(index<access)return T.approach;
+ if(index>=word.length-access)return T.retracing;
+ return T.cross;
+}
+function track(host,k,pos,col){
+ const path=[xy(Number(k))];
+ for(const step of frames.slice(1)){
+   const pt=step[k];if(pt.join()!==path[path.length-1].join())path.push(pt);
+ }
+ const pts=path.map(p=>dot(p,base[k],rate).map(x=>x*100+50).join()).join(" ");
+ svg(host,"polyline",{points:pts,stroke:col,"stroke-width":3.5,opacity:.5,"stroke-dasharray":"5 6","stroke-linecap":"round",fill:"none"});
+ const [x,y]=base[k];svg(host,"circle",{cx:x*100+50,cy:y*100+50,r:8,fill:"none",stroke:col,"stroke-width":2.3,opacity:.8});
+}
+function board(host,pos,points){
+ host.replaceChildren();
+ for(let i=1;i<4;i++){
+   svg(host,"path",{d:"M0 "+100*i+"H400 M"+100*i+" 0V400",class:"gridLine",fill:"none"});
+ }
+ if(points)for(const k of Object.keys(paint))track(host,k,pos,paint[k]);
+ const ids=Object.keys(base);
+ const coords=ids.map(k=>points?dot(pos[k],base[k],rate):pos[k]);
+ let gap=20;
+ for(let i=0;i<coords.length;i++)for(let j=i+1;j<coords.length;j++){
+   gap=Math.min(gap,Math.max(...coords[i].map((z,d)=>Math.abs(z-coords[j][d]))));
+ }
+ if((points&&gap<1/3-1e-8)||(!points&&gap<1-1e-8))throw Error("Separation check");
+ for(const [l,k] of ids.entries()){
+   const [x,y]=coords[l].map(z=>50+100*z);
+   const g=svg(host,"g",{transform:"translate("+x+" "+y+")","data-tile":k});
+   if(points){
+     const r=Math.min(21,gap*44);
+     svg(g,"circle",{cx:0,cy:0,r,fill:paint[k]||"var(--box)"});
+   }else{
+     svg(g,"rect",{x:-49,y:-49,width:98,height:98,rx:5,fill:paint[k]||"var(--box)"});
+   }
+   svg(g,"text",{x:0,y:0,"font-size":points?Math.min(21,gap*47):29,"font-weight":paint[k]?700:550,fill:paint[k]?"var(--tileInk)":"var(--ink)"},k);
+ }
+ host.setAttribute("aria-label",(points?T.points:T.board)+" · "+T.tick(Number(phase.toFixed(1)),word.length));
+ return gap;
+}
+function draw(force){
+ const n=word.length;
+ const i=Math.min(n-1,Math.max(0,Math.ceil(phase-1e-7)-1));
+ const p=frame(phase);
+ board($("squares"),p,false);
+ const gap=board($("centres"),p,true);
+ $("separation").textContent=T.sep+"  "+gap.toFixed(3)+" "+T.sep2;
+ $("factor").textContent=Math.round(100*rate)+"%";
+ $("contract").value=Math.round(100*rate);
+ $("scrub").value=phase;
+ $("scrub").setAttribute("aria-valuetext",T.value(Number(phase.toFixed(2)),n));
+ $("stage").textContent=phase===0?T.home:phase===n?T.home:stepName(i);
+ $("counter").textContent=T.tick(Math.ceil(phase-1e-7),n);
+ $("moveNow").textContent=phase===0?T.home:phase===n?T.returned:T.word(i+1,moving[i],...word[i]);
+ for(const [j,b] of moves.entries()){if(phase>0&&i===j)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")}
+ $("back").disabled=phase<=0;$("next").disabled=phase>=n;
+ $("play").textContent=active?T.pause:(phase>=n?T.replay:T.play);
+}
+function stop(){active=false;cancelAnimationFrame(raf);$("play").textContent=phase>=word.length?T.replay:T.play}
+function go(x){stop();phase=Math.min(word.length,Math.max(0,x));draw(true)}
+function tick(ms){
+ if(!active)return;
+ if(prior&&ms-prior<30){raf=requestAnimationFrame(tick);return}
+ if(!prior)prior=ms;
+ const dt=Math.min(80,ms-prior);prior=ms;
+ phase=Math.min(phase+dt/795,word.length);
+ if(phase>=word.length)active=false;
+ draw(false);
+ if(active)raf=requestAnimationFrame(tick);
+}
+function play(){
+ if(active){stop();return}
+ if(phase>=word.length)phase=0;
+ selected=null;fields();active=true;prior=0;draw(true);raf=requestAnimationFrame(tick);
+}
+function language(){
+ document.documentElement.lang=lng;document.title=T.title;$("lang").textContent=T.flip;
+ for(const el of document.querySelectorAll("[data-k]"))el.textContent=T[el.dataset.k];
+ prep();
+}
+$("lang").onclick=()=>{lng=lng==="ja"?"en":"ja";T=I18N[lng];language()};
+for(const i of Arr(16))$("grid").append(btn(i,()=>choose(i)));
+presets.forEach(H=>{const b=btn("",()=>swap(H));b.className="example";$("presets").append(b)});
+$("scrub").oninput=e=>go(Number(e.currentTarget.value));
+$("contract").oninput=e=>{rate=Number(e.currentTarget.value)/100;draw(true)};
+$("play").onclick=play;
+$("back").onclick=()=>go(Math.ceil(phase)-1);
+$("next").onclick=()=>go(Math.floor(phase)+1);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+document.addEventListener("keydown",e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||e.target.tagName==="INPUT"||e.target.tagName==="BUTTON")return;
+ if(e.key==="ArrowLeft"){$("back").click();e.preventDefault()}
+ if(e.key==="ArrowRight"){$("next").click();e.preventDefault()}
+ if(e.key===" "){play();e.preventDefault()}
+ if(e.key==="Escape"){selected=null;fields()}
+});
+language();
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="squares.pdf">A1 · 論文 / Paper PDF</a><a style="color:#135868" href="../A1b/fixed.pdf">A1b · Supplement</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#A1">English guide</a></div></body>
+</html>

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One turn for each of 15 pairs in 48 slides | Hikaru Nakashima</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Yu Gothic UI",system-ui,sans-serif;color:#183149;background:#f6f5ee;line-height:1.7;--g:#00695c;--o:#a64018;--line:#d3dfdf}
+main{max-width:1020px;margin:0 auto;padding:28px 20px 42px}
+header{border-bottom:1px solid var(--line);margin-bottom:18px}
+.kicker{font:700 12px system-ui;letter-spacing:1.5px;color:var(--g)}
+h1{font-size:clamp(24px,3.8vw,34px);line-height:1.3;margin:9px 0}
+p{margin:10px 0 15px}h2{font-size:17px;margin:0 0 9px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+article,.text{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 19px}
+svg{display:block;width:100%;max-width:325px;margin:0 auto;overflow:visible}
+.t{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}
+strong,output{font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:#17324f;background:#f4f7f7;border:1px solid #b3c7cb;border-radius:8px;min-height:38px;padding:4px 12px;cursor:pointer}
+button:hover,select:hover{border-color:var(--g);background:#e0efea}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bb6e1c}
+#go{background:var(--g);color:white;min-width:80px}
+#step{accent-color:var(--g);width:100%;margin:15px 0}
+.small,footer{color:#506377;font-size:14px}
+#read{font-size:24px;font-weight:700;color:var(--g)}
+#picks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#picks button{padding:3px 1px;white-space:nowrap;font-size:14px;font-weight:600;letter-spacing:1px}
+#picks button[aria-pressed=true]{background:#183149;color:white}
+#cycle{color:var(--o);font-weight:600}
+.text{margin-top:18px}.text p:last-child{margin-bottom:0}
+a{color:#05665c}footer{margin-top:20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:710px){main{padding:18px 12px}.grid{grid-template-columns:1fr}article,.text{padding:15px}svg{max-width:270px}}
+</style><style>
+.edition-switch{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;width:100%;padding:10px max(14px,calc((100% - 70rem) / 2));font:500 14px/1.45 system-ui,sans-serif;letter-spacing:0;color:#19424b;background:#ecf4f3;border-bottom:1px solid #c6d9d8}
+.edition-switch span{font-weight:650;margin-right:auto}
+.edition-switch a{display:inline-block;color:#07545b;text-underline-offset:.2em;font-weight:600}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{text-wrap:balance;letter-spacing:-.021em;line-height:1.16;overflow-wrap:break-word}
+html[lang=en] button{letter-spacing:normal;line-height:1.25;overflow-wrap:break-word;white-space:normal}
+html[lang=en] p{letter-spacing:normal}
+html[lang=en] strong,html[lang=en] dd,html[lang=en] div,html[lang=en] header,html[lang=en] span{overflow-wrap:break-word}
+@media(max-width:570px){html[lang=en] h1{font-size:clamp(1.62rem,7.4vw,2.5rem)}
+html[lang=en] h2{font-size:1.15rem}html[lang=en] select{min-width:0;max-width:100%}
+html[lang=en] .edition-switch{gap:5px 14px;font-size:13px}}
+@media print{.edition-switch{display:none}}
+</style><style id="reader-targets">input[type=range]{min-height:30px}</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style></head><body><div class="edition-switch"><span>D1 · Interactive figure</span><a href="../../index.html#appendix">All figures</a><a href="six.html" lang="ja" hreflang="ja">日本語</a></div>
+
+<main>
+<header><div class="kicker">HARD SQUARES &nbsp; / &nbsp; 3 × 3</div>
+<h1>One turn for each of 15 pairs in 48 slides</h1>
+<p>With three vacancies, six squares can travel around the outside of a 3 × 3 board. Eight slides restore the vacancies. Six such circuits restore every label.</p></header>
+<div class="grid"><article><h2>Moving the squares</h2>
+<svg viewBox="0 0 300 300" role="img" aria-label="Six labelled squares on the perimeter of a 3 × 3 board"><rect width="300" height="300" fill="#edf2f5" rx="7"/><path d="M100 0V300 M200 0V300 M0 100H300 M0 200H300" stroke="#b9cccf" stroke-width="1"/><circle cx="150" cy="150" r="5" fill="#b9cccf"/><g id="pieces"></g><path id="stem" fill="none" stroke="#183149" stroke-width="1.7" stroke-dasharray="4 4" opacity=".72"/></svg>
+<div class="t"><output id="count"></output><span id="cycle"></span></div>
+<input id="step" type="range" min="0" max="48" step=".01" value="0" aria-label="Slide number">
+<div class="t"><button id="go">Play</button><button id="back">Back</button><button id="fwd">Next</button><button id="full">End</button></div>
+<div class="t"><span class="small" id="desc"></span><select id="speed" aria-label="Speed"><option value="1">Normal</option><option value=".5">Slow</option><option value="2">Double</option></select></div>
+</article>
+<article><h2>The direction between two centres</h2>
+<svg viewBox="0 0 300 300" role="img" aria-label="Path of one centre relative to the other, held at the origin"><path d="M21 150H279 M150 21V279" stroke="#adc3c5" stroke-width="1.3"/>
+<rect x="92" y="92" width="116" height="116" fill="#f2ebdc" stroke="#d9c8ae" stroke-dasharray="4 3"/>
+<path id="all" stroke="#c9dadc" stroke-width="6" fill="none" stroke-linejoin="round"/>
+<path id="tracked" stroke="#b14920" stroke-width="4" fill="none" stroke-linejoin="round"/>
+<path id="arrow" stroke="#183149" stroke-width="1.5" fill="none"/>
+<circle cx="150" cy="150" r="7" fill="#00695c"/><circle id="now" r="7" fill="#aa4415"/></svg>
+<div class="t"><span id="who"></span><output id="read"></output></div>
+<div id="picks" aria-label="Choose a pair"></div>
+<p class="small">The plot shows the orange centre relative to the green one. The squares would overlap inside the tan region. One clockwise turn has winding number −1.</p>
+</article></div>
+<div class="text"><h2>Why this motion matters</h2>
+<p>Whichever pair you follow, the direction from one centre to the other turns once. The squares themselves remain aligned with the board.</p>
+<p>There is another key property. Perform this loop and another loop in either order. One composite path can be deformed into the other without collisions. Winding numbers alone do not prove this.<a href="three.pdf#page=9">Section 8 of the paper</a>derives the claim from relations among motions. This gives a torus combining the two motions.</p>
+</div>
+<footer><span>Hikaru Nakashima · 2026 · Interactive figure</span><a href="three.pdf">Read the paper</a></footer>
+</main><script>
+"use strict";
+const $=id=>document.getElementById(id),names=[0,2,3,5,6,7];
+const moves=[[7,8],[6,7],[3,6],[2,1],[5,2],[8,5],[0,3],[1,0]];
+const xy=i=>[i%3,Math.floor(i/3)],start=names.map(xy);
+const frames=[start],ids=[];
+for(let i=0;i<48;i++){let v=frames.at(-1).slice(),[a,b]=moves[i%8],j=v.findIndex(p=>p[0]+3*p[1]===a);
+ if(j<0||v.some(p=>p[0]+3*p[1]===b))throw Error("illegal");
+ v[j]=xy(b);frames.push(v);ids.push(names[j])}
+if(JSON.stringify(frames[0])!==JSON.stringify(frames.at(-1)))throw Error("closure");
+const board=pts=>[50+100*pts[0],250-100*pts[1]];
+const pair=(f,x,y)=>[f[y][0]-f[x][0],f[y][1]-f[x][1]];
+const point=p=>[150+58*p[0],150-58*p[1]];
+const path=a=>"M"+a.map(p=>point(p).join(" ")).join(" L");
+const sum=pts=>pts.slice(1).reduce((s,p,i)=>{const q=pts[i];return s+Math.atan2(q[0]*p[1]-q[1]*p[0],q[0]*p[0]+q[1]*p[1])},0)/(2*Math.PI);
+let low=0,high=4,t=0,t0=0,raf=0,active=false;
+let choices=[];
+for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){
+ let b=document.createElement("button");
+ b.textContent=names[i]+"·"+names[j];
+ if(Math.abs(sum(frames.map(f=>pair(f,i,j)))+1)>1e-7)throw Error("wind");
+ b.onclick=()=>{low=i;high=j;draw(t)};$("picks").append(b);choices.push([i,j,b])}
+function draw(u){
+ t=Math.min(48,Math.max(0,u));let k=Math.floor(t),s=t-k,next=frames[Math.min(48,k+1)];
+ let p=frames[k].map((a,i)=>a.map((x,d)=>x+s*(next[i][d]-x)));
+ let centers=p.map(board);
+ $("pieces").innerHTML=centers.map(([x,y],i)=>'<g transform="translate('+x+' '+y+')"><rect x="-48" y="-48" width="96" height="96" rx="5" fill="'+(i===low?'#00695c':i===high?'#aa4415':'#ccdee5')+'"/><text text-anchor="middle" y="11" font-size="34" font-weight="bold" fill="'+(i===low||i===high?'white':'#183149')+'">'+names[i]+'</text></g>').join("");
+ $("stem").setAttribute("d","M"+centers[low].join(" ")+"L"+centers[high].join(" "));
+ let pts=frames.map(f=>pair(f,low,high)),v=pair(p,low,high),r=pts.slice(0,k+1).concat([v]);
+ $("all").setAttribute("d",path(pts));$("tracked").setAttribute("d",path(r));
+ let [x,y]=point(v);$("arrow").setAttribute("d","M150 150 L"+x+" "+y);
+ $("now").setAttribute("cx",x);$("now").setAttribute("cy",y);
+ $("read").textContent=(Math.abs(sum(r))<.0005?0:sum(r)).toFixed(3).replace("-","−")+" turns";
+ $("step").value=t;$("who").textContent=names[low]+" as origin · tracking "+names[high];
+ $("count").textContent=k+" / 48 slides";$("cycle").textContent=Math.floor(t/8)+" / 6 circuits complete";
+ $("full").textContent=t===48?"Start":"End";
+ $("desc").textContent=t===48?"Winding number −1 for all 15 pairs":(s===0?"Next tile · ":"Moving · ")+ids[k]+"  ";
+ for(const [i,j,b]of choices)b.setAttribute("aria-pressed",String(i===low&&j===high));
+}
+function stop(){cancelAnimationFrame(raf);active=false;$("go").textContent=t===48?"Replay":"Play"}
+function jump(x){draw(x);stop()}
+function run(ms){if(!active)return;draw(t+(ms-t0)*Number($("speed").value)/425);t0=ms;
+ if(t>=48)stop();else raf=requestAnimationFrame(run)}
+$("step").oninput=()=>jump(Number($("step").value));
+$("back").onclick=()=>jump(Math.ceil(t)-1);$("fwd").onclick=()=>jump(Math.floor(t)+1);
+$("full").onclick=()=>jump(t<48?48:0);$("go").onclick=()=>{if(active){stop();return}
+ if(t>=48)draw(0);t0=performance.now();active=true;$("go").textContent="Pause";raf=requestAnimationFrame(run)};
+draw(0);
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="three.pdf">D1 · Paper (PDF)</a><a style="color:#135868" href="../../CONTENTS.md">Contents</a><a style="color:#135868" href="../../figures.html#D1">English guide</a></div></body></html>

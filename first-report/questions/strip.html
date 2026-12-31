@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two orders of the same slides · Reading Table 1</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#182e37;--sea:#006751;--red:#a33d17;--grey:#49616b;--edge:#b9c9c7;--paper:#fffefa;--cool:#e0efea;--warm:#f9e7d9}
+body{background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,"Yu Gothic",Meiryo,sans-serif;margin:0}
+main{max-width:1100px;margin:auto;padding:1.1rem clamp(.85rem,3vw,2rem) 3rem}
+header,nav,.strip,.head,.explain,.choice,.route,.eq{display:flex;align-items:center;flex-wrap:wrap;gap:.7rem}
+header{justify-content:space-between;border-bottom:1px solid var(--edge);padding-bottom:.8rem}
+header small{letter-spacing:.08em;color:var(--sea);font-size:.84rem;font-weight:650}
+h1,h2,p{margin:0}
+h1,h2,.equation{font-family:Georgia,"Yu Mincho",serif}
+h1{font-size:clamp(1.65rem,4vw,2.65rem);line-height:1.18;margin:1.25rem 0 .6rem;letter-spacing:-.03em}
+h2{font-size:1.33rem;line-height:1.34}
+a{color:var(--sea);text-underline-offset:.23em}
+a:hover{text-decoration-thickness:2px}
+p{max-width:79ch}
+button,select{background:white;color:var(--ink);font:inherit;border:1px solid #93aaa5;border-radius:.4rem;min-height:42px;padding:.35rem .72rem;cursor:pointer}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #b5520f;outline-offset:4px}
+select{max-width:100%;flex-shrink:1}
+.choice{font-size:.94rem;gap:.25rem}
+.choice label{margin-right:.35rem}
+nav{font-size:.88rem}
+.strip{background:#f1f4ef;border:1px solid #dbe1d7;padding:.95rem 1rem;margin-top:1.3rem;gap:.75rem 2rem;justify-content:space-between}
+.check{font-size:.93rem;display:flex;align-items:center;gap:.4rem}
+input{width:1.15rem;height:1.15rem;accent-color:var(--sea)}
+.terms{margin-top:.8rem;color:var(--grey);font-size:.97rem}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1.15rem 0}
+.route{border-top:3px solid var(--sea);padding:.65rem .12rem;justify-content:space-between}
+#right .route{border-color:var(--red)}
+.route p{font-size:.89rem;letter-spacing:.055em;color:var(--grey)}
+.route strong{font-size:1rem}
+.boards{display:grid;grid-template-columns:repeat(3,1fr);gap:.42rem}
+figure,figcaption{margin:0}
+figcaption{font-size:.83rem;text-align:center;color:var(--grey);font-variant-numeric:tabular-nums}
+svg{width:100%;height:auto;display:block;margin-bottom:.26rem}
+.table{display:grid;grid-template-columns:repeat(2,1fr);margin-top:.86rem;border-top:1px solid var(--edge);gap:1rem;padding-top:.68rem}
+.result{padding:1rem 1.1rem;background:#e4f1ed;margin-top:1.25rem}
+.eq{gap:.5rem 2rem;justify-content:space-between}
+.equation{font-size:clamp(1.5rem,3vw,1.93rem);letter-spacing:.03em;font-variant-numeric:tabular-nums}
+.head p,.eq span{color:var(--grey);font-size:.9rem}
+code{background:#eef3f3;border:1px solid #d2e1df;padding:.21rem .45rem;border-radius:.28rem;overflow-wrap:anywhere;font:1rem/1.9 Consolas,monospace;color:#223f41}
+.explain{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid var(--edge);align-items:flex-start;display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.explain p{margin-top:.55rem;font-size:.94rem}
+footer{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--edge);color:var(--grey);font-size:.86rem}
+.small{font-size:.86rem;color:var(--grey)}
+#note{margin-top:.4rem}
+#source{margin:.33rem 0}
+#left .route strong{color:var(--sea)}
+#right .route strong{color:var(--red)}
+@media(max-width:780px){.moves,.explain{grid-template-columns:1fr}.strip{gap:.6rem;padding:.75rem}.moves{gap:1.24rem}.route p{font-size:.84rem}.table{gap:.64rem}.table div{font-size:.92rem}}
+@media(max-width:480px){.choice{width:100%;display:flex;flex-wrap:wrap}.strip{gap:.85rem}.choice:first-child{justify-content:flex-start}.choice:first-child select{flex:1;min-width:80px}.choice:nth-child(2) select{flex:1;min-width:142px}figcaption{font-size:.77rem}.result{padding:.83rem}.explain{gap:1rem}header{gap:.5rem}.route{gap:.25rem}}
+@media print{.strip,header nav,#language{display:none}main{padding:0;max-width:none}body{font-size:11pt}.moves,.explain{grid-template-columns:1fr 1fr}figure,.result,.explain{break-inside:avoid}h1{margin:.6rem 0}.result{border:1px solid var(--sea)}button{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><small id="series">TWELVE SQUARES · TABLE 1</small>
+<nav><a href="../paper/squares.pdf#page=10" id="paper">Paper, p. 10</a><a href="strip.md" id="map">All 123 checks</a><button type="button" id="language">日本語</button></nav></header>
+<h1 id="title">Two orders of the same slides</h1>
+<p id="intro">Follow two tiles down by one site. Why do the two paths end at the same board? What ranks occur along the way?</p>
+<div class="strip">
+ <div class="choice"><label id="rowlabel" for="row">Row</label><button type="button" id="prev">←</button><select id="row"></select><button type="button" id="next">→</button></div>
+ <div class="choice"><label for="orientation" id="which">Strip</label><select id="orientation"></select></div>
+ <label class="check"><input type="checkbox" id="number" checked><span id="show">Show ranks</span></label>
+</div>
+<p class="terms" id="terms"></p>
+<section class="moves" id="products" aria-label="The two paths">
+<div id="left"></div><div id="right"></div>
+</section>
+<div class="result" aria-live="polite">
+<div class="eq"><span id="eqname"></span><div id="equation" class="equation"></div></div>
+<p id="note"></p>
+</div>
+<section class="explain">
+<div><h2 id="readcode"></h2><p id="source"></p><p><code id="code"></code></p>
+<p id="why"></p></div>
+<div><h2 id="other"></h2><p id="turn"></p><p id="scope"></p></div>
+</section>
+<footer>Hikaru Nakashima · <span id="author"></span> · <a href="strip_table.py" id="check"></a> · <a href="../src/StripCore.lean">StripCore.lean</a></footer>
+<noscript>For a version without JavaScript, open <a href="strip.md">the table of source lines</a>.</noscript>
+</main>
+<script type="application/json" id="stripData">{"rows":[{"index":1,"paper":551,"digits":"011110001111","a":1,"b":2,"rel":"ha=bh","words":["h","a","b","h"],"pairs":[[1,3],[1,2],[2,3],[1,3]],"occurrences":[{"line":1554,"args":[65310,1,2,19,18,35,19],"pairs":[[1,3],[1,2],[2,3],[1,3]]},{"line":1583,"args":[61935,6,5,360,359,376,360],"pairs":[[6,8],[6,7],[7,8],[6,8]]},{"line":1612,"args":[63615,6,5,343,342,359,343],"pairs":[[5,7],[5,6],[6,7],[5,7]]},{"line":1641,"args":[34815,9,10,684,683,700,684],"pairs":[[10,12],[10,11],[11,12],[10,12]]}]},{"index":2,"paper":552,"digits":"101101001111","a":0,"b":2,"rel":"ia=bi","words":["i","a","b","i"],"pairs":[[1,4],[1,2],[2,3],[1,4]],"occurrences":[{"line":1555,"args":[65325,0,2,20,18,35,20],"pairs":[[1,4],[1,2],[2,3],[1,4]]},{"line":1584,"args":[61935,7,5,344,359,376,344],"pairs":[[5,8],[6,7],[7,8],[5,8]]},{"line":1613,"args":[62655,7,5,344,342,359,344],"pairs":[[5,8],[5,6],[6,7],[5,8]]},{"line":1642,"args":[34815,8,10,668,683,700,668],"pairs":[[9,12],[10,11],[11,12],[9,12]]}]},{"index":3,"paper":553,"digits":"111100001111","a":0,"b":1,"rel":"ih=mi","words":["i","h","m","i"],"pairs":[[1,4],[1,3],[2,4],[1,4]],"occurrences":[{"line":1556,"args":[65295,0,1,20,19,36,20],"pairs":[[1,4],[1,3],[2,4],[1,4]]},{"line":1585,"args":[62415,7,6,344,343,360,344],"pairs":[[5,8],[5,7],[6,8],[5,8]]},{"line":1614,"args":[61695,7,6,344,343,360,344],"pairs":[[5,8],[5,7],[6,8],[5,8]]},{"line":1643,"args":[50175,8,9,668,667,684,668],"pairs":[[9,12],[9,11],[10,12],[9,12]]}]},{"index":4,"paper":554,"digits":"111100001111","a":0,"b":2,"rel":"ib=ci","words":["i","b","c","i"],"pairs":[[1,4],[2,3],[3,4],[1,4]],"occurrences":[{"line":1557,"args":[65295,0,2,20,35,52,20],"pairs":[[1,4],[2,3],[3,4],[1,4]]},{"line":1586,"args":[62895,7,5,344,342,359,344],"pairs":[[5,8],[5,6],[6,7],[5,8]]},{"line":1615,"args":[61695,7,5,344,359,376,344],"pairs":[[5,8],[6,7],[7,8],[5,8]]},{"line":1644,"args":[42495,8,10,668,666,683,668],"pairs":[[9,12],[9,10],[10,11],[9,12]]}]},{"index":5,"paper":555,"digits":"101101011110","a":0,"b":2,"rel":"jh=mj","words":["j","h","m","j"],"pairs":[[1,5],[1,3],[2,4],[1,5]],"occurrences":[{"line":1558,"args":[63405,0,2,21,19,36,21],"pairs":[[1,5],[1,3],[2,4],[1,5]]},{"line":1587,"args":[61950,7,5,328,343,360,328],"pairs":[[4,8],[5,7],[6,8],[4,8]]},{"line":1616,"args":[58815,7,5,345,343,360,345],"pairs":[[5,9],[5,7],[6,8],[5,9]]},{"line":1645,"args":[36735,8,10,652,667,684,652],"pairs":[[8,12],[9,11],[10,12],[8,12]]}]},{"index":6,"paper":556,"digits":"111101001110","a":0,"b":2,"rel":"jb=cj","words":["j","b","c","j"],"pairs":[[1,5],[2,3],[3,4],[1,5]],"occurrences":[{"line":1559,"args":[63279,0,2,21,35,52,21],"pairs":[[1,5],[2,3],[3,4],[1,5]]},{"line":1588,"args":[62958,7,5,328,342,359,328],"pairs":[[4,8],[5,6],[6,7],[4,8]]},{"line":1617,"args":[58623,7,5,345,359,376,345],"pairs":[[5,9],[6,7],[7,8],[5,9]]},{"line":1646,"args":[42879,8,10,652,666,683,652],"pairs":[[8,12],[9,10],[10,11],[8,12]]}]},{"index":7,"paper":557,"digits":"111100011110","a":0,"b":2,"rel":"jm=pj","words":["j","m","p","j"],"pairs":[[1,5],[2,4],[3,5],[1,5]],"occurrences":[{"line":1560,"args":[63375,0,2,21,36,53,21],"pairs":[[1,5],[2,4],[3,5],[1,5]]},{"line":1589,"args":[62910,7,5,328,326,343,328],"pairs":[[4,8],[4,6],[5,7],[4,8]]},{"line":1618,"args":[57855,7,5,345,360,377,345],"pairs":[[5,9],[6,8],[7,9],[5,9]]},{"line":1647,"args":[44415,8,10,652,650,667,652],"pairs":[[8,12],[8,10],[9,11],[8,12]]}]},{"index":8,"paper":558,"digits":"111101011100","a":0,"b":2,"rel":"km=pk","words":["k","m","p","k"],"pairs":[[1,6],[2,4],[3,5],[1,6]],"occurrences":[{"line":1561,"args":[62383,0,2,22,36,53,22],"pairs":[[1,6],[2,4],[3,5],[1,6]]},{"line":1590,"args":[62972,7,5,312,326,343,312],"pairs":[[3,8],[4,6],[5,7],[3,8]]},{"line":1619,"args":[50687,7,5,346,360,377,346],"pairs":[[5,10],[6,8],[7,9],[5,10]]},{"line":1648,"args":[44863,8,10,636,650,667,636],"pairs":[[7,12],[8,10],[9,11],[7,12]]}]},{"index":9,"paper":559,"digits":"111100001111","a":1,"b":2,"rel":"mb=cm","words":["m","b","c","m"],"pairs":[[2,4],[2,3],[3,4],[2,4]],"occurrences":[{"line":1562,"args":[65295,1,2,36,35,52,36],"pairs":[[2,4],[2,3],[3,4],[2,4]]},{"line":1591,"args":[63855,6,5,343,342,359,343],"pairs":[[5,7],[5,6],[6,7],[5,7]]},{"line":1620,"args":[61695,6,5,360,359,376,360],"pairs":[[6,8],[6,7],[7,8],[6,8]]},{"line":1649,"args":[38655,9,10,667,666,683,667],"pairs":[[9,11],[9,10],[10,11],[9,11]]}]},{"index":10,"paper":560,"digits":"111100111100","a":0,"b":1,"rel":"kj=ok","words":["k","j","o","k"],"pairs":[[1,6],[1,5],[2,6],[1,6]],"occurrences":[{"line":1563,"args":[62415,0,1,22,21,38,22],"pairs":[[1,6],[1,5],[2,6],[1,6]]},{"line":1592,"args":[62460,7,6,312,311,328,312],"pairs":[[3,8],[3,7],[4,8],[3,8]]},{"line":1621,"args":[50175,7,6,346,345,362,346],"pairs":[[5,10],[5,9],[6,10],[5,10]]},{"line":1650,"args":[53055,8,9,636,635,652,636],"pairs":[[7,12],[7,11],[8,12],[7,12]]}]},{"index":11,"paper":561,"digits":"101111011010","a":2,"b":5,"rel":"mM=Mm","words":["m","-M","-M","m"],"pairs":[[2,4],[5,7],[5,7],[2,4]],"occurrences":[{"line":1564,"args":[62909,2,5,36,343,343,36],"pairs":[[2,4],[5,7],[5,7],[2,4]]},{"line":1593,"args":[63934,5,2,343,36,36,343],"pairs":[[5,7],[2,4],[2,4],[5,7]]},{"line":1622,"args":[44479,5,10,360,667,667,360],"pairs":[[6,8],[9,11],[9,11],[6,8]]},{"line":1651,"args":[40319,10,5,667,360,360,667],"pairs":[[9,11],[6,8],[6,8],[9,11]]}]},{"index":12,"paper":562,"digits":"111111000011","a":2,"b":5,"rel":"cC=Cc","words":["c","-C","-C","c"],"pairs":[[3,4],[5,6],[5,6],[3,4]],"occurrences":[{"line":1565,"args":[64575,2,5,52,342,342,52],"pairs":[[3,4],[5,6],[5,6],[3,4]]},{"line":1594,"args":[64935,5,2,342,52,52,342],"pairs":[[5,6],[3,4],[3,4],[5,6]]},{"line":1623,"args":[15615,5,10,376,666,666,376],"pairs":[[7,8],[9,10],[9,10],[7,8]]},{"line":1652,"args":[46575,10,5,666,376,376,666],"pairs":[[9,10],[7,8],[7,8],[9,10]]}]},{"index":13,"paper":563,"digits":"111111001010","a":2,"b":5,"rel":"cM=Mc","words":["c","-M","-M","c"],"pairs":[[3,4],[5,7],[5,7],[3,4]],"occurrences":[{"line":1566,"args":[62783,2,5,52,343,343,52],"pairs":[[3,4],[5,7],[5,7],[3,4]]},{"line":1595,"args":[64942,5,2,342,36,36,342],"pairs":[[5,6],[2,4],[2,4],[5,6]]},{"line":1624,"args":[44287,5,10,376,667,667,376],"pairs":[[7,8],[9,11],[9,11],[7,8]]},{"line":1653,"args":[46463,10,5,666,360,360,666],"pairs":[[9,10],[6,8],[6,8],[9,10]]}]},{"index":14,"paper":564,"digits":"111111011000","a":2,"b":5,"rel":"pH=Hp","words":["p","-H","-H","p"],"pairs":[[3,5],[6,8],[6,8],[3,5]],"occurrences":[{"line":1567,"args":[61887,2,5,53,360,360,53],"pairs":[[3,5],[6,8],[6,8],[3,5]]},{"line":1596,"args":[64956,5,2,326,19,19,326],"pairs":[[4,6],[1,3],[1,3],[4,6]]},{"line":1625,"args":[36351,5,10,377,684,684,377],"pairs":[[7,9],[10,12],[10,12],[7,9]]},{"line":1654,"args":[48447,10,5,650,343,343,650],"pairs":[[8,10],[5,7],[5,7],[8,10]]}]},{"index":15,"paper":565,"digits":"111101100011","a":0,"b":5,"rel":"k=jC","words":["k","-C","1","j"],"pairs":[[1,6],[5,6],[6,6],[1,5]],"occurrences":[{"line":1568,"args":[64623,0,5,22,342,0,21],"pairs":[[1,6],[5,6],[6,6],[1,5]]},{"line":1597,"args":[63399,7,2,328,0,52,312],"pairs":[[4,8],[3,3],[3,4],[3,8]]},{"line":1626,"args":[14079,7,10,346,666,0,345],"pairs":[[5,10],[9,10],[10,10],[5,9]]},{"line":1655,"args":[58863,8,5,652,0,376,636],"pairs":[[8,12],[7,7],[7,8],[7,12]]}]},{"index":16,"paper":566,"digits":"111101110010","a":0,"b":5,"rel":"l=kB","words":["l","-B","1","k"],"pairs":[[1,7],[6,7],[7,7],[1,6]],"occurrences":[{"line":1569,"args":[62703,0,5,23,359,0,22],"pairs":[[1,7],[6,7],[7,7],[1,6]]},{"line":1598,"args":[63414,7,2,312,0,35,296],"pairs":[[3,8],[2,2],[2,3],[2,8]]},{"line":1627,"args":[10239,7,10,347,683,0,346],"pairs":[[5,11],[10,11],[11,11],[5,10]]},{"line":1656,"args":[60783,8,5,636,0,359,620],"pairs":[[7,12],[6,6],[6,7],[6,12]]}]},{"index":17,"paper":567,"digits":"111001101101","a":0,"b":6,"rel":"Nj=iO","words":["j","-O","-N","i"],"pairs":[[1,5],[3,7],[4,7],[1,4]],"occurrences":[{"line":1570,"args":[64359,0,6,21,311,327,20],"pairs":[[1,5],[3,7],[4,7],[1,4]]},{"line":1599,"args":[63183,7,1,344,37,38,328],"pairs":[[5,8],[2,5],[2,6],[4,8]]},{"line":1628,"args":[55023,7,9,345,635,651,344],"pairs":[[5,9],[7,11],[8,11],[5,8]]},{"line":1657,"args":[25599,8,6,668,361,362,652],"pairs":[[9,12],[6,9],[6,10],[8,12]]}]},{"index":18,"paper":568,"digits":"111010101101","a":1,"b":6,"rel":"Nm=bO","words":["m","-O","-N","b"],"pairs":[[2,4],[3,7],[4,7],[2,3]],"occurrences":[{"line":1571,"args":[64343,1,6,36,311,327,35],"pairs":[[2,4],[3,7],[4,7],[2,3]]},{"line":1600,"args":[64207,6,1,359,37,38,343],"pairs":[[6,7],[2,5],[2,6],[5,7]]},{"line":1629,"args":[56047,6,9,360,635,651,359],"pairs":[[6,8],[7,11],[8,11],[6,7]]},{"line":1658,"args":[21503,9,6,683,361,362,667],"pairs":[[10,11],[6,9],[6,10],[9,11]]}]},{"index":19,"paper":569,"digits":"111100101101","a":0,"b":6,"rel":"Mj=iN","words":["j","-N","-M","i"],"pairs":[[1,5],[4,7],[5,7],[1,4]],"occurrences":[{"line":1572,"args":[64335,0,6,21,327,343,20],"pairs":[[1,5],[4,7],[5,7],[1,4]]},{"line":1601,"args":[63375,7,1,344,36,37,328],"pairs":[[5,8],[2,4],[2,5],[4,8]]},{"line":1630,"args":[54015,7,9,345,651,667,344],"pairs":[[5,9],[8,11],[9,11],[5,8]]},{"line":1659,"args":[57855,8,6,668,360,361,652],"pairs":[[9,12],[6,8],[6,9],[8,12]]}]},{"index":20,"paper":570,"digits":"111110101001","a":1,"b":6,"rel":"Mn=mN","words":["n","-N","-M","m"],"pairs":[[2,5],[4,7],[5,7],[2,4]],"occurrences":[{"line":1573,"args":[63839,1,6,37,327,343,36],"pairs":[[2,5],[4,7],[5,7],[2,4]]},{"line":1602,"args":[64459,6,1,343,36,37,327],"pairs":[[5,7],[2,4],[2,5],[4,7]]},{"line":1631,"args":[39679,6,9,361,651,667,360],"pairs":[[6,9],[8,11],[9,11],[6,8]]},{"line":1660,"args":[54239,9,6,667,360,361,651],"pairs":[[9,11],[6,8],[6,9],[8,11]]}]},{"index":21,"paper":571,"digits":"111110101100","a":1,"b":6,"rel":"In=mJ","words":["n","-J","-I","m"],"pairs":[[2,5],[4,8],[5,8],[2,4]],"occurrences":[{"line":1574,"args":[62303,1,6,37,328,344,36],"pairs":[[2,5],[4,8],[5,8],[2,4]]},{"line":1603,"args":[64462,6,1,343,20,21,327],"pairs":[[5,7],[1,4],[1,5],[4,7]]},{"line":1632,"args":[51967,6,9,361,652,668,360],"pairs":[[6,9],[8,12],[9,12],[6,8]]},{"line":1661,"args":[54143,9,6,667,344,345,651],"pairs":[[9,11],[5,8],[5,9],[8,11]]}]},{"index":22,"paper":572,"digits":"111100011110","a":0,"b":7,"rel":"Ij=iJ","words":["j","-J","-I","i"],"pairs":[[1,5],[4,8],[5,8],[1,4]],"occurrences":[{"line":1575,"args":[63375,0,7,21,328,344,20],"pairs":[[1,5],[4,8],[5,8],[1,4]]},{"line":1604,"args":[63375,7,0,344,20,21,328],"pairs":[[5,8],[1,4],[1,5],[4,8]]},{"line":1633,"args":[57855,7,8,345,652,668,344],"pairs":[[5,9],[8,12],[9,12],[5,8]]},{"line":1662,"args":[57855,8,7,668,344,345,652],"pairs":[[9,12],[5,8],[5,9],[8,12]]}]},{"index":23,"paper":573,"digits":"111100111100","a":0,"b":6,"rel":"Hk=jI","words":["k","-I","-H","j"],"pairs":[[1,6],[5,8],[6,8],[1,5]],"occurrences":[{"line":1576,"args":[62415,0,6,22,344,360,21],"pairs":[[1,6],[5,8],[6,8],[1,5]]},{"line":1605,"args":[63390,7,1,328,19,20,312],"pairs":[[4,8],[1,3],[1,4],[3,8]]},{"line":1634,"args":[50175,7,9,346,668,684,345],"pairs":[[5,10],[9,12],[10,12],[5,9]]},{"line":1663,"args":[59775,8,6,652,343,344,636],"pairs":[[8,12],[5,7],[5,8],[7,12]]}]},{"index":24,"paper":574,"digits":"111111011000","a":2,"b":7,"rel":"Ip=cJ","words":["p","-J","-I","c"],"pairs":[[3,5],[4,8],[5,8],[3,4]],"occurrences":[{"line":1577,"args":[61887,2,7,53,328,344,52],"pairs":[[3,5],[4,8],[5,8],[3,4]]},{"line":1606,"args":[65001,5,0,342,20,21,326],"pairs":[[5,6],[1,4],[1,5],[4,6]]},{"line":1635,"args":[36351,5,8,377,652,668,376],"pairs":[[7,9],[8,12],[9,12],[7,8]]},{"line":1664,"args":[47007,10,7,666,344,345,650],"pairs":[[9,10],[5,8],[5,9],[8,10]]}]},{"index":25,"paper":575,"digits":"011110111100","a":1,"b":7,"rel":"Jj=iK","words":["j","-K","-J","i"],"pairs":[[1,5],[3,8],[4,8],[1,4]],"occurrences":[{"line":1578,"args":[62430,1,7,21,312,328,20],"pairs":[[1,5],[3,8],[4,8],[1,4]]},{"line":1607,"args":[62445,6,0,344,21,22,328],"pairs":[[5,8],[1,5],[1,6],[4,8]]},{"line":1636,"args":[52095,6,8,345,636,652,344],"pairs":[[5,9],[7,12],[8,12],[5,8]]},{"line":1665,"args":[51135,9,7,668,345,346,652],"pairs":[[9,12],[5,9],[5,10],[8,12]]}]},{"index":26,"paper":576,"digits":"011110011110","a":1,"b":7,"rel":"Ji=hK","words":["i","-K","-J","h"],"pairs":[[1,4],[3,8],[4,8],[1,3]],"occurrences":[{"line":1579,"args":[63390,1,7,20,312,328,19],"pairs":[[1,4],[3,8],[4,8],[1,3]]},{"line":1608,"args":[62415,6,0,360,21,22,344],"pairs":[[6,8],[1,5],[1,6],[5,8]]},{"line":1637,"args":[59775,6,8,344,636,652,343],"pairs":[[5,8],[7,12],[8,12],[5,7]]},{"line":1666,"args":[50175,9,7,684,345,346,668],"pairs":[[10,12],[5,9],[5,10],[9,12]]}]}],"ends":[{"line":1672,"args":[53214,1,9,21,652,652,21],"printed":[53214,1,9,21,652,652,21]},{"line":1673,"args":[40926,1,10,21,667,667,21],"printed":[40926,1,10,21,667,667,21]},{"line":1674,"args":[16350,1,10,21,666,666,21],"printed":[16350,1,10,21,666,666,21]},{"line":1675,"args":[48606,1,10,21,650,650,21],"printed":[48606,1,10,21,650,650,21]},{"line":1676,"args":[53181,2,9,36,652,652,36],"printed":[53181,2,9,36,652,652,36]},{"line":1677,"args":[40893,2,10,36,667,667,36],"printed":[40893,2,10,36,667,667,36]},{"line":1678,"args":[16317,2,10,36,666,666,36],"printed":[16317,2,10,36,666,666,36]},{"line":1679,"args":[48573,2,10,36,650,650,36],"printed":[48573,2,10,36,650,650,36]},{"line":1680,"args":[53055,2,9,52,652,652,52],"printed":[53055,2,9,52,652,652,52]},{"line":1681,"args":[40767,2,10,52,667,667,52],"printed":[40767,2,10,52,667,667,52]},{"line":1682,"args":[16191,2,10,52,666,666,52],"printed":[16191,2,10,52,666,666,52]},{"line":1683,"args":[48447,2,10,52,650,650,52],"printed":[48447,2,10,52,650,650,52]},{"line":1684,"args":[12223,2,8,53,652,652,53],"printed":[53151,2,9,53,652,652,53]},{"line":1685,"args":[8127,2,9,53,667,667,53],"printed":[40863,2,10,53,667,667,53]},{"line":1686,"args":[15807,2,10,53,666,666,53],"printed":[16287,2,10,53,666,666,53]},{"line":1687,"args":[48319,2,10,53,650,650,53],"printed":[48543,2,10,53,650,650,53]}],"bridges":[{"line":1692,"args":[30647,2,7,52,313,329,0]},{"line":1693,"args":[29631,2,7,53,329,345,52]},{"line":1696,"args":[14327,7,10,330,666,0,329]}]}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id),put=(id,text)=>{$(id).textContent=text}
+const data=JSON.parse($('stripData').textContent)
+let ja=location.hash==='#ja'||new URLSearchParams(location.search).get('lang')==='ja'
+const t=(a,b)=>ja?b:a, snake=[0,1,2,3,7,6,5,4,8,9,10,11,15,14,13,12]
+const mAt=(m,i)=>!!(m&(1<<i))
+function moved(m,i){
+ if(!mAt(m,i)||mAt(m,i+4)||i>=12)throw new Error('Illegal move')
+ return m^(17<<i)
+}
+function rank(m,k){return snake.slice(0,snake.indexOf(k)+1).filter(i=>mAt(m,i)).length}
+function name(key){
+ if(key==='1')return '1'
+ const z=key.slice(-1),u=z.toLowerCase()
+ return (u==='l'?'ℓ':u)+(z===u?'':'′')+(key.startsWith('-')?'⁻¹':'')
+}
+function equation(q){return [...q.rel].map(z=>z==='='?' = ':name(z)).join('')}
+function site(i){return [17+32*(i%4),17+32*(i>>2)]}
+function make(tag,cl,text){
+ const x=document.createElement(tag)
+ if(cl)x.className=cl
+ if(text!=null)x.textContent=text
+ return x
+}
+function draw(m,from,to,accent,caption){
+ const f=make('figure')
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+ svg.setAttribute('viewBox','0 0 130 130')
+ svg.setAttribute('role','img')
+ const state=snake.filter(i=>mAt(m,i))
+ svg.setAttribute('aria-label',caption+'. '+t('Occupied sites in rank order ','順位順に並べた占有マス ')+state.join(', '))
+ const add=(tag,att,label)=>{
+   const el=document.createElementNS(svg.namespaceURI,tag)
+   for(const [k,v]of Object.entries(att))el.setAttribute(k,v)
+   if(label!=null)el.textContent=label
+   svg.appendChild(el)
+ }
+ for(let k=0;k<16;k++){
+  const [x,y]=site(k)
+  add('rect',{x:x-15,y:y-15,width:30,height:30,rx:3,fill:mAt(m,k)?'#edf1ef':'#fffefa',stroke:'#c4d2ce','stroke-width':.65})
+ }
+ if($('number').checked){
+   add('polyline',{points:snake.map(i=>site(i).join(',')).join(' '),fill:'none',stroke:'#98a9a6','stroke-width':1.25,'stroke-dasharray':'2 3'})
+ }
+ for(let k=0;k<16;k++){
+  const [x,y]=site(k),on=mAt(m,k),chosen=k===from||k===to
+  if(on)add('circle',{cx:x,cy:y,r:11.8,fill:chosen?accent:'#23404c'})
+  if(on||!$('number').checked)add('text',{x:x,y:y+3.55,'font-size':10.75,'font-family':'system-ui,sans-serif','font-weight':'600','text-anchor':'middle',fill:on?'white':'#576d76'},$('number').checked?rank(m,k):k)
+ }
+ if(from!==null){
+   const [x,y]=site(from)
+   add('path',{d:'M'+x+' '+(y+13)+'v18m-5 -5l5 5 5 -5',stroke:accent,'stroke-width':2.2,'stroke-linecap':'round','stroke-linejoin':'round',fill:'none'})
+ }
+ f.append(svg,make('figcaption','',caption))
+ return f
+}
+function route(place,m,i,j,rec,k,accent){
+ const u=moved(m,i),v=moved(u,j)
+ const title=make('div','route')
+ title.append(make('strong','',t('From site ','マス')+i+t(' first','の駒を先に')),make('p','',i+' → '+(i+4)+'  /  '+j+' → '+(j+4)))
+ const r=make('div','boards')
+ r.append(draw(m,i,null,accent,t('Start','最初')),draw(u,j,i+4,accent,t('One slide','1手後')),draw(v,null,null,accent,t('End','2手後')))
+ const reads=make('div','table')
+ for(const [x,y,s,g] of [[m,u,i,0],[u,v,j,1]]){
+   const p=rank(x,s),q=rank(y,s+4),code=p===q?0:(s>>2)*256+16*p+q
+   if(p!==rec.pairs[k+g][0]||q!==rec.pairs[k+g][1]||code!==rec.args[k+g+3])throw new Error('Rank or code differs')
+   const z=make('div')
+   z.append(make('strong','',t('Rank ','順位 ')+p+' → '+q),make('div','small',t('Gap ','段 ')+(s>>2)+t(' · code ',' ・ 符号 ')+code))
+   reads.append(z)
+ }
+ $(place).replaceChildren(title,r,reads)
+ return v
+}
+function change(){
+ const index=+$('row').value,no=+$('orientation').value,q=data.rows[index-1],rec=q.occurrences[no]
+ $('prev').disabled=index===1;$('next').disabled=index===26
+ const [m,i,j]=rec.args
+ const p=route('left',m,i,j,rec,0,'#006751'),r=route('right',m,j,i,rec,2,'#a33d17')
+ if(p!==r)throw new Error('Endpoints differ')
+ put('terms',$('number').checked?t('Read occupied sites along the dotted snake, beginning in the top left. These numbers are ranks at the current instant. The arrows in the headings use fixed site numbers.','左上から点線に沿い、駒のあるマスだけを数えます。丸の番号はその時点の順位です。見出しの矢印には固定のマス番号を使います。'):t('Sites 0–15 run from left to right across each row. A white cell is vacant. Each arrow marks the next slide.','各段を左から順に、マスに0〜15の番号を振ります。白いマスは空きです。矢印は次の手を示します。'))
+ const [a,b,c,d]=q.words.map(name)
+ const mul=(x,y)=>(x==='1'?y:y==='1'?x:x+' '+y)
+ put('eqname',t('Table 1, row ','表1、第')+index+t(' · standard upper strip','行 ・ 上側の標準配置'))
+ put('equation',equation(q))
+ const ref=mul(a,b)+' = '+mul(c,d)
+ const extra=index===17?t(' Multiply on the left by n′ and on the right by o′.',' 左から n′、右から o′ を掛けると表の式です。'):''
+ put('note',t('Before rearranging, the two paths in the standard orientation give ','標準配置の2通りを順に掛けると、整理前の式は ')+ref+t('.',' です。')+extra+(no?t(' The diagrams show the corresponding copy.',' 図には対応する別の配置を表示しています。'):''))
+ const link=make('a','',t('Open line ','Leanの')+rec.line+t(' in Lean','行目へ'))
+ link.href='../src/StripCore.lean#L'+rec.line
+ const origin=make('a','',t('TeX row','論文の該当行'))
+ origin.href='../paper/squares.tex#L'+q.paper
+ $('source').replaceChildren(link,document.createTextNode('  ·  Flat.di'+no+'  ·  '),origin)
+ put('code','h.sq '+rec.args.join(' '))
+ put('why',t('The first number encodes the board by a sum of powers of two. Next come the two source sites and the four codes in the order shown above. With old and new ranks p, q and row gap g the code is 256g + 16p + q, or 0 when p = q.','最初の数は、駒があるマス番号を指数とする2の冪の和です。次に移動元2個、上の図の順に符号4個が続きます。上から数えた段の境を g = 0, 1, 2、移動前後の順位を p, q とすると、符号は 256g + 16p + q です。p = q のときだけ 0 とします。'))
+ put('turn',[t('The upper three rows move. The bottom row stays full.','上3段で動かし、最下段を埋めておきます。'),t('Turn the upper three rows by 180°. To keep both moves downward, read from the opposite corner of the commuting square.','上3段を半回転します。2手とも下向きにするため、もとの2手を終えた盤から逆向きに読みます。'),t('Reflect the strip left to right and move it down one row to preserve the snake order. The top row stays full.','蛇行の向きを保つように左右反転し、1段下げます。最上段は埋まっています。'),t('Take the turned copy first, then reflect and move down. The initial board comes from the far corner of the original square.','半回転してから左右反転し、1段下げます。もとの2手を終えた盤から逆向きに読みます。')][no])
+}
+function initialize(){
+ const n=+$('row').value||17,k=+$('orientation').value||0
+ document.documentElement.lang=ja?'ja':'en'
+ put('language',t('日本語','English'))
+ put('title',t('Two orders of the same slides','同じ2手を逆の順序で動かす'))
+ document.title=$('title').textContent+' · Hikaru Nakashima'
+ put('series',t('TWELVE SQUARES · TABLE 1','12枚の証明 表1'))
+ put('paper',t('Paper, p. 10','論文10頁'));put('map',t('All 123 checks','全123件の対応表'))
+ put('intro',t('Slide two tiles down by one site each. The final board is the same either way. Check how the ranks change at the intermediate board.','2枚の駒を、それぞれ1マス下へ動かします。最後の盤は同じです。順序によって途中の順位がどう変わるかを確かめてください。'))
+ put('rowlabel',t('Row','行'));put('which',t('Strip','帯'));put('show',t('Show ranks','順位を表示'))
+ $('prev').ariaLabel=t('Previous row','前の行');$('next').ariaLabel=t('Next row','次の行')
+ $('products').ariaLabel=t('Two paths','2通りの道')
+ $('row').replaceChildren(...data.rows.map(r=>new Option(String(r.index),String(r.index))))
+ $('row').value=String(n)
+ $('orientation').replaceChildren(...[t('Upper','上側'),t('Upper, turned','上側・半回転'),t('Lower','下側'),t('Lower, turned','下側・半回転')].map((a,i)=>new Option(a,String(i))))
+ $('orientation').value=String(k)
+ put('readcode',t('From the board to Lean','盤からLeanの行へ'));put('other',t('Why four copies?','なぜ4通りあるのか'))
+ put('scope',t('The two slide edges have no common endpoint. Hence either order is legal. Lemma 8 identifies based slides by their gap and ranks. The group consequences require the argument of Sections 6–7.','2本の辺に共通の端点がないため、どちらの順序でも合法です。補題8を用いると段と順位だけで群の元を特定できます。この先の群の議論は本論6〜7節で行います。'))
+ put('author',t('Reader’s guide to the first report','第一報を読むための資料'));put('check',t('Recompute','再計算する'))
+ change()
+}
+$('language').onclick=()=>{ja=!ja;initialize()}
+for(const n of ['row','orientation','number'])$(n).onchange=change
+$('prev').onclick=()=>{$('row').value=String(+$('row').value-1);change()}
+$('next').onclick=()=>{$('row').value=String(+$('row').value+1);change()}
+initialize()
+</script>
+</body>
+</html>

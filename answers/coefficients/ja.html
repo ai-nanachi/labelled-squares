@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<title>同型があるのに、中心を取ると情報が消える · Hikaru Nakashima</title>
+<style>:root{--ink:#152e34;--muted:#465e64;--accent:#006149;--edge:#b6cdc5;--sand:#f8f7f2;--coral:#a3401d;--bg:#fffefb}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,"Yu Mincho",serif;margin:0}
+main{margin:auto;padding:1.25rem clamp(1rem,5vw,3rem) 3rem;max-width:56rem;overflow-wrap:anywhere}
+h1,h2{line-height:1.23;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2rem,5.1vw,2.86rem);margin:1.5rem 0 1.25rem}
+h2{font-size:clamp(1.43rem,3.4vw,1.82rem);margin:2.2rem 0 1rem;border-top:1px solid var(--edge);padding-top:1.2rem}
+nav,footer,.hint,.credits,.bar,button,table,html:lang(ja) section{font-family:system-ui,"Yu Gothic",Meiryo,sans-serif}
+html:lang(ja) section{font-size:1rem;line-height:1.88}
+html:lang(ja) h1,html:lang(ja) h2{font-family:"Yu Mincho",serif;line-height:1.4;letter-spacing:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.header,footer,.bar{display:flex;align-items:center;gap:.72rem 1rem;flex-wrap:wrap;justify-content:space-between}
+.header{border-bottom:1px solid var(--edge);padding-bottom:.96rem;font-size:.94rem;font-weight:600}
+.header span{font-size:.86rem;letter-spacing:.025em}
+.by,footer{line-height:1.8;font-size:.95rem}
+.hint{background:#e7f3ed;font-size:.91rem;border-left:3px solid var(--accent);padding:.65rem .9rem;margin:1.25rem 0}
+section>p:first-child{margin-top:1.2rem}
+.lean{color:var(--coral);font-weight:600}
+.lean span{font:normal .85em system-ui,sans-serif}
+p{margin:.86rem 0}
+strong{font-weight:700}
+li{padding-left:.22rem;margin:.8rem 0}
+ol{padding-left:1.4rem}
+li::marker{font-weight:bold;color:var(--accent)}
+.table{margin:1.45rem 0;overflow-x:auto}
+table{font-size:.91rem;width:100%;border-collapse:collapse;line-height:1.52}
+tr{border-bottom:1px solid #cfdcd9}
+th,td{padding:.66rem .74rem;text-align:left;vertical-align:top}
+th{background:#e7eeea;color:var(--ink)}
+tr:nth-child(even){background:#f8f8f4}
+.number{font-variant-numeric:tabular-nums;min-width:33rem}
+.number td,.number th{text-align:right}
+.number tr:last-child{font-weight:bold;color:var(--accent)}
+.directions td:first-child{width:31%}
+.directions td:nth-child(2){width:24%}
+.math{font:1.06em "Cambria Math",Cambria,"Times New Roman",serif;font-variant-numeric:lining-nums}
+.math sub{letter-spacing:0}
+.display{text-align:center;font-size:1.18em;background:var(--sand);padding:.65rem}
+pre,code{font-family:Consolas,ui-monospace,monospace}
+code{font-size:.92em;background:#f2f4ef;border-radius:.17em;padding:.06rem .18rem}
+pre{margin:1.25em 0;background:var(--sand);font-size:1rem;padding:.83em 1em;overflow:auto;border:1px solid #dce4e0}
+.smallboard{text-align:center;font-weight:500;line-height:1.57;letter-spacing:.065em}
+.smallboard:lang(ja){letter-spacing:0}
+pre code{background:none;padding:0}
+footer{margin-top:2.25rem;border-top:1px solid var(--edge);padding-top:1.15rem}
+.credits{font-size:.87rem;color:var(--muted)}
+dialog{max-width:min(94vw,62rem);width:60rem;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:0;max-height:92vh}
+dialog::backdrop{background:rgba(6,29,35,.56)}
+.bar{padding:.76rem 1rem;font-size:.96rem;background:#ecf2ef}
+.bar strong{overflow-wrap:anywhere}
+.bar.bottom{font-size:.88rem}
+#close{color:#fff;background:var(--accent);border:0;padding:.55rem 1rem;font-size:.95rem;cursor:pointer;border-radius:.32rem}
+#excerpt{max-height:59vh;overflow:auto;padding:.7rem 0;font:15px/1.68 Consolas,"Cambria Math",monospace}
+#excerpt span{display:grid;grid-template-columns:3em 1fr;gap:1em;padding:.12rem .75rem .12rem .1rem}
+#excerpt b{color:var(--muted);font-weight:400;text-align:right;user-select:none}
+#excerpt code{background:transparent;white-space:pre-wrap;overflow-wrap:anywhere;font-size:inherit;padding:0}
+#excerpt span.focus{background:#e4f2e8;color:#073e35}
+@media(max-width:580px){body{font-size:17px}.header span{font-size:.79rem}h1{font-size:1.89rem}html:lang(ja) h1{font-size:1.65rem}.smallboard{font-size:clamp(.75rem,3.2vw,1rem);padding:.8rem .45rem;letter-spacing:0}.bar{gap:.5rem}#excerpt{font-size:.83rem}#excerpt span{grid-template-columns:2em 1fr;gap:.6em}.directions{min-width:27rem}th,td{padding:.5rem .56rem}}
+@media print{main{padding:0;max-width:none}body,html:lang(ja) section{font-size:10pt}.hint,.by,footer,dialog{display:none}pre,table,p{break-inside:avoid}h1,h2{break-after:avoid}.table,pre{overflow:visible}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{font-size:9pt}th,td{padding:.3rem}.lean span{display:none}a{color:var(--ink);text-decoration:none}}
+@media screen and (max-width:650px){
+ .table{overflow:visible}
+ .table table,.table tbody{display:block;min-width:0;width:100%}
+ .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .table tr{border:1px solid var(--edge);margin:.7rem 0;padding:0;background:#fff}
+ .table td{padding:.45rem .72rem;display:block;text-align:left;overflow-wrap:anywhere}
+ .table td:first-child{background:#eff4f0;font-weight:600}
+ .directions tr{display:block}
+ .directions tr td,.directions tr td:first-child,.directions tr td:nth-child(2){width:100%}
+ .directions tr td:nth-child(2){font-size:1.05rem}
+ .directions tr td:nth-child(3){border-top:1px solid #e4ece9}
+ .number tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .number tr td{grid-column:span 2;font-size:clamp(.81rem,3.35vw,.96rem);padding:.56rem .35rem;text-align:center}
+ .number tr td:first-child{grid-column:1/-1;text-align:left;padding:.35rem .7rem}
+ .number tr td:first-child::before{content:"Slides  ";font-weight:400;padding-right:.46rem}
+ html:lang(ja) .number tr td:first-child::before{content:"手数  "}
+ .number tr:last-child td:first-child::before,html:lang(ja) .number tr:last-child td:first-child::before{content:none}
+ .number tr td:nth-child(5),.number tr td:nth-child(6){grid-column:span 3;border-top:1px solid #d8e1dc;text-align:center}
+ .number td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--muted);font-size:.85rem;line-height:1.45;font-weight:500}
+ .number tr td:nth-child(2)::before,.number tr td:nth-child(3)::before,.number tr td:nth-child(4)::before{content:"Margin " attr(data-label)}
+ html:lang(ja) .number tr td:nth-child(2)::before,html:lang(ja) .number tr td:nth-child(3)::before,html:lang(ja) .number tr td:nth-child(4)::before{content:"距離 " attr(data-label)}
+ .smallboard{text-align:left;font-size:clamp(.72rem,3.5vw,1rem);padding:.65rem .4rem}
+}
+</style>
+</head>
+<body>
+<main>
+<nav class="header"><a href="../../ja.html">論文集へ</a><span>A1 · H　/　証明を読む</span></nav>
+<h1>同型があるのに、中心を取ると情報が消える</h1>
+<nav class="by"><a href="index.html">English</a> ・ <a href="../ja.html">二つの問いの答え</a> ・ <a href="../../papers/A1/squares.pdf#page=29">本論の付録 H</a></nav>
+<p class="hint">↗の付いた箇所を選ぶと、検証に使ったLeanの原文を行番号付きで読めます。</p>
+<section><p>13枚を整数係数で調べると、二つのホモロジー群には位数2の直和因子が一つあるかどうかの違いがあります。係数を変えれば、群同士は同型なのに、中心を取る写像で情報が消えることがあるでしょうか。</p><p><strong>あります。</strong> 係数群 A を、0と1の無限列すべてからなる群とします。同じ位置の数字どうしを2を法として足します。係数群には位相を入れません。正方形や点の配置空間には、これまでどおりの位相を使います。</p><h2>79列から78列へ移す二つの方法</h2><p>正方形の配置空間と点の配置空間の、係数 A の第1特異ホモロジー群をそれぞれ S と P とします。本論の<a class="lean" href="../../first-report/questions/WithCentres.lean#L45-L52" aria-haspopup="dialog" data-source="yes">直和分解と中心写像の式<span aria-hidden="true"> ↗</span></a>によると、一般に行き先は A⁷⁸、核は C = A/2A です。二進列はどれを2倍しても零になるため、C は A そのものです。</p><p><a class="lean" href="../../first-report/src/Fields.lean#L48-L56" aria-haspopup="dialog" data-source="yes">この座標<span aria-hidden="true"> ↗</span></a>で見ると、S の元は、各列が無限の二進列になっている79列の表です。P では78列です。行と列の番号はともに0から始めます。</p><div role="region" tabindex="0" aria-label="2つの主張の比較" class="table"><table class="directions"><thead><tr><th scope="col">操作</th><th scope="col">第0行・第0列の数字はどうなるか</th><th scope="col">入力を復元できるか</th></tr></thead><tbody><tr><td data-label="操作">中心を取る</td><td data-label="第0行・第0列の数字はどうなるか">第0列とともに消える</td><td data-label="入力を復元できるか">できない</td></tr><tr><td data-label="操作">行の順に読み、行の順に詰め直す</td><td data-label="第0行・第0列の数字はどうなるか">先頭に残る</td><td data-label="入力を復元できるか">できる</td></tr></tbody></table></div><p><a class="lean" href="BinarySequences.lean#L15-L24" aria-haspopup="dialog" data-source="yes">n 列の表を1本の列として読む<span aria-hidden="true"> ↗</span></a>には、位置 k を n で割ります。商が行番号、余りが列番号です。各位置で足すので、この全単射は加法を保ちます。79列をこの方法で1列にし、78列に戻す操作を続ければ、<a class="lean" href="BinarySequences.lean#L30-L34" aria-haspopup="dialog" data-source="yes">群の同型が一つ得られます<span aria-hidden="true"> ↗</span></a>。</p><p>一方、中心を取る写像では、第0列だけに値がある表はすべて零に移ります。例えば第0行・第0列だけを1にしてみてください。<a class="lean" href="BinarySequences.lean#L36-L41" aria-haspopup="dialog" data-source="yes">単射でないことの Lean 証明<span aria-hidden="true"> ↗</span></a>では、すべての成分が1の列はどんな列を2倍しても得られない、という同値な判定を使います。</p><h2>どの係数群でこの現象が起こるか</h2><p>任意のアーベル群 A に戻ります。2倍すると零になる元のなす部分群を A[2] と書き、商群 C = A/2A における A[2] の像を V とします。C の類のうち、2倍すると零になる代表元を選べるものだけが V に属します。V と C はともに2元体上のベクトル空間です。</p><p><strong>判定法。</strong> 群 S と P が同型であり、かつ中心写像が単射でないための必要十分条件は、次の三つがすべて成り立つことです。</p><ol><li>C は零群でない。</li><li>V は無限次元である。</li><li>dim C ≤ dim V である。</li></ol><p><strong>証明。</strong> 一般のアーベル群 X について X/2X における X[2] の像を V(X) と書きます。この操作は同型と有限直和を保ち、V(C) = C です。したがって本論の直和分解により、もし S ≅ P なら</p><p class="display"><span class="math"><i>V</i>⁷⁸ ⊕ <i>C</i> ≅ <i>V</i>⁷⁸</span></p><p>です。C が零群でなければ、両辺の次元が等しいことから第2、第3の条件が従います。逆にこの2条件があれば、基底を選んで上の同型を作れます。</p><p>残るのは、この同型から元の二群の同型を作ることです。線形全射 A[2] → V の右逆を選んで、V を A の中に埋め込みます。また V 上で恒等写像になる線形射影 C → V を選びます。すると合成 A → C → V は、先ほどの埋め込みの左逆です。よってある K に対して A ≅ V ⊕ K と書けます。上の式の両辺に K⁷⁸ を直和すれば S ≅ P を得ます。中心写像の核は C なので、第1の条件も合わせて結論が従います。∎</p><p>同じ二進でも、係数が1桁の2元体なら V は1次元で、二群の位数が違います。整数係数では C の位数は2ですが、V は零です。</p><h2>一般の答えを Lean で読む</h2><p><a href="coefficient-note.pdf">英文ノート 3ページ</a> ・ <a href="coefficient-note.tex">TeX</a> ・ <a href="../CHECKS.md">検証記録</a></p><ol><li><a class="lean" href="../../first-report/questions/OpenSquares.lean#L17-L30" aria-haspopup="dialog" data-source="yes">正方形を使った原題<span aria-hidden="true"> ↗</span></a>で、問われているのが二群の同型の存在だと確かめます。中心写像の性質は<a class="lean" href="../../first-report/questions/Answers.lean#L22-L33" aria-haspopup="dialog" data-source="yes">別の命題<span aria-hidden="true"> ↗</span></a>です。</li><li><a class="lean" href="BinaryPart.lean#L21-L30" aria-haspopup="dialog" data-source="yes">商群 C と2倍で消える部分群<span aria-hidden="true"> ↗</span></a>を定め、<a class="lean" href="BinaryPart.lean#L48-L61" aria-haspopup="dialog" data-source="yes">二つを結ぶ写像の像 V<span aria-hidden="true"> ↗</span></a>を取ります。V を A[2] と取り違えない例が A = ℤ/4 です。位数2の元は1の2倍なので、V は零です。</li><li><a class="lean" href="BinaryPart.lean#L79-L98" aria-haspopup="dialog" data-source="yes">代表元の選び方<span aria-hidden="true"> ↗</span></a>と<a class="lean" href="BinaryPart.lean#L186-L196" aria-haspopup="dialog" data-source="yes">直和の同型を移す補題<span aria-hidden="true"> ↗</span></a>が上の証明の要点です。<a class="lean" href="BinaryPart.lean#L232-L244" aria-haspopup="dialog" data-source="yes">代数の結論<span aria-hidden="true"> ↗</span></a>では、78を任意の正の整数に置き換えています。このファイルは Mathlib だけを読み込みます。</li><li><a class="lean" href="WhichCoefficients.lean#L18-L44" aria-haspopup="dialog" data-source="yes">正方形の問題へ戻る箇所<span aria-hidden="true"> ↗</span></a>で、二群の同型と中心写像の非単射性を別々に書き直しています。<a class="lean" href="WhichCoefficients.lean#L46-L53" aria-haspopup="dialog" data-source="yes">同時に成り立つ場合の定理<span aria-hidden="true"> ↗</span></a>が上の三条件です。ここでの次元は、無限次元も含めて基底の濃度を表します。</li><li><a class="lean" href="WhichCoefficients.lean#L55-L76" aria-haspopup="dialog" data-source="yes">12枚と13枚の最終回答<span aria-hidden="true"> ↗</span></a>を確認します。12枚では常に同型です。13枚では、A の2倍写像が全射であるか、V と C の次元が同じ無限基数であるとき、かつそのときに限り同型です。Lean では V ⊆ C から自動的に従う不等式を省き、dim C ≤ dim V と書いています。</li></ol><p>この区別は係数が体のときにも効きます。標数2の無限体なら、加法群としては同型ですが、その体上のベクトル空間としては79次元と78次元です。一般の同型は、与えた体のスカラー倍まで保つとは限りません。</p><h2>再検証するには</h2><p>閲覧用 ZIP を展開し、このディレクトリで以下を実行します。<a href="../../first-report/questions/README.ja.md">指定のコンパイラと依存先</a>を使います。上から順に、代数のみ、原題への適用を含む全判定、<a class="lean" href="BinarySequences.lean" aria-haspopup="dialog" data-source="yes">二進列の具体例<span aria-hidden="true"> ↗</span></a>です。最初の検査は2番目にも含まれます。</p><pre tabindex="0" class="shell"><code>python -I -B verify_criterion.py --algebra --bin BIN --packages PACKAGES
+python -I -B verify_criterion.py --bin BIN --packages PACKAGES
+python -I -B verify_sequences.py --bin BIN --packages PACKAGES</code></pre><p>一般判定の検査は28モジュールをソースから組み立て、10項目とその依存先を Lean4Lean でも検証します。意図的に結論を変えた4件を検出します。二進列の検査では、4項目を検証し、意図的に変えた3件を検出します。二つの検査は初めから別々に実行できます。</p></section>
+<footer><a href="../vacancies/ja.html">空きマス数と必要条件</a><a href="../../first-report/questions/ja.html">最初の問いとLean</a><a href="README.ja.md">Markdown</a></footer>
+<p class="credits">Hikaru Nakashima · 論文集の読解資料　2026年12月</p>
+</main>
+<dialog id="source" aria-labelledby="fn">
+<div class="bar"><strong id="fn"></strong><button type="button" id="close">閉じる　×</button></div>
+<div id="excerpt" role="region" tabindex="0" aria-label="Lean"></div>
+<div class="bar bottom"><span id="status"></span><a href="README.ja.md" id="original">元のファイルへ</a></div>
+</dialog>
+<script type="application/json" id="sources">{"../../first-report/questions/WithCentres.lean#L45-L52":{"name":"WithCentres.lean","lines":["/-- Splitting of the domain at thirteen, for arbitrary coefficients. -/","def split :","    H₁ A (SF 13) ≃+ (H₁ A (F 13) × LabelledSquare.Coefficients.ModTwo A) :=","  (shiftH A 13).symm.trans (decompose13 A)","","theorem split_value (x : H₁ A (SF 13)) :","    (split A x).1 = onH₁ A 13 x :=","  (projection A _).trans (changeDomain A 13 x).symm"],"first":45,"last":52,"digest":"8dde3e083678aa56f478e8ff3786cde99a9aed19a889649138c59630008ad6c1"},"../../first-report/src/Fields.lean#L48-L56":{"name":"Fields.lean","lines":["def flat13 (G : Type) [AddCommGroup G] (h : ∀ a : G, a+a=0) :","    X 13 G ≃+ (Fin 79 → G) :=","  ((source13 G).trans ((AddEquiv.refl _).prodCongr (exponent_two G h))).trans (extra G)","","theorem drop (G : Type) [AddCommGroup G] (h : ∀ a : G, a+a=0)","    (x : X 13 G) (i : Fin 78) :","    target13 G ((homology G).map (takeCentres 13) x) i=flat13 G h x i.succ := by","  rw [commute13]","  rfl"],"first":48,"last":56,"digest":"e26b50e6665d3e88a89c46b0db7ba9e41e6f7ba87427df6a2257af66a82b77a7"},"BinarySequences.lean#L15-L24":{"name":"BinarySequences.lean","lines":["abbrev A := ℕ → ZMod 2","","/-- At position k read row k / n and column k % n. -/","def interlace (n : ℕ) [NeZero n] : (Fin n → A) ≃+ A where","  toEquiv := (Equiv.curry (Fin n) ℕ (ZMod 2)).symm.trans","    (((Nat.divModEquiv n).trans (Equiv.prodComm _ _)).symm.arrowCongr (Equiv.refl _))","  map_add' _ _ := rfl","","theorem read_entry (n : ℕ) [NeZero n] (f : Fin n → A) (k : ℕ) :","    interlace n f k = f ⟨k % n, Nat.mod_lt k (NeZero.pos n)⟩ (k / n) := rfl"],"first":15,"last":24,"digest":"ba81575fa72fed19e5a6a5f1b4baae280a28aa2c29ec27c71bdddaebc7b82313"},"BinarySequences.lean#L30-L34":{"name":"BinarySequences.lean","lines":["/-- For these coefficients the groups in the question are isomorphic. -/","theorem abstract_yes : OpenSquares.Asked 13 A := by","  rw [OpenSquares.same_question13]","  exact ⟨(shiftH A 13).symm.trans ((flat13 A twice).trans","    ((interlace 79).trans ((interlace 78).symm.trans (target13 A).symm)))⟩"],"first":30,"last":34,"digest":"ba81575fa72fed19e5a6a5f1b4baae280a28aa2c29ec27c71bdddaebc7b82313"},"BinarySequences.lean#L36-L41":{"name":"BinarySequences.lean","lines":["/-- The map induced by taking centres nevertheless has nonzero kernel. -/","theorem centres_not_injective : ¬ Function.Injective (onH₁ A 13) := by","  intro hi","  obtain ⟨b, hb⟩ := (injective13 A).mp hi (fun _ => 1)","  rw [twice] at hb","  exact zero_ne_one (congrFun hb 0 : (0 : ZMod 2) = 1)"],"first":36,"last":41,"digest":"ba81575fa72fed19e5a6a5f1b4baae280a28aa2c29ec27c71bdddaebc7b82313"},"../../first-report/questions/OpenSquares.lean#L17-L30":{"name":"OpenSquares.lean","lines":["def box : Set ℂ := {p | 0 ≤ p.re ∧ p.re ≤ 4 ∧ 0 ≤ p.im ∧ p.im ≤ 4}","","def tile (z : ℂ) : Set ℂ :=","  {p | |p.re - z.re| \u003c 1/2 ∧ |p.im - z.im| \u003c 1/2}","","def Fits {n : ℕ} (z : Fin n → ℂ) : Prop :=","  (∀ i, tile (z i) ⊆ box) ∧","  ∀ i j, i ≠ j → Disjoint (tile (z i)) (tile (z j))","","def Asked (n : ℕ) (A : Type) [AddCommGroup A] : Prop :=","  let S := {z : Fin n → ℂ // Fits z}","  let P := {z : Fin n → ℂ // Function.Injective z}","  let H := (singularHomologyFunctor AddCommGrpCat 1).obj (AddCommGrpCat.of A)","  Nonempty (H.obj (TopCat.of S) ≃+ H.obj (TopCat.of P))"],"first":17,"last":30,"digest":"eda8bc47f3bcadc73f0b0ac2670da5fccd8184c61470696e082934cd2e8528f0"},"../../first-report/questions/Answers.lean#L22-L33":{"name":"Answers.lean","lines":["/-- The two inclusion maps, for any abelian coefficient group. -/","theorem inclusion_maps (A : Type) [AddCommGroup A] :","    IsIso (onH₁ A 12) ∧","    Function.Surjective (onH₁ A 13) ∧","    (IsIso (onH₁ A 13) ↔ ∀ a : A, ∃ b : A, b + b = a) := by","  have h : Function.Bijective (onH₁ A 12) := by","    have e : (onH₁ A 12 : H₁ A (SF 12) → H₁ A (F 12)) = iso12 A :=","      funext fun x => (iso12_value A x).symm","    rw [e]","    exact (iso12 A).bijective","  refine ⟨LabelledSquare.AnyGroup.isIso_of_bij _ h, onto13 A, ?_⟩","  rw [← injective13]"],"first":22,"last":33,"digest":"2ec072a82a92061f0f9929a5915367cd489366fed554f2e52f87442aad14eb0a"},"BinaryPart.lean#L21-L30":{"name":"BinaryPart.lean","lines":["/-- The homomorphism sending a to a+a. -/","def double : A →+ A := AddMonoidHom.id A + AddMonoidHom.id A","","/-- C = A / 2A. -/","abbrev C := A ⧸ (double A).range","","/-- T = A[2], the elements killed by doubling. -/","abbrev T := ↥(double A).ker","","def reduce : A →+ C A := QuotientAddGroup.mk' _"],"first":21,"last":30,"digest":"03d5b2eeb7c34a1a24911e2cac5290c127048fbd07ff02731b7b2b7e8ccd4131"},"BinaryPart.lean#L48-L61":{"name":"BinaryPart.lean","lines":["/-- The composite A[2] → A → A / 2A, regarded as a binary linear map. -/","def fromT : T A →ₗ[ZMod 2] C A :=","  ((reduce A).comp (double A).ker.subtype).toZModLinearMap 2","","/-- V consists of the classes having a representative of order at most two. -/","abbrev V := ↥(fromT A).range","","theorem in_image (c : C A) :","    c ∈ (fromT A).range ↔ ∃ a : A, a + a = 0 ∧ reduce A a = c := by","  constructor","  · rintro ⟨a, rfl⟩","    exact ⟨a.val, a.property, rfl⟩","  · rintro ⟨a, h, rfl⟩","    exact ⟨⟨a, h⟩, rfl⟩"],"first":48,"last":61,"digest":"03d5b2eeb7c34a1a24911e2cac5290c127048fbd07ff02731b7b2b7e8ccd4131"},"BinaryPart.lean#L79-L98":{"name":"BinaryPart.lean","lines":["/-- Choose a section of A[2] → V and a projection C → V. -/","theorem representatives : Nonempty (Representatives A (V A)) := by","  let f := fromT A","  obtain ⟨s, hs⟩ := f.rangeRestrict.exists_rightInverse_of_surjective f.range_rangeRestrict","  obtain ⟨p, hp⟩ := f.range.subtype.exists_leftInverse_of_injective f.range.ker_subtype","  have section_eq (v : V A) : reduce A (s v).val = v.val :=","    congrArg Subtype.val (LinearMap.congr_fun hs v)","  have fixed (v : V A) : p v.val = v := LinearMap.congr_fun hp v","  refine ⟨⟨p.toAddMonoidHom.comp (reduce A), (double A).ker.subtype.comp s.toAddMonoidHom,","    ?_, ?_, ?_⟩⟩","  · intro v","    change p (reduce A (s v).val) = v","    rw [section_eq, fixed]","  · intro v","    exact (s v).property","  · intro a ha","    change ∃ y : A, y + y = a - (s (p (reduce A a))).val","    rw [← reduce_zero, map_sub, section_eq, sub_eq_zero]","    have m := (in_image A (reduce A a)).mpr ⟨a, ha, rfl⟩","    exact (congrArg Subtype.val (fixed ⟨_,m⟩)).symm"],"first":79,"last":98,"digest":"03d5b2eeb7c34a1a24911e2cac5290c127048fbd07ff02731b7b2b7e8ccd4131"},"BinaryPart.lean#L186-L196":{"name":"BinaryPart.lean","lines":["/-- A binary summand can be absorbed in X exactly when it can be","absorbed in the subspace represented by U. -/","theorem absorb_iff (r : Representatives X U) (h : ∀ c : W, c + c = 0) :","    Nonempty ((X × W) ≃+ X) ↔ Nonempty ((U × W) ≃+ U) := by","  constructor","  · rintro ⟨e⟩","    exact ⟨(r.pair (identity h)).transport r e⟩","  · rintro ⟨e⟩","    exact ⟨(r.split.prodCongr (AddEquiv.refl W)).trans","      (AddEquiv.prodAssoc.trans","      (((AddEquiv.refl _).prodCongr e).trans r.split.symm))⟩"],"first":186,"last":196,"digest":"03d5b2eeb7c34a1a24911e2cac5290c127048fbd07ff02731b7b2b7e8ccd4131"},"BinaryPart.lean#L232-L244":{"name":"BinaryPart.lean","lines":["/-- For any positive finite number of copies, a nonzero extra summand","is invisible up to abstract isomorphism exactly in the stated case. -/","theorem criterion {n : ℕ} (hn : n ≠ 0) :","    (Nonempty (((Fin n → A) × C A) ≃+ (Fin n → A)) ∧ Nontrivial (C A)) ↔ Condition A := by","  obtain ⟨r⟩ := representatives A","  rw [(r.copies n).absorb_iff (killed A), rank_test, rank_copies]","  have h (hC : Nontrivial (C A)) : Module.rank (ZMod 2) (C A) ≠ 0 :=","    (rank_pos_iff_nontrivial.mpr hC).ne'","  constructor","  · rintro ⟨eq,hC⟩","    exact ⟨hC, (rank_absorb hn _ _ (h hC)).mp eq⟩","  · rintro ⟨hC,hv⟩","    exact ⟨(rank_absorb hn _ _ (h hC)).mpr hv,hC⟩"],"first":232,"last":244,"digest":"03d5b2eeb7c34a1a24911e2cac5290c127048fbd07ff02731b7b2b7e8ccd4131"},"WhichCoefficients.lean#L18-L44":{"name":"WhichCoefficients.lean","lines":["/-- The splitting in the first report identifies the two groups in","the question with a product and its first factor. -/","theorem groups :","    OpenSquares.Asked 13 A ↔ Nonempty (((Fin 78 → A) × C A) ≃+ (Fin 78 → A)) := by","  rw [OpenSquares.same_question13]","  let source : H₁ A (SF 13) ≃+ ((Fin 78 → A) × C A) :=","    (shiftH A 13).symm.trans (source13 A)","  let target : H₁ A (F 13) ≃+ (Fin 78 → A) := target13 A","  constructor","  · rintro ⟨e⟩","    exact ⟨source.symm.trans (e.trans target)⟩","  · rintro ⟨e⟩","    exact ⟨source.trans (e.trans target.symm)⟩","","/-- The kernel is nonzero exactly when doubling fails to cover A. -/","theorem kernel :","    ¬ Function.Injective (onH₁ A 13) ↔ Nontrivial (C A) := by","  rw [injective13]","  constructor","  · intro failure","    obtain ⟨a, ha⟩ := not_forall.mp failure","    exact ⟨⟨reduce A a, 0, fun eq => ha ((reduce_zero A a).mp eq)⟩⟩","  · rintro ⟨x, y, h⟩ all","    have zero (c : C A) : c = 0 := by","      obtain ⟨a, rfl⟩ : ∃ a, reduce A a = c := QuotientAddGroup.mk'_surjective _ c","      exact (reduce_zero A a).mpr (all a)","    exact h ((zero x).trans (zero y).symm)"],"first":18,"last":44,"digest":"45be78265c1fca3c0065377851650f4248704064ea9ea0fd5397c2c46e118117"},"WhichCoefficients.lean#L46-L53":{"name":"WhichCoefficients.lean","lines":["/-- The full criterion, for arbitrary abelian coefficients. -/","theorem answer :","    (OpenSquares.Asked 13 A ∧ ¬ Function.Injective (onH₁ A 13)) ↔","      (Nontrivial (C A) ∧","       Cardinal.aleph0 ≤ Module.rank (ZMod 2) (V A) ∧","       Module.rank (ZMod 2) (C A) ≤ Module.rank (ZMod 2) (V A)) := by","  rw [groups, kernel]","  exact BinaryPart.criterion A (n := 78) (by decide)"],"first":46,"last":53,"digest":"45be78265c1fca3c0065377851650f4248704064ea9ea0fd5397c2c46e118117"},"WhichCoefficients.lean#L55-L76":{"name":"WhichCoefficients.lean","lines":["/-- The first question has an affirmative answer for every A. -/","theorem twelve : OpenSquares.Asked 12 A :=","  (OpenSquares.same_question12 A).mpr ⟨iso12 A⟩","","/-- The second question, stated without requiring this particular map","to be an isomorphism. The first alternative says that doubling is onto. -/","theorem thirteen :","    OpenSquares.Asked 13 A ↔","      (∀ a : A, ∃ b : A, b + b = a) ∨","      (Cardinal.aleph0 ≤ Module.rank (ZMod 2) (V A) ∧","       Module.rank (ZMod 2) (C A) ≤ Module.rank (ZMod 2) (V A)) := by","  constructor","  · intro iso","    by_cases h : Function.Injective (onH₁ A 13)","    · exact Or.inl ((injective13 A).mp h)","    · exact Or.inr ((answer A).mp ⟨iso,h⟩).2","  · intro cond","    by_cases h : Function.Injective (onH₁ A 13)","    · exact (OpenSquares.same_question13 A).mpr","        ⟨AddEquiv.ofBijective (onH₁ A 13).hom ⟨h,onto13 A⟩⟩","    · have hv := cond.resolve_left fun h' => h ((injective13 A).mpr h')","      exact ((answer A).mpr ⟨(kernel A).mp h, hv⟩).1"],"first":55,"last":76,"digest":"45be78265c1fca3c0065377851650f4248704064ea9ea0fd5397c2c46e118117"},"BinarySequences.lean":{"name":"BinarySequences.lean","lines":["import GeometricAnswers","","/-!","# An isomorphism that is not the centre map","","A coefficient is an infinite binary sequence. We can put 79 sequences","in an array and read the same entries in 78 columns. This reindexing is","invertible. The centre map deletes a column and loses information.","-/","","noncomputable section","namespace BinarySequences","open FourByFourQuestion LabelledSquare.AnyGroup","","abbrev A := ℕ → ZMod 2","","/-- At position k read row k / n and column k % n. -/","def interlace (n : ℕ) [NeZero n] : (Fin n → A) ≃+ A where","  toEquiv := (Equiv.curry (Fin n) ℕ (ZMod 2)).symm.trans","    (((Nat.divModEquiv n).trans (Equiv.prodComm _ _)).symm.arrowCongr (Equiv.refl _))","  map_add' _ _ := rfl","","theorem read_entry (n : ℕ) [NeZero n] (f : Fin n → A) (k : ℕ) :","    interlace n f k = f ⟨k % n, Nat.mod_lt k (NeZero.pos n)⟩ (k / n) := rfl","","theorem twice (a : A) : a + a = 0 := by","  funext k","  exact two_zero (a k)","","/-- For these coefficients the groups in the question are isomorphic. -/","theorem abstract_yes : OpenSquares.Asked 13 A := by","  rw [OpenSquares.same_question13]","  exact ⟨(shiftH A 13).symm.trans ((flat13 A twice).trans","    ((interlace 79).trans ((interlace 78).symm.trans (target13 A).symm)))⟩","","/-- The map induced by taking centres nevertheless has nonzero kernel. -/","theorem centres_not_injective : ¬ Function.Injective (onH₁ A 13) := by","  intro hi","  obtain ⟨b, hb⟩ := (injective13 A).mp hi (fun _ => 1)","  rw [twice] at hb","  exact zero_ne_one (congrFun hb 0 : (0 : ZMod 2) = 1)","","#print axioms read_entry","#print axioms twice","#print axioms abstract_yes","#print axioms centres_not_injective","end BinarySequences"],"first":1,"last":47,"digest":"ba81575fa72fed19e5a6a5f1b4baae280a28aa2c29ec27c71bdddaebc7b82313"}}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const samples=JSON.parse($('sources').textContent)
+const ja=document.documentElement.lang==='ja'
+const panel=$('source')
+if(typeof panel.showModal==='function'){
+ document.querySelectorAll('a[data-source]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+    const ref=link.getAttribute('href'),r=samples[ref]
+    if(!r)return
+    e.preventDefault()
+    $('original').href=ref
+    $('fn').textContent=r.name+'  ·  '+r.first+'–'+r.last
+    $('status').textContent=(ja?'元ファイルの':'Source ')+' SHA256 '+r.digest.slice(0,16)+'…'
+    $('excerpt').replaceChildren()
+    for(let i=0;i<r.lines.length;i++){
+       const row=document.createElement('span'),num=document.createElement('b'),body=document.createElement('code')
+       num.textContent=String(r.first+i);body.textContent=r.lines[i]
+       if(/^(def |theorem |abbrev )/.test(r.lines[i]))row.className='focus'
+       row.append(num,body);$('excerpt').appendChild(row)
+    }
+    panel.showModal();$('excerpt').scrollTop=0
+  })
+ })
+ $('close').onclick=()=>panel.close()
+ panel.onclick=e=>{if(e.target===panel){const a=panel.getBoundingClientRect()
+  if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)panel.close()}}
+}
+
+</script>
+</body>
+</html>

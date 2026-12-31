@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<title>どの最短手順も縮められるか · Hikaru Nakashima</title>
+<style>:root{--ink:#152e34;--muted:#465e64;--accent:#006149;--edge:#b6cdc5;--sand:#f8f7f2;--coral:#a3401d;--bg:#fffefb}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,"Yu Mincho",serif;margin:0}
+main{margin:auto;padding:1.25rem clamp(1rem,5vw,3rem) 3rem;max-width:56rem;overflow-wrap:anywhere}
+h1,h2{line-height:1.23;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2rem,5.1vw,2.86rem);margin:1.5rem 0 1.25rem}
+h2{font-size:clamp(1.43rem,3.4vw,1.82rem);margin:2.2rem 0 1rem;border-top:1px solid var(--edge);padding-top:1.2rem}
+nav,footer,.hint,.credits,.bar,button,table,html:lang(ja) section{font-family:system-ui,"Yu Gothic",Meiryo,sans-serif}
+html:lang(ja) section{font-size:1rem;line-height:1.88}
+html:lang(ja) h1,html:lang(ja) h2{font-family:"Yu Mincho",serif;line-height:1.4;letter-spacing:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.header,footer,.bar{display:flex;align-items:center;gap:.72rem 1rem;flex-wrap:wrap;justify-content:space-between}
+.header{border-bottom:1px solid var(--edge);padding-bottom:.96rem;font-size:.94rem;font-weight:600}
+.header span{font-size:.86rem;letter-spacing:.025em}
+.by,footer{line-height:1.8;font-size:.95rem}
+.hint{background:#e7f3ed;font-size:.91rem;border-left:3px solid var(--accent);padding:.65rem .9rem;margin:1.25rem 0}
+section>p:first-child{margin-top:1.2rem}
+.lean{color:var(--coral);font-weight:600}
+.lean span{font:normal .85em system-ui,sans-serif}
+p{margin:.86rem 0}
+strong{font-weight:700}
+li{padding-left:.22rem;margin:.8rem 0}
+ol{padding-left:1.4rem}
+li::marker{font-weight:bold;color:var(--accent)}
+.table{margin:1.45rem 0;overflow-x:auto}
+table{font-size:.91rem;width:100%;border-collapse:collapse;line-height:1.52}
+tr{border-bottom:1px solid #cfdcd9}
+th,td{padding:.66rem .74rem;text-align:left;vertical-align:top}
+th{background:#e7eeea;color:var(--ink)}
+tr:nth-child(even){background:#f8f8f4}
+.number{font-variant-numeric:tabular-nums;min-width:33rem}
+.number td,.number th{text-align:right}
+.number tr:last-child{font-weight:bold;color:var(--accent)}
+.directions td:first-child{width:31%}
+.directions td:nth-child(2){width:24%}
+.math{font:1.06em "Cambria Math",Cambria,"Times New Roman",serif;font-variant-numeric:lining-nums}
+.math sub{letter-spacing:0}
+.display{text-align:center;font-size:1.18em;background:var(--sand);padding:.65rem}
+pre,code{font-family:Consolas,ui-monospace,monospace}
+code{font-size:.92em;background:#f2f4ef;border-radius:.17em;padding:.06rem .18rem}
+pre{margin:1.25em 0;background:var(--sand);font-size:1rem;padding:.83em 1em;overflow:auto;border:1px solid #dce4e0}
+.smallboard{text-align:center;font-weight:500;line-height:1.57;letter-spacing:.065em}
+.smallboard:lang(ja){letter-spacing:0}
+pre code{background:none;padding:0}
+footer{margin-top:2.25rem;border-top:1px solid var(--edge);padding-top:1.15rem}
+.credits{font-size:.87rem;color:var(--muted)}
+dialog{max-width:min(94vw,62rem);width:60rem;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:0;max-height:92vh}
+dialog::backdrop{background:rgba(6,29,35,.56)}
+.bar{padding:.76rem 1rem;font-size:.96rem;background:#ecf2ef}
+.bar strong{overflow-wrap:anywhere}
+.bar.bottom{font-size:.88rem}
+#close{color:#fff;background:var(--accent);border:0;padding:.55rem 1rem;font-size:.95rem;cursor:pointer;border-radius:.32rem}
+#excerpt{max-height:59vh;overflow:auto;padding:.7rem 0;font:15px/1.68 Consolas,"Cambria Math",monospace}
+#excerpt span{display:grid;grid-template-columns:3em 1fr;gap:1em;padding:.12rem .75rem .12rem .1rem}
+#excerpt b{color:var(--muted);font-weight:400;text-align:right;user-select:none}
+#excerpt code{background:transparent;white-space:pre-wrap;overflow-wrap:anywhere;font-size:inherit;padding:0}
+#excerpt span.focus{background:#e4f2e8;color:#073e35}
+@media(max-width:580px){body{font-size:17px}.header span{font-size:.79rem}h1{font-size:1.89rem}html:lang(ja) h1{font-size:1.65rem}.smallboard{font-size:clamp(.75rem,3.2vw,1rem);padding:.8rem .45rem;letter-spacing:0}.bar{gap:.5rem}#excerpt{font-size:.83rem}#excerpt span{grid-template-columns:2em 1fr;gap:.6em}.directions{min-width:27rem}th,td{padding:.5rem .56rem}}
+@media print{main{padding:0;max-width:none}body,html:lang(ja) section{font-size:10pt}.hint,.by,footer,dialog{display:none}pre,table,p{break-inside:avoid}h1,h2{break-after:avoid}.table,pre{overflow:visible}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{font-size:9pt}th,td{padding:.3rem}.lean span{display:none}a{color:var(--ink);text-decoration:none}}
+@media screen and (max-width:650px){
+ .table{overflow:visible}
+ .table table,.table tbody{display:block;min-width:0;width:100%}
+ .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .table tr{border:1px solid var(--edge);margin:.7rem 0;padding:0;background:#fff}
+ .table td{padding:.45rem .72rem;display:block;text-align:left;overflow-wrap:anywhere}
+ .table td:first-child{background:#eff4f0;font-weight:600}
+ .directions tr{display:block}
+ .directions tr td,.directions tr td:first-child,.directions tr td:nth-child(2){width:100%}
+ .directions tr td:nth-child(2){font-size:1.05rem}
+ .directions tr td:nth-child(3){border-top:1px solid #e4ece9}
+ .number tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .number tr td{grid-column:span 2;font-size:clamp(.81rem,3.35vw,.96rem);padding:.56rem .35rem;text-align:center}
+ .number tr td:first-child{grid-column:1/-1;text-align:left;padding:.35rem .7rem}
+ .number tr td:first-child::before{content:"Slides  ";font-weight:400;padding-right:.46rem}
+ html:lang(ja) .number tr td:first-child::before{content:"手数  "}
+ .number tr:last-child td:first-child::before,html:lang(ja) .number tr:last-child td:first-child::before{content:none}
+ .number tr td:nth-child(5),.number tr td:nth-child(6){grid-column:span 3;border-top:1px solid #d8e1dc;text-align:center}
+ .number td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--muted);font-size:.85rem;line-height:1.45;font-weight:500}
+ .number tr td:nth-child(2)::before,.number tr td:nth-child(3)::before,.number tr td:nth-child(4)::before{content:"Margin " attr(data-label)}
+ html:lang(ja) .number tr td:nth-child(2)::before,html:lang(ja) .number tr td:nth-child(3)::before,html:lang(ja) .number tr td:nth-child(4)::before{content:"距離 " attr(data-label)}
+ .smallboard{text-align:left;font-size:clamp(.72rem,3.5vw,1rem);padding:.65rem .4rem}
+}
+</style>
+</head>
+<body>
+<main>
+<nav class="header"><a href="../../ja.html">論文集へ</a><span>A2 · A3　/　証明を読む</span></nav>
+<h1>どの最短手順も縮められるか</h1>
+<nav class="by"><a href="index.html">English</a> · <a href="../ja.html">元の問いへの答え</a> · <a href="../../papers/A2/sharp.pdf">幾何の論文 A2</a> · <a href="../../papers/A3/twelve-patterns.pdf">分類の論文 A3</a> · <a href="../../papers/A3/shortest.html">手順を動かす</a></nav>
+<p class="hint">↗の付いた箇所を選ぶと、検証に使ったLeanの原文を行番号付きで読めます。</p>
+<section><p>13枚の中心を点に置き換えると消える、ゼロでない整数一次ホモロジー類があります。ここではその類を表すスライドの手順を考えます。まず出発配置を一つ決めます。1手で1枚を空いた隣のマスへ動かし、最後はすべての番号を元の位置に戻します。この条件を満たす手順のうち、指定した類を表すものを比べます。</p><p><strong>すべての最短手順に同じ縮小限界があります。</strong> 正方形の一辺を <span class="math"><i>s</i></span> とします。元のループを、縮小した正方形の配置空間で一点まで連続的に縮めるとき、境界を含めて次の判定が成り立ちます。縮める途中にループの基点を動かしてかまいません。円板による充填があれば、円板を境界の指定点へ直線的に縮めて合成することで、基点を固定した収縮も得られます。差が出るのは、各中心を同時に直線で戻すという条件を加えたときです。</p><div role="region" tabindex="0" aria-label="2つの主張の比較" class="table"><table class="directions"><thead><tr><th scope="col">中心が動ける領域</th><th scope="col">中心の可動幅</th><th scope="col">連続的に縮められる必要十分条件</th></tr></thead><tbody><tr><td data-label="中心が動ける領域">元の中心領域のまま</td><td data-label="中心の可動幅"><span class="math">3</span></td><td data-label="連続的に縮められる必要十分条件"><span class="math">0 &lt; <i>s</i> ≤ 3/4</span></td></tr><tr><td data-label="中心が動ける領域">縮小後の正方形が元の箱に入る範囲</td><td data-label="中心の可動幅"><span class="math">4 − <i>s</i></span></td><td data-label="連続的に縮められる必要十分条件"><span class="math">0 &lt; <i>s</i> ≤ 4/5</span></td></tr></tbody></table></div><p>判定式は「可動幅が <span class="math">4<i>s</i></span> 以上」です。例えば箱全体を使うと <span class="math">4<i>s</i> ≤ 4 − <i>s</i></span> です。この一行から端点の <span class="math">4/5</span> が出ます。式そのものの証明は <a href="../../papers/A3/twelve-patterns.pdf">A3</a> にあります。</p><h2>直線で戻すと何が変わるか</h2><p>時刻ごとの配置から、各中心を一斉に元の中心へ線形補間する方法に限ってみます。手順によっては、戻す途中で中心が完全に重なります。例として、マスを左上から横に <span class="math">0, 1, …, 15</span> と数え、空きが <span class="math">0, 1, 4</span> の手順の1番を選びます。番号は各駒の出発マスです。</p><pre tabindex="0" class="smallboard"><code>初期配置          第6手の終了時
+ ·  ·  2  3        2  ·  ·  3
+ ·  5  6  7        6  5  ·  7
+ 8  9  a  b        8  9  a  b
+ c  d  e  f        c  d  e  f</code></pre><p>駒5はマス5のままです。マス4にいる駒6がマス6へ直線で戻ると、ちょうど中間で駒5の中心を通ります。この手順でも、別の連続変形を許せば上の表の端点まで縮められます。</p><p><a href="../../papers/A3/shortest.html">図解</a>では、マス名は16進表記です。空きが <span class="math">0, 2, 12</span> のときは <strong>02c</strong> を選びます。17番と33番は第7・8手の <span class="math">2 → 1</span> と <span class="math">5 → 4</span> の順番を入れ替えたものです。使うマスが重ならない2手の交換なので、分類上は同じ型です。それでも直線で戻す際の最小距離は順に <span class="math">0</span> と <span class="math">1/3</span> です。</p><p><a href="five_examples.py">5例の計算</a>は分数だけで行えます。1回のスライドについて、2枚の中心の差を、初期・スライド直前・直後の順に <span class="math"><i>a</i>, <i>b</i>, <i>c</i></span> とします。スライドの割合を <span class="math"><i>t</i></span>、もとに戻す割合を <span class="math"><i>u</i></span> とすると、差は</p><p class="display"><span class="math"><i>u</i> <i>a</i> + (1 − <i>u</i>)((1 − <i>t</i>)<i>b</i> + <i>t</i><i>c</i>).</span></p><p>動く範囲は3点の凸包全体です。原点が内部にあれば最小距離は0です。それ以外は辺上で最小値を取ります。各辺で最大ノルムは4本の一次関数の最大値なので、端点と交点を調べれば十分です。ここで判定するのは、表示された手順の合法性・全番号の帰還・直線補間の最小距離です。最短性とホモロジー類の判定は A3 の証明が担います。</p><h2>Leanで量化の順序を読む</h2><p><a class="lean" href="StatedThresholds.lean" aria-haspopup="dialog" data-source="yes">StatedThresholds.lean<span aria-hidden="true"> ↗</span></a> は A2・A3 と同じ定義を使う短い系です。命題の冒頭から次の順に読めます。</p><ol><li><a class="lean" href="StatedThresholds.lean#L26-L35" aria-haspopup="dialog" data-source="yes">Wanted と Shortest<span aria-hidden="true"> ↗</span></a> を見ます。固定した出発配置で、全ラベルを戻し、整数一次ホモロジーで非零かつ中心写像の像が零となる手順を選び、その全体と長さを比較します。<code>direct_minimum</code> が元の最短性の述語との同値を証明します。</li><li><a class="lean" href="StatedThresholds.lean#L50-L58" aria-haspopup="dialog" data-source="yes">each_shortest<span aria-hidden="true"> ↗</span></a> は読み手が最短手順を一つ与えてから始まります。与えた手順自体に2つの閾値が成り立ちます。</li><li><a class="lean" href="StatedThresholds.lean#L62-L74" aria-haspopup="dialog" data-source="yes">choose_first<span aria-hidden="true"> ↗</span></a> は最初に出発配置、要求する直線距離の下限 <span class="math"><i>q</i></span>、手数 <span class="math"><i>n</i></span> を決めます。左辺の <span class="math">∃ <i>w</i></span> が <span class="math">∀ <i>a</i></span> より先です。したがって、使う領域を後で選んでも同じ手順を使えます。<span class="math"><i>q</i></span> と正方形の一辺 <span class="math"><i>s</i></span> は別の変数です。</li><li><a class="lean" href="StatedThresholds.lean#L77-L88" aria-haspopup="dialog" data-source="yes">unique_pattern と word_counts<span aria-hidden="true"> ↗</span></a> は手順に関する同値関係と、同一視する前の個数を区別します。12型の操作は、互いに素な手の交換、巡回移動、往復部分の挿入・削除、逆行、盤全体の対称移動です。トポロジーのホモトピー類の個数はこの12から読み取れません。</li></ol><h2>個数を検算する</h2><p>出発時の空き3マスごとに最短の有向手順を数えます。駒は出発マスで名付け、時刻の原点と向きを区別します。表の3列は直線で戻す際の最小距離が<strong>ちょうど</strong>各値になる個数です。</p><div role="region" tabindex="0" aria-label="手数別の個数" class="table"><table class="number"><thead><tr><th scope="col">手数</th><th scope="col">0</th><th scope="col">1/3</th><th scope="col">1/2</th><th scope="col">手順数</th><th scope="col">初期配置数</th></tr></thead><tbody><tr><td data-label="手数">8</td><td data-label="0">0</td><td data-label="1/3">0</td><td data-label="1/2">128</td><td data-label="手順数">128</td><td data-label="初期配置数">40</td></tr><tr><td data-label="手数">10</td><td data-label="0">0</td><td data-label="1/3">1,600</td><td data-label="1/2">3,744</td><td data-label="手順数">5,344</td><td data-label="初期配置数">144</td></tr><tr><td data-label="手数">12</td><td data-label="0">48</td><td data-label="1/3">43,792</td><td data-label="1/2">51,008</td><td data-label="手順数">94,848</td><td data-label="初期配置数">216</td></tr><tr><td data-label="手数">14</td><td data-label="0">368</td><td data-label="1/3">393,472</td><td data-label="1/2">344,112</td><td data-label="手順数">737,952</td><td data-label="初期配置数">116</td></tr><tr><td data-label="手数">16</td><td data-label="0">16,832</td><td data-label="1/3">2,200,128</td><td data-label="1/2">1,552,016</td><td data-label="手順数">3,768,976</td><td data-label="初期配置数">40</td></tr><tr><td data-label="手数">18</td><td data-label="0">29,600</td><td data-label="1/3">5,448,000</td><td data-label="1/2">3,266,336</td><td data-label="手順数">8,743,936</td><td data-label="初期配置数">4</td></tr><tr><td data-label="手数">合計</td><td data-label="0">46,848</td><td data-label="1/3">8,086,992</td><td data-label="1/2">5,217,344</td><td data-label="手順数">13,351,184</td><td data-label="初期配置数">560</td></tr></tbody></table></div><p><a href="../../papers/A1b/fixed.pdf">補遺 A1b</a> が選んだ各配置1手順では、560例中468例が <span class="math">1/2</span>、92例が <span class="math">1/3</span> です。後者のうち84配置では、最短手順を選び直して <span class="math">1/2</span> にできます。最後の8配置では最短12手のままなら最大 <span class="math">1/3</span> で、<span class="math">1/2</span> を達成するには14手必要です。最短手順全部の表と代表560例で、分母が違います。</p><h2>再現するには</h2><p><a href="index.html">この英語ガイドの末尾</a>に、5例だけの確認と Lean の実行を分けて記載しました。<code>twelve-patterns.zip</code> の <code>src/Witness.lean</code> で合法手、<code>extension/Clearance.lean</code> で直線距離、<code>window/SweepHomotopy.lean</code> で連続変形、<code>formal/Surgery.lean</code> で手順の同値関係を読めます。5つの系は、元の A3 の628項目と本論の473項目から切り分けて記録しています。</p></section>
+<footer><a href="../coefficients/ja.html">同型と中心写像</a><a href="../vacancies/ja.html">空きマス数と必要条件</a><a href="../../first-report/questions/ja.html">最初の問いとLean</a><a href="README.ja.md">Markdown</a></footer>
+<p class="credits">Hikaru Nakashima · 論文集の読解資料　2026年12月</p>
+</main>
+<dialog id="source" aria-labelledby="fn">
+<div class="bar"><strong id="fn"></strong><button type="button" id="close">閉じる　×</button></div>
+<div id="excerpt" role="region" tabindex="0" aria-label="Lean"></div>
+<div class="bar bottom"><span id="status"></span><a href="README.ja.md" id="original">元のファイルへ</a></div>
+</dialog>
+<script type="application/json" id="sources">{"StatedThresholds.lean":{"name":"StatedThresholds.lean","lines":["import EveryShortest","import SameWord","import RatesByLength","import TwelveTypes","","/-!","# Two different quantifiers in the geometric results","","This file is a reader's corollary of the supplementary papers A2 and A3.","It uses their unchanged sources, distributed together in twelve-patterns.zip.","A script is a list of moves (source site, destination site).","A position lists sites in label order. A move slides one square one unit.","","In \"each_shortest\" the word is supplied by the reader. In \"choose_first\"","one may choose the word first, before the size of the smaller squares or","the interval available to their centres is specified.","-/","","noncomputable section","open FourByFour FourByFour.Compression FourByFour.Schedule FourByFour.Catalogue","open LabelledSquare.Projection LabelledSquare.Threshold","","namespace ReaderGeometry","","/-- A nonzero integral class that vanishes when one keeps only the points. -/","def Wanted (o : Origin 13) (w : List (ℕ × ℕ)) : Prop :=","  ∃ e : play o.home w = some o.home,","    liftClass o e (1 : ℤ) ≠ 0 ∧ centreH 13 (liftClass o e (1 : ℤ)) = 0","","/-- Compare with all legal words at the given start. -/","def Shortest (o : Origin 13) (w : List (ℕ × ℕ)) : Prop :=","  Wanted o w ∧ ∀ v, Wanted o v → w.length ≤ v.length","","theorem direct_minimum (o : Origin 13) (w : List (ℕ × ℕ)) :","    Shortest o w ↔ ShortestWitness o w := by","  constructor","  · rintro ⟨ok,least⟩","    refine ⟨ok, ?_⟩","    intro k hk","    obtain ⟨v,e,len,a,b⟩ := hits_iff.mp hk","    exact len ▸ least v ⟨e,a,b⟩","  · rintro ⟨ok,least⟩","    refine ⟨ok, ?_⟩","    rintro v ⟨e,a,b⟩","    exact least v.length (hits_iff.mpr ⟨v,e,rfl,a,b⟩)","","/-- The threshold is attained for each shortest word, including words","for which straight interpolation makes centres collide. The first line keeps the","centres in their original box. The second allows the full physical box. -/","theorem each_shortest {o : Origin 13} {w : List (ℕ × ℕ)}","    (h : Shortest o w) (closed : play o.home w = some o.home)","    (side : ℝ) (positive : 0 \u003c side) (small : side ≤ 1) :","    (Free (inHall (fixed side positive small) o closed) ↔ side ≤ 3/4) ∧","    (Free (inHall (LabelledSquare.Threshold.mobile side positive small) o closed) ↔ side ≤ 4/5) := by","  have yes := LabelledSquare.Pass.every_shortest ((direct_minimum _ _).mp h) closed","  rw [yes, yes]","  simp only [fixed, LabelledSquare.Threshold.mobile]","  constructor \u003c;> constructor \u003c;> intro bound \u003c;> linarith only [bound]","","/-- q is a lower bound for straight interpolation. It is independent","of the side a.gap for the unrestricted continuous contraction. -/","theorem choose_first (o : Origin 13) (q : ℝ) (n : ℕ) :","    (∃ (w : List (ℕ × ℕ)) (e : play o.home w = some o.home),","      w.length = n ∧ Wanted o w ∧ Margin o e q ∧","      ∀ a : Window, Free (inHall a o e) ↔ 4 * a.gap ≤ a.hi - a.lo) ↔","    q ≤ 1/2 ∧ n % 2 = 0 ∧","      (if gaps o.home ∈ thinEight ∧ 1/3 \u003c q then 14","       else slideNumber (gaps o.home)) ≤ n := by","  rw [← LabelledSquare.Threshold.simultaneous o q n]","  constructor","  · rintro ⟨w,e,length,⟨_,nz,zero⟩,margin,all⟩","    exact ⟨w,e,length,nz,zero,margin,all⟩","  · rintro ⟨w,e,length,nz,zero,margin,all⟩","    exact ⟨w,e,length,⟨e,nz,zero⟩,margin,all⟩","","/-- A shortest word has a unique representative in the twelve-pattern list. -/","theorem unique_pattern {o : Origin 13} {w : List (ℕ × ℕ)} (h : Shortest o w) :","    ∃! p, p ∈ FourByFour.Circuits.patterns ∧ FourByFour.Circuits.Related w p :=","  FourByFour.Circuits.twelve_types ((direct_minimum _ _).mp h)","","/-- The counts are by initial vacancy triple and ordered word. A bucket","counts an exact margin. The first is the count of straight-line collisions. -/","theorem word_counts :","    (triples.map numberAt).sum = 13351184 ∧","    FourByFour.RadialCensus.bucket 0 = 46848 ∧","    FourByFour.RadialCensus.bucket (1/3) = 8086992 ∧","    FourByFour.RadialCensus.bucket (1/2) = 5217344 :=","  ⟨grand_total, FourByFour.RadialCensus.histogram⟩","","#print axioms direct_minimum","#print axioms each_shortest","#print axioms choose_first","#print axioms unique_pattern","#print axioms word_counts","end ReaderGeometry"],"first":1,"last":95,"digest":"d5f17683708e0233b2654fa59a5fbc4898cdfc251ec5a6a4c642121746e85f87"},"StatedThresholds.lean#L26-L35":{"name":"StatedThresholds.lean","lines":["def Wanted (o : Origin 13) (w : List (ℕ × ℕ)) : Prop :=","  ∃ e : play o.home w = some o.home,","    liftClass o e (1 : ℤ) ≠ 0 ∧ centreH 13 (liftClass o e (1 : ℤ)) = 0","","/-- Compare with all legal words at the given start. -/","def Shortest (o : Origin 13) (w : List (ℕ × ℕ)) : Prop :=","  Wanted o w ∧ ∀ v, Wanted o v → w.length ≤ v.length","","theorem direct_minimum (o : Origin 13) (w : List (ℕ × ℕ)) :","    Shortest o w ↔ ShortestWitness o w := by"],"first":26,"last":35,"digest":"d5f17683708e0233b2654fa59a5fbc4898cdfc251ec5a6a4c642121746e85f87"},"StatedThresholds.lean#L50-L58":{"name":"StatedThresholds.lean","lines":["theorem each_shortest {o : Origin 13} {w : List (ℕ × ℕ)}","    (h : Shortest o w) (closed : play o.home w = some o.home)","    (side : ℝ) (positive : 0 \u003c side) (small : side ≤ 1) :","    (Free (inHall (fixed side positive small) o closed) ↔ side ≤ 3/4) ∧","    (Free (inHall (LabelledSquare.Threshold.mobile side positive small) o closed) ↔ side ≤ 4/5) := by","  have yes := LabelledSquare.Pass.every_shortest ((direct_minimum _ _).mp h) closed","  rw [yes, yes]","  simp only [fixed, LabelledSquare.Threshold.mobile]","  constructor \u003c;> constructor \u003c;> intro bound \u003c;> linarith only [bound]"],"first":50,"last":58,"digest":"d5f17683708e0233b2654fa59a5fbc4898cdfc251ec5a6a4c642121746e85f87"},"StatedThresholds.lean#L62-L74":{"name":"StatedThresholds.lean","lines":["theorem choose_first (o : Origin 13) (q : ℝ) (n : ℕ) :","    (∃ (w : List (ℕ × ℕ)) (e : play o.home w = some o.home),","      w.length = n ∧ Wanted o w ∧ Margin o e q ∧","      ∀ a : Window, Free (inHall a o e) ↔ 4 * a.gap ≤ a.hi - a.lo) ↔","    q ≤ 1/2 ∧ n % 2 = 0 ∧","      (if gaps o.home ∈ thinEight ∧ 1/3 \u003c q then 14","       else slideNumber (gaps o.home)) ≤ n := by","  rw [← LabelledSquare.Threshold.simultaneous o q n]","  constructor","  · rintro ⟨w,e,length,⟨_,nz,zero⟩,margin,all⟩","    exact ⟨w,e,length,nz,zero,margin,all⟩","  · rintro ⟨w,e,length,nz,zero,margin,all⟩","    exact ⟨w,e,length,⟨e,nz,zero⟩,margin,all⟩"],"first":62,"last":74,"digest":"d5f17683708e0233b2654fa59a5fbc4898cdfc251ec5a6a4c642121746e85f87"},"StatedThresholds.lean#L77-L88":{"name":"StatedThresholds.lean","lines":["theorem unique_pattern {o : Origin 13} {w : List (ℕ × ℕ)} (h : Shortest o w) :","    ∃! p, p ∈ FourByFour.Circuits.patterns ∧ FourByFour.Circuits.Related w p :=","  FourByFour.Circuits.twelve_types ((direct_minimum _ _).mp h)","","/-- The counts are by initial vacancy triple and ordered word. A bucket","counts an exact margin. The first is the count of straight-line collisions. -/","theorem word_counts :","    (triples.map numberAt).sum = 13351184 ∧","    FourByFour.RadialCensus.bucket 0 = 46848 ∧","    FourByFour.RadialCensus.bucket (1/3) = 8086992 ∧","    FourByFour.RadialCensus.bucket (1/2) = 5217344 :=","  ⟨grand_total, FourByFour.RadialCensus.histogram⟩"],"first":77,"last":88,"digest":"d5f17683708e0233b2654fa59a5fbc4898cdfc251ec5a6a4c642121746e85f87"}}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const samples=JSON.parse($('sources').textContent)
+const ja=document.documentElement.lang==='ja'
+const panel=$('source')
+if(typeof panel.showModal==='function'){
+ document.querySelectorAll('a[data-source]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+    const ref=link.getAttribute('href'),r=samples[ref]
+    if(!r)return
+    e.preventDefault()
+    $('original').href=ref
+    $('fn').textContent=r.name+'  ·  '+r.first+'–'+r.last
+    $('status').textContent=(ja?'元ファイルの':'Source ')+' SHA256 '+r.digest.slice(0,16)+'…'
+    $('excerpt').replaceChildren()
+    for(let i=0;i<r.lines.length;i++){
+       const row=document.createElement('span'),num=document.createElement('b'),body=document.createElement('code')
+       num.textContent=String(r.first+i);body.textContent=r.lines[i]
+       if(/^(def |theorem |abbrev )/.test(r.lines[i]))row.className='focus'
+       row.append(num,body);$('excerpt').appendChild(row)
+    }
+    panel.showModal();$('excerpt').scrollTop=0
+  })
+ })
+ $('close').onclick=()=>panel.close()
+ panel.onclick=e=>{if(e.target===panel){const a=panel.getBoundingClientRect()
+  if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)panel.close()}}
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nine, ten or eleven squares | Hikaru Nakashima</title>
+<style>
+:root{--bg:#f6f5ef;--paper:#fff;--ink:#15304a;--muted:#476176;--green:#006857;--light:#e1f1ec;--border:#d1dedc;--deep:#125249;--rust:#933f19;--tan:#ffe1b5}
+*{box-sizing:border-box}body{font-family:system-ui,"Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.7;background:var(--bg);margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:20px 26px 32px}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;color:var(--muted);border-bottom:1px solid var(--border);font-size:12px;font-weight:650;padding:6px 0 14px;letter-spacing:.035em}
+header strong,a{color:var(--green)}h1{font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:23px 0 8px;letter-spacing:.02em}h2{font-size:19px;margin:0 0 7px;line-height:1.4}h3{font-size:16px;margin:15px 0 5px}p{margin:4px 0 13px}.lead{max-width:900px}.cards{display:grid;gap:13px;grid-template-columns:1fr 1fr 1fr;margin-top:17px}.card,section{background:white;border:1px solid var(--border);border-radius:16px;padding:18px 21px;min-width:0}.card b{font-size:18px;color:var(--green)}.card p{margin:6px 0 0;font-size:13px}.card.focus{border-top:3px solid var(--green);padding-top:16px}
+section{margin-top:15px}.row{display:grid;grid-template-columns:minmax(275px,1fr) minmax(310px,1.1fr);gap:28px;align-items:start}.boardarea{padding:9px 14px 12px;background:#f1f5f4;border-radius:13px;border:1px solid #dfe8e6;min-width:0}
+#picture{display:block;max-width:425px;width:100%;margin:0 auto}svg text{font-family:system-ui,"Yu Gothic",sans-serif;dominant-baseline:central;font-weight:650}
+.tool{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}button,select{border:1px solid #b4c8cc;min-height:38px;cursor:pointer;font-family:inherit;font-size:14px;line-height:1.4;color:var(--ink);font-weight:610;padding:7px 13px;background:white;border-radius:9px}button[aria-pressed=true],#play{background:var(--green);border-color:var(--green);color:white}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #df8b24;outline-offset:2px}button:disabled{opacity:.45;cursor:default}input[type=range]{accent-color:var(--green);width:100%;height:24px;cursor:pointer;display:block;margin:6px 0}
+.note{color:var(--muted);font-size:12px;line-height:1.75}.steps{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}.steps button{flex:1;white-space:nowrap}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#prog{border-left:3px solid var(--green);padding:6px 11px 7px;background:var(--light);font-weight:650;color:var(--deep);margin:12px 0}
+#reading{font-weight:620;font-size:13px}.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:12px}
+.focusbox{border-radius:10px;padding:13px 15px;background:var(--light);margin:12px 0}.focusbox p{margin:4px 0 0}
+.star{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}.fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fields label{font-size:13px;font-weight:600;color:var(--muted)}.fields select{margin-left:6px;min-width:60px}
+#counts{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}
+#counts div{padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+#counts strong{display:block;font-size:22px;line-height:1.4;color:var(--green)}.calc{font-size:16px;font-weight:650;line-height:1.6;letter-spacing:.02em;margin:13px 0;color:var(--green)}
+code{font-family:ui-monospace,monospace;color:var(--green)}footer{border-top:1px solid var(--border);border-bottom:0;margin-top:20px;padding:13px 0}.hscroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--border);text-align:right}th{color:var(--muted);font-size:12px}th:first-child,td:first-child{text-align:left}
+details{padding:7px 0}summary{cursor:pointer;font-weight:630;color:var(--green)}
+@media(max-width:760px){main{padding:12px 12px 26px}.row,.star{display:block}.cards{display:flex;flex-direction:column;gap:7px}.card,.card.focus{padding:10px 12px}.card p{margin:2px 0 0}.card b{font-size:16px}.boardarea{padding:5px 9px 10px;margin-bottom:15px}section{padding:15px 12px}.tool{gap:4px}.steps button,button{font-size:13px;padding:7px 9px}.steps{gap:4px}.fields select{padding:5px 6px;margin-left:4px;min-width:51px}.fields{gap:7px}.note,.legend{font-size:12px}.star>div+div{margin-top:16px}}
+</style><style>
+.edition-switch{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;width:100%;padding:10px max(14px,calc((100% - 70rem) / 2));font:500 14px/1.45 system-ui,sans-serif;letter-spacing:0;color:#19424b;background:#ecf4f3;border-bottom:1px solid #c6d9d8}
+.edition-switch span{font-weight:650;margin-right:auto}
+.edition-switch a{display:inline-block;color:#07545b;text-underline-offset:.2em;font-weight:600}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{text-wrap:balance;letter-spacing:-.021em;line-height:1.16;overflow-wrap:break-word}
+html[lang=en] button{letter-spacing:normal;line-height:1.25;overflow-wrap:break-word;white-space:normal}
+html[lang=en] p{letter-spacing:normal}
+html[lang=en] strong,html[lang=en] dd,html[lang=en] div,html[lang=en] header,html[lang=en] span{overflow-wrap:break-word}
+@media(max-width:570px){html[lang=en] h1{font-size:clamp(1.62rem,7.4vw,2.5rem)}
+html[lang=en] h2{font-size:1.15rem}html[lang=en] select{min-width:0;max-width:100%}
+html[lang=en] .edition-switch{gap:5px 14px;font-size:13px}}
+@media print{.edition-switch{display:none}}
+</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style></head>
+<body><div class="edition-switch"><span>D6 · Interactive figure</span><a href="../../index.html#appendix">All figures</a><a href="nested.html" lang="ja" hreflang="ja">日本語</a></div>
+
+<main>
+<header><strong>HARD SQUARES / 9 · 10 · 11</strong><span>Hikaru Nakashima · Interactive figure</span></header>
+<h1>What changes with one more square?</h1>
+<p class="lead">From the centre of a chosen tile, follow the directions to three others. Which integral combinations of these angular readings can three independent motions produce inside a 4 × 4 box? Compare with point configurations in which no five points are collinear.</p>
+<div class="cards">
+<div class="card"><b>Up to nine</b><p>All integral readings in the comparison space occur. The key step is to forget a tile in a motion of ten squares.</p></div>
+<div class="card focus"><b>Ten</b><p>Doubling always suffices. The possible obstruction to realizing the original readings reduces to ten parity tests.</p></div>
+<div class="card"><b>Eleven</b><p>Five constructions give a multiplier of 144 here. D14 improves it to 36. The least multiplier remains open.</p></div>
+</div>
+<section class="row"><div class="boardarea">
+<svg id="picture" viewBox="0 0 404 404" role="img" aria-label="Board showing the motion of the squares"></svg>
+<div class="legend" id="legend"></div>
+<input id="time" type="range" step=".005" value="0" min="0" max="52" aria-label="Move through the slides">
+<div class="tool"><div class="tool"><button id="play">Play</button><button id="prev">Back</button><button id="next">Next</button></div><span id="reading"></span></div>
+</div>
+<div>
+<h2>Three motions on ten squares</h2>
+<p>Each button selects a different circle parameter. Vary one at a time to see its effect.</p>
+<div class="steps" id="modes"><button>Outer circuit</button><button>Inner pair</button><button>Inner six</button></div>
+<div id="prog"></div><p id="explain"></p><div class="focusbox"><strong id="clockTitle"></strong><p id="clockText"></p></div>
+<div class="tool"><button id="reset">Reset</button><button id="finish">Final position</button></div>
+<p class="note" id="comment"></p>
+</div>
+</section>
+<section>
+<h2>Build a certificate for eleven squares</h2>
+<p>Choose a central pair and a marked tile. The selected angular pattern, multiplied by 144, is an integer combination of relabellings of three kinds of cycles. This calculation uses the actual 163 nonzero coefficients.</p>
+<div class="star"><div>
+<div class="fields"><label>First tile<select id="a"></select></label><label>Second tile<select id="b"></select></label><label>Marker<select id="k"></select></label></div>
+<div id="counts"><div>Entries tested<strong id="matched"></strong></div><div>Nonzero entries<strong id="nonzero"></strong></div></div>
+<div id="target"></div>
+<div class="calc">395 × 5,040 − 1,990,656 = 144</div>
+<p class="note">We check all 1,320 entries. The number 163 counts nonzero terms in a linear combination. The accompanying Python programs verify the cycles on the board.</p>
+</div><div><div class="hscroll"><table><thead><tr><th>Centre</th><th>Three leaves in increasing order</th><th>Value</th></tr></thead><tbody id="tlist"></tbody></table></div>
+<details><summary>How the five certificates fit together</summary>
+<p>The first three types give a multiplier of 144 for every reading. The fourth lowers the multiplier to 48 in 230 out of 276 components. The fifth adds another 45, giving 48 in 275 components and 144 in just one.</p>
+<p>These bounds refer to the constructions tested here. Other motions may realize a smaller multiple.</p></details>
+</div></div></section>
+<footer><span>31 December 2026 · Interactive figure</span><a href="nested.pdf">Read the proof</a></footer>
+</main>
+<script>
+const scenes=[[[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,3],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,2],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,1],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,2],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[1,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[2,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[1,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[0,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[1,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[2,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[0,0],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[1,0],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[0,1],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[0,0],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,2]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,1]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,0],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,1],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,2],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,1],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[2,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[1,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[2,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[3,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[2,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[1,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[3,3],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[2,3],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[3,2],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[3,3],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,1]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,2]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,3]]],[[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2]],[[1,0],[1,1],[2,0],[2,1],[0,2],[1,2]],[[1,0],[0,1],[2,0],[2,1],[0,2],[1,2]],[[1,1],[0,1],[2,0],[2,1],[0,2],[1,2]],[[1,1],[0,0],[2,0],[2,1],[0,2],[1,2]],[[0,1],[0,0],[2,0],[2,1],[0,2],[1,2]],[[0,1],[1,0],[2,0],[2,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[2,1],[0,2],[1,2]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2]]],[[[0,0],[2,0],[0,1],[2,1],[0,2],[1,2]],[[1,0],[2,0],[0,1],[2,1],[0,2],[1,2]],[[1,0],[2,0],[0,0],[2,1],[0,2],[1,2]],[[1,0],[2,0],[0,0],[2,2],[0,2],[1,2]],[[1,0],[2,1],[0,0],[2,2],[0,2],[1,2]],[[2,0],[2,1],[0,0],[2,2],[0,2],[1,2]],[[2,0],[2,1],[0,0],[2,2],[0,1],[1,2]],[[2,0],[2,1],[0,0],[2,2],[0,1],[0,2]],[[2,0],[2,1],[0,0],[1,2],[0,1],[0,2]],[[2,0],[2,1],[1,0],[1,2],[0,1],[0,2]],[[2,0],[2,1],[1,0],[1,2],[0,0],[0,2]],[[2,0],[2,2],[1,0],[1,2],[0,0],[0,2]],[[2,1],[2,2],[1,0],[1,2],[0,0],[0,2]],[[2,1],[2,2],[2,0],[1,2],[0,0],[0,2]],[[2,1],[2,2],[2,0],[1,2],[0,0],[0,1]],[[2,1],[2,2],[2,0],[0,2],[0,0],[0,1]],[[2,1],[1,2],[2,0],[0,2],[0,0],[0,1]],[[2,1],[1,2],[2,0],[0,2],[1,0],[0,1]],[[2,1],[1,2],[2,0],[0,2],[1,0],[0,0]],[[2,2],[1,2],[2,0],[0,2],[1,0],[0,0]],[[2,2],[1,2],[2,1],[0,2],[1,0],[0,0]],[[2,2],[1,2],[2,1],[0,2],[2,0],[0,0]],[[2,2],[1,2],[2,1],[0,1],[2,0],[0,0]],[[2,2],[0,2],[2,1],[0,1],[2,0],[0,0]],[[1,2],[0,2],[2,1],[0,1],[2,0],[0,0]],[[1,2],[0,2],[2,1],[0,1],[2,0],[1,0]],[[1,2],[0,2],[2,1],[0,0],[2,0],[1,0]],[[1,2],[0,2],[2,2],[0,0],[2,0],[1,0]],[[1,2],[0,2],[2,2],[0,0],[2,1],[1,0]],[[1,2],[0,2],[2,2],[0,0],[2,1],[2,0]],[[1,2],[0,1],[2,2],[0,0],[2,1],[2,0]],[[0,2],[0,1],[2,2],[0,0],[2,1],[2,0]],[[0,2],[0,1],[1,2],[0,0],[2,1],[2,0]],[[0,2],[0,1],[1,2],[1,0],[2,1],[2,0]],[[0,2],[0,0],[1,2],[1,0],[2,1],[2,0]],[[0,2],[0,0],[1,2],[1,0],[2,2],[2,0]],[[0,2],[0,0],[1,2],[1,0],[2,2],[2,1]],[[0,2],[0,0],[1,2],[2,0],[2,2],[2,1]],[[0,1],[0,0],[1,2],[2,0],[2,2],[2,1]],[[0,1],[0,0],[0,2],[2,0],[2,2],[2,1]],[[0,1],[0,0],[0,2],[2,0],[1,2],[2,1]],[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1]],[[0,0],[1,0],[0,2],[2,0],[1,2],[2,1]],[[0,0],[1,0],[0,2],[2,0],[1,2],[2,2]],[[0,0],[1,0],[0,2],[2,1],[1,2],[2,2]],[[0,0],[2,0],[0,2],[2,1],[1,2],[2,2]],[[0,0],[2,0],[0,1],[2,1],[1,2],[2,2]],[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]],[[0,0],[2,0],[0,1],[2,1],[0,2],[1,2]]]],recipe=[["small",-1975,0,1,2],["small",395,0,1,3],["small",395,0,1,4],["small",395,0,1,5],["small",395,0,1,6],["small",395,0,1,7],["small",395,0,1,8],["small",395,0,1,9],["small",395,0,1,10],["small",395,0,2,3],["small",395,0,2,4],["small",395,0,2,5],["small",395,0,2,6],["small",395,0,2,7],["small",395,0,2,8],["small",395,0,2,9],["small",395,0,2,10],["difference",-72,0,1,2,3,4,5],["sum",4,0,1,2,3,4,5],["difference",-72,0,1,2,3,4,6],["sum",4,0,1,2,3,4,6],["difference",-72,0,1,2,3,4,7],["sum",4,0,1,2,3,4,7],["difference",36,0,1,2,3,5,6],["sum",-2,0,1,2,3,5,6],["difference",36,0,1,2,3,5,7],["sum",-2,0,1,2,3,5,7],["difference",36,0,1,2,3,6,7],["sum",-2,0,1,2,3,6,7],["difference",36,0,1,2,4,5,6],["sum",-2,0,1,2,4,5,6],["difference",36,0,1,2,4,5,7],["sum",-2,0,1,2,4,5,7],["difference",36,0,1,2,4,6,7],["sum",-2,0,1,2,4,6,7],["difference",-288,0,1,2,5,6,7],["sum",16,0,1,2,5,6,7],["difference",108,0,1,3,5,6,7],["sum",-6,0,1,3,5,6,7],["difference",108,0,1,4,5,6,7],["sum",-6,0,1,4,5,6,7],["difference",108,0,2,3,5,6,7],["sum",-6,0,2,3,5,6,7],["difference",108,0,2,4,5,6,7],["sum",-6,0,2,4,5,6,7],["difference",-216,0,3,4,5,6,7],["sum",12,0,3,4,5,6,7],["difference",-54,1,0,2,3,5,6],["sum",3,1,0,2,3,5,6],["difference",-54,1,0,2,3,5,7],["sum",3,1,0,2,3,5,7],["difference",-54,1,0,2,3,6,7],["sum",3,1,0,2,3,6,7],["difference",-54,1,0,2,4,5,6],["sum",3,1,0,2,4,5,6],["difference",-54,1,0,2,4,5,7],["sum",3,1,0,2,4,5,7],["difference",-54,1,0,2,4,6,7],["sum",3,1,0,2,4,6,7],["difference",108,1,0,2,5,6,7],["sum",-6,1,0,2,5,6,7],["difference",54,1,0,3,4,5,6],["sum",-3,1,0,3,4,5,6],["difference",54,1,0,3,4,5,7],["sum",-3,1,0,3,4,5,7],["difference",54,1,0,3,4,6,7],["sum",-3,1,0,3,4,6,7],["difference",54,1,2,3,4,5,6],["sum",-3,1,2,3,4,5,6],["difference",54,1,2,3,4,5,7],["sum",-3,1,2,3,4,5,7],["difference",54,1,2,3,4,6,7],["sum",-3,1,2,3,4,6,7],["difference",-108,1,3,4,5,6,7],["sum",6,1,3,4,5,6,7],["difference",-54,2,0,1,3,5,6],["sum",3,2,0,1,3,5,6],["difference",-54,2,0,1,3,5,7],["sum",3,2,0,1,3,5,7],["difference",-54,2,0,1,3,6,7],["sum",3,2,0,1,3,6,7],["difference",-54,2,0,1,4,5,6],["sum",3,2,0,1,4,5,6],["difference",-54,2,0,1,4,5,7],["sum",3,2,0,1,4,5,7],["difference",-54,2,0,1,4,6,7],["sum",3,2,0,1,4,6,7],["difference",108,2,0,1,5,6,7],["sum",-6,2,0,1,5,6,7],["difference",54,2,0,3,4,5,6],["sum",-3,2,0,3,4,5,6],["difference",54,2,0,3,4,5,7],["sum",-3,2,0,3,4,5,7],["difference",54,2,0,3,4,6,7],["sum",-3,2,0,3,4,6,7],["difference",54,2,1,3,4,5,6],["sum",-3,2,1,3,4,5,6],["difference",54,2,1,3,4,5,7],["sum",-3,2,1,3,4,5,7],["difference",54,2,1,3,4,6,7],["sum",-3,2,1,3,4,6,7],["difference",-108,2,3,4,5,6,7],["sum",6,2,3,4,5,6,7],["difference",-54,3,0,1,4,5,6],["sum",3,3,0,1,4,5,6],["difference",-54,3,0,1,4,5,7],["sum",3,3,0,1,4,5,7],["difference",-54,3,0,1,4,6,7],["sum",3,3,0,1,4,6,7],["difference",162,3,0,1,5,6,7],["sum",-9,3,0,1,5,6,7],["difference",-54,3,0,2,4,5,6],["sum",3,3,0,2,4,5,6],["difference",-54,3,0,2,4,5,7],["sum",3,3,0,2,4,5,7],["difference",-54,3,0,2,4,6,7],["sum",3,3,0,2,4,6,7],["difference",162,3,0,2,5,6,7],["sum",-9,3,0,2,5,6,7],["difference",-108,3,0,4,5,6,7],["sum",6,3,0,4,5,6,7],["difference",108,3,1,2,4,5,6],["sum",-6,3,1,2,4,5,6],["difference",108,3,1,2,4,5,7],["sum",-6,3,1,2,4,5,7],["difference",108,3,1,2,4,6,7],["sum",-6,3,1,2,4,6,7],["difference",-324,3,1,2,5,6,7],["sum",18,3,1,2,5,6,7],["difference",54,3,1,4,5,6,7],["sum",-3,3,1,4,5,6,7],["difference",54,3,2,4,5,6,7],["sum",-3,3,2,4,5,6,7],["difference",-54,4,0,1,3,5,6],["sum",3,4,0,1,3,5,6],["difference",-54,4,0,1,3,5,7],["sum",3,4,0,1,3,5,7],["difference",-54,4,0,1,3,6,7],["sum",3,4,0,1,3,6,7],["difference",162,4,0,1,5,6,7],["sum",-9,4,0,1,5,6,7],["difference",-54,4,0,2,3,5,6],["sum",3,4,0,2,3,5,6],["difference",-54,4,0,2,3,5,7],["sum",3,4,0,2,3,5,7],["difference",-54,4,0,2,3,6,7],["sum",3,4,0,2,3,6,7],["difference",162,4,0,2,5,6,7],["sum",-9,4,0,2,5,6,7],["difference",-108,4,0,3,5,6,7],["sum",6,4,0,3,5,6,7],["difference",108,4,1,2,3,5,6],["sum",-6,4,1,2,3,5,6],["difference",108,4,1,2,3,5,7],["sum",-6,4,1,2,3,5,7],["difference",108,4,1,2,3,6,7],["sum",-6,4,1,2,3,6,7],["difference",-324,4,1,2,5,6,7],["sum",18,4,1,2,5,6,7],["difference",54,4,1,3,5,6,7],["sum",-3,4,1,3,5,6,7],["difference",54,4,2,3,5,6,7],["sum",-3,4,2,3,5,6,7]];
+const $=s=>document.getElementById(s),ns='http://www.w3.org/2000/svg',svg=$('picture');
+let step=0,mode=0,length=52,playing=false,last,frame=0,tiles=[],patch;
+const ink='#15304a',green='#006857',soft='#cfe6df',gold='#ffda98';
+function draw(parent,name,o){
+ const p=document.createElementNS(ns,name);
+ Object.entries(o).forEach(([k,v])=>p.setAttribute(k,v));parent.appendChild(p);return p
+}
+const blurbs=[
+ ['The 3 × 3 frame keeps its orientation. Slide it one unit right and move the four outer tiles from the top row to the left column. Repeat this pattern in the four directions.',
+  'All four outer tiles return',
+  'Every pair containing an outer tile winds once. Tiles in the frame translate together and do not wind around each other.',
+  'Keep the entire 3 × 3 frame free for any configuration of the six inner tiles. At most four tiles can stay outside while the frame moves.'],
+ ['Place a pair on a diagonal of a 2 × 2 block and advance the tiles alternately. Four more stay fixed outside this block.',
+  'Only tiles 0 and 1 wind around one another','The pair returns in eight slides, all inside the 3 × 3 frame.',
+  'The four tiles outside the frame are omitted. This eight-slide loop differs from the one for twelve and thirteen squares in the first report.'],
+ ['Place six tiles on the boundary of a 3 × 3 board and move them into the empty sites in turn. All labels return to their starting positions after one full circuit.',
+  'All 15 inner pairs wind once','The tiles preserve their cyclic order. Every pair has mutual winding number one.',
+  'This starts at a different position from the two-tile example. Paths to a common base point appear in the proof.']
+];
+function setMode(q){
+ stop();mode=q;step=0;let s=scenes[mode],n=mode?3:4;length=s.length-1;$('time').max=length;
+ [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ $('explain').textContent=blurbs[mode][0];$('clockTitle').textContent=blurbs[mode][1];$('clockText').textContent=blurbs[mode][2];
+ $('comment').textContent=blurbs[mode][3];
+ let L=[[green,mode===1?'Moving pair':mode===2?'Six perimeter tiles':'Inner six']];
+ if(!mode)L.push([gold,'Four outer tiles']);if(mode===1)L.push([soft,'Four fixed tiles']);
+ $('legend').innerHTML=L.map(([c,a])=>'<span><i class="swatch" style="background:'+c+'"></i>'+a+'</span>').join('');
+ svg.replaceChildren();draw(svg,'rect',{x:6,y:6,width:392,height:392,rx:10,fill:ink});
+ let area=384/n;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)draw(svg,'rect',{x:10+x*area+1,y:10+y*area+1,width:area-2,height:area-2,rx:5,fill:'#e1eaf0'});
+ if(!mode)patch=draw(svg,'rect',{width:area*3-4,height:area*3-4,fill:'#c8e3dd',stroke:green,'stroke-width':3,rx:7});
+ tiles=[];
+ for(let j=0;j<s[0].length;j++){
+   let l=draw(svg,'g',{});tiles.push(l);let color=!mode&&j>5?gold:mode===1&&j>1?soft:green;
+   draw(l,'rect',{x:3,y:3,width:area-6,height:area-6,fill:color,rx:7,stroke:color===soft?'#89b4a9':color,'stroke-width':1});
+   let tt=draw(l,'text',{x:area/2,y:area/2,'text-anchor':'middle','font-size':area*.31,fill:color===green?'#fff':ink});tt.textContent=j
+ }
+ display()
+}
+function display(){
+ let S=scenes[mode],j=Math.min(length-1,Math.floor(step)),f=step-j,n=mode?3:4,d=384/n;
+ for(let a=0;a<tiles.length;a++){
+   let p=S[j][a],q=S[j+1][a];
+   const x=10+(p[0]+(q[0]-p[0])*f)*d,y=10+(n-1-p[1]-(q[1]-p[1])*f)*d;
+   tiles[a].setAttribute('transform','translate('+x+' '+y+')');
+   if(!mode&&!a){patch.setAttribute('x',x+2);patch.setAttribute('y',y-2*d+2)}
+ }
+ $('time').value=step;$('prev').disabled=step===0;$('next').disabled=step===length;
+ $('reading').textContent=Math.floor(step)+' / '+length;
+ if(step===length){$('prog').textContent='Circuit complete. Every tile is back at its start.';return}
+ let a=S[j].findIndex((v,h)=>v[0]!==S[j+1][h][0]||v[1]!==S[j+1][h][1]);
+ let u=S[j][a],v=S[j+1][a],dir=v[0]>u[0]?'right':v[0]<u[0]?'left':v[1]>u[1]?'up':'down';
+ $('prog').textContent=(mode?'Step '+(j+1)+' · ':'Stage '+(1+Math.floor(j/13))+' · ')+(!mode&&j%13===0?'Frame moves ':'Tile '+a+' moves ')+dir+'.'
+}
+function stop(){playing=false;cancelAnimationFrame(frame);$('play').textContent='Play'}
+function tick(t){if(!playing)return;step=Math.min(length,step+Math.min(t-last,60)/(mode===1?645:!mode&&Math.floor(step)%13===0?680:344));last=t;display();if(step===length)stop();else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing){stop();return}if(step===length)step=0;playing=true;$('play').textContent='Pause';last=performance.now();frame=requestAnimationFrame(tick)};
+function seek(t){stop();step=Math.max(0,Math.min(length,t));display()}
+$('prev').onclick=()=>seek(Math.ceil(step)-1);$('next').onclick=()=>seek(Math.floor(step)+1);$('time').oninput=e=>seek(+e.target.value);
+$('reset').onclick=()=>seek(0);$('finish').onclick=()=>seek(length);
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>setMode(i));setMode(0);
+const fields=['a','b','k'];let active=[1,2,0];
+function flagchange(){
+ let i=fields.indexOf(this.id),v=+this.value,j=active.indexOf(v);
+ if(j!==-1)active[j]=active[i];active[i]=v;fields.forEach((f,k)=>$(f).value=active[k]);calc()
+}
+for(let f of fields){for(let i=0;i<11;i++)$(f).add(new Option(i,i));$(f).value=active[fields.indexOf(f)];$(f).onchange=flagchange}
+function calc(){
+ let [a,b,k]=active,N=Array.from({length:11},(_,x)=>x),rel=[k,a,b,...N.filter(i=>!active.includes(i))];
+ let coeffs=recipe.map(([name,t,y,...Z])=>{
+   let j=rel[y],W=Z.map(v=>rel[v]),C=N.map(i=>i===j?0:W.includes(i)?1:2);
+   return [t,C,name==='small'?[0,0,720]:name==='difference'?[0,13824,-13824]:[0,-248832,-248832]]
+ });
+ const sign=(x,y,z)=>x===y||x===z||y===z?0:(x>y)^(y>z)^(x>z)?-1:1;
+ const m=N.map(i=>i===k?0:i===a||i===b?1:2);
+ let report='',tested=0,nnz=0;
+ for(let i of N)for(let x=0;x<=8;x++)for(let y=x+1;y<=9;y++)for(let z=y+1;z<11;z++){
+   if(i===x||i===y||i===z)continue;
+   let h=m[i]===1?144*sign(m[x],m[y],m[z]):0,w=0;
+   for(let [t,C,H]of coeffs)w+=t*H[C[i]]*sign(C[x],C[y],C[z]);
+   if(h!==w)throw Error('inconsistent star');
+   tested++;if(w){if(nnz<8)report+='<tr><td>'+i+'</td><td>'+[x,y,z].join(', ')+'</td><td>'+(w>0?'+':'')+w+'</td></tr>';nnz++}
+ }
+ $('matched').textContent=tested.toLocaleString('en-US')+' / 1,320';$('nonzero').textContent=nnz;
+ $('target').textContent='Only entries with centre '+a+' or '+b+' can survive. The leaves must include the other centre and the marker '+k+'. The table shows the first eight entries.';
+ $('tlist').innerHTML=report;
+}
+calc()
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="nested.pdf">D6 · Paper (PDF)</a><a style="color:#135868" href="../../CONTENTS.md">Contents</a><a style="color:#135868" href="../../figures.html#D6">English guide</a></div></body></html>

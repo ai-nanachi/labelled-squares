@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ja">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12枚の正方形と、66組の回転</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f4;color:#173447;font:16px/1.6 system-ui,"Yu Gothic UI",sans-serif}main{max-width:1110px;margin:auto;padding:24px 28px 48px}nav,.line,.tabs,.controls,.legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap}nav,.line{justify-content:space-between}nav{border-bottom:1px solid #b9cfce;padding-bottom:12px}nav b,.small{font:700 12px/1.55 system-ui;letter-spacing:.08em;color:#13645b}.small em{font-style:normal;letter-spacing:0;color:#486175}h1{font-size:clamp(24px,3.3vw,36px);letter-spacing:-.04em;line-height:1.32;margin:22px 0 6px}p{margin:.25rem 0 .75rem}button,select{font:inherit;font-weight:620;cursor:pointer;min-height:38px;background:white;color:#163549;border:1px solid #bdd0d0;border-radius:8px;padding:5px 13px;transition:background-color .1s}button:hover,select:hover{background:#edf7ef}button:disabled{opacity:.42;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d39135;outline-offset:3px}button[aria-pressed=true]{background:#153b50;color:#fff;border-color:#153b50}button.mild{border-color:transparent;background:#dfede9;color:#145d56}button.mild:hover{background:#c5e2db}button.step{font-size:19px;min-width:48px;line-height:1.3}#panel{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.card{border-radius:15px;background:white;border:1px solid #d5e2df;padding:20px 23px;min-width:0}#intro,.hint,.foot{color:#425d6c;font-size:14px}.hint{line-height:1.67}.config{margin-top:18px;gap:18px}.config button,.tabs button{font-size:14px}.tabs{gap:4px;flex-wrap:nowrap}.opts{display:flex;gap:13px;flex-wrap:wrap}h2{font-size:19px;line-height:1.38;margin:0 0 10px}.sub{font-size:14px;line-height:1.4;color:#526c79}#board{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#e6eeed;border:5px solid #12394a;padding:5px;border-radius:9px;aspect-ratio:1;width:min(100%,352px);margin:19px auto 16px}.tile,.hole{padding:0;border-radius:6px;line-height:1;display:grid;place-items:center;position:relative}.tile{font-size:clamp(19px,3.3vw,29px);font-variant-numeric:tabular-nums;border:2px solid transparent;font-weight:700}.tile:hover{filter:brightness(1.055)}.hole{background:#fff}.hole:before{content:"";width:6px;height:6px;border-radius:10px;background:#b8c9c8}.tile.a,.dot.a{background:#06675e;color:#fff}.tile.b,.dot.b{background:#a34319;color:#fff}.tile.s,.dot.s{background:#c7d8e1;color:#19374a}.tile.chosen{border:2px solid #132d3b;box-shadow:inset 0 0 0 2px white}.tile .badge{position:absolute;top:4px;left:5px;font-size:11px;background:#fff;color:#153b50;padding:2px 4px;border-radius:3px}.tile.next:after{position:absolute;bottom:7%;right:8%;font-size:.62em;content:attr(data-arrow);font-weight:750}.legend{justify-content:center;color:#3c5868;font-size:13px;gap:12px}.dot{display:inline-block;width:11px;height:11px;margin-right:.3rem;border-radius:3px;vertical-align:0}input{accent-color:#086a60;width:100%;height:26px;cursor:pointer;margin:5px 0}#caption{color:#28576a;font-variant-numeric:tabular-nums;min-height:24px}#n{font-weight:720;font-variant-numeric:tabular-nums;font-size:18px}.controls{gap:4px;justify-content:space-between;margin-top:15px}.controls .tabs button{font-size:18px;min-width:40px;padding:5px 10px}.controls #reset{font-size:13px;padding:5px 9px}.pair{display:flex;gap:10px;align-items:center;font-weight:650}.pair select{font-size:17px}.chart{display:grid;grid-template-columns:minmax(155px,1fr) minmax(95px,128px);align-items:center;gap:15px;margin:13px 0}.chart svg{width:100%;display:block;max-height:280px}.met{padding:12px;border-radius:9px;background:#eff6f4;color:#295563;font-size:13px}.met strong{display:block;font-size:24px;color:#006459;font-variant-numeric:tabular-nums;letter-spacing:-.05em}.met+.met{margin-top:9px}.chart text{font-size:11px;fill:#637f87}.pairtags{gap:5px;margin:12px 0 9px}.pairtags button{font-size:13px;border-radius:20px;padding:5px 11px;min-height:32px}table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:6px 7px;border-bottom:1px solid #dae4e1}th{font-weight:650}td:first-child,th:first-child{text-align:left}table tr.on{background:#e6f3ee;font-weight:720}details{margin-top:16px;background:white;border:1px solid #d5e2df;padding:14px 19px;border-radius:10px}summary{font-weight:680;cursor:pointer}.foot{margin-top:18px;font-size:13px}a{color:#00675e}.muted{color:#55707e}#pairNote{min-height:40px}#stepsTitle{margin-top:20px}.act{font-family:Georgia,serif;color:#935128;font-size:20px;font-style:italic}#modebar{margin-top:7px}.config>.tabs{flex:0 0 auto}#overall{font-weight:680;color:#03665c}
+@media(max-width:800px){main{padding:16px}#panel{grid-template-columns:1fr}#board{width:min(100%,350px)}.card{padding:15px}.legend{gap:9px}#pairNote{min-height:0}.config{gap:8px}.controls .tabs button{padding:5px 9px;min-width:35px}}@media(max-width:450px){main{padding:12px}.card{padding:13px}#board{margin:13px auto}#panel{gap:10px}.chart{gap:5px}.chart .met{padding:9px}.chart strong{font-size:21px}.tabs button{font-size:13px;padding:5px 9px}.controls #reset{font-size:12px}#n{font-size:16px}.tile .badge{font-size:9px;padding:2px;top:3px;left:4px}nav b{font-size:10px}.legend{font-size:12px}#modes button{padding:5px 8px}.pairtags button{font-size:12px}.foot{font-size:12px}}
+</style>
+<main>
+<nav><b>HIKARU NAKASHIMA　 /　 4 × 4</b><button id="lang">English</button></nav>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<div class="line config"><div class="tabs" id="tours"><button data-j="0"></button><button data-j="1"></button></div><div class="tabs" id="types"><button data-j="1"></button><button data-j="0"></button></div></div>
+<section id="panel">
+<div class="card">
+<h2 id="gridLabel"></h2>
+<div id="modes" class="tabs"><button data-j="0"></button><button data-j="1"></button><button data-j="2"></button></div>
+<div id="board"></div>
+<div class="legend"><span><i class="dot a"></i><span id="la"></span></span><span><i class="dot b"></i><span id="lb"></span></span><span><i class="dot s"></i><span id="ls"></span></span></div>
+<div class="controls"><div class="tabs"><button class="step" id="back">−1</button><button class="step" id="fw">+1</button></div><output id="n"></output><div class="tabs"><button id="reset">↺</button><button id="end">⇥</button></div></div>
+<input id="scrub" type="range" min="0" step="1">
+<div class="hint" id="caption" aria-live="polite"></div>
+</div>
+<div class="card">
+<div class="line"><h2 id="pairTitle"></h2><div class="pair"><label for="p">P</label><select id="p"></select><span>→</span><label for="q">Q</label><select id="q"></select></div></div>
+<div class="line pairtags"><button id="aa" class="mild"></button><button id="ab" class="mild"></button><button id="ss" class="mild"></button></div>
+<p class="hint" id="pairNote"></p>
+<div class="chart">
+<svg viewBox="0 0 260 260" id="plot" role="img"></svg>
+<div><div class="met"><span id="sweep"></span><strong id="degrees"></strong></div><div class="met"><span id="goal"></span><strong id="times"></strong></div></div>
+</div>
+<div class="line"><h2 id="total"></h2><span id="overall"></span></div>
+<table><thead><tr><th id="loop"></th><th id="count"></th><th id="move"></th><th id="target"></th></tr></thead><tbody id="results"></tbody></table>
+</div>
+</section>
+<details open><summary id="why"></summary><p class="hint" id="explain"></p></details>
+<div class="foot"><span id="paper"></span>　<a href="orbit.pdf" id="link"></a>　·　<span id="stamp"></span></div>
+</main>
+<script>
+"use strict";
+const data=[{"start":[0,5,4,6,11,10,2,3,8,9,12,13],"steps":[[[0,0,1],[2,4,0],[1,5,4],[0,1,5],[2,0,1],[1,4,0],[0,5,4],[2,1,5],[1,0,1],[0,4,0],[2,5,4],[1,1,5]],[[3,6,7],[4,11,15],[3,7,11],[7,3,7],[6,2,3],[0,0,1],[0,1,2],[1,5,6],[2,4,5],[8,8,4],[8,4,0],[9,9,8],[9,8,4],[10,12,8],[11,13,12],[4,15,14],[4,14,13],[5,10,9],[3,11,10],[7,7,11],[6,3,7],[7,11,15],[6,7,11],[1,6,7],[2,5,6],[8,0,1],[9,4,5],[10,8,4],[10,4,0],[11,12,8],[11,8,4],[5,9,8],[3,10,9],[7,15,14],[6,11,15],[1,7,11],[2,6,10],[0,2,6],[8,1,2],[8,2,3],[9,5,1],[9,1,2],[10,0,1],[11,4,0],[3,9,5],[4,13,9],[7,14,13],[6,15,14],[7,13,12],[6,14,13],[2,10,14],[0,6,10],[8,3,7],[9,2,6],[10,1,2],[10,2,3],[11,0,1],[11,1,2],[3,5,1],[4,9,5],[5,8,4],[7,12,8],[6,13,12],[0,10,9],[1,11,10],[8,7,11],[8,11,15],[9,6,7],[9,7,11],[10,3,7],[11,2,3],[3,1,2],[4,5,6],[5,4,5],[7,8,4],[6,12,8],[7,4,0],[6,8,4],[0,9,8],[1,10,9],[2,14,13],[8,15,14],[9,11,10],[10,7,11],[10,11,15],[11,3,7],[11,7,11],[4,6,7],[5,5,6],[7,0,1],[6,4,0],[0,8,4],[1,9,5],[2,13,9],[8,14,13],[8,13,12],[9,10,14],[9,14,13],[10,15,14],[11,11,15],[4,7,11],[5,6,10],[3,2,6],[7,1,2],[6,0,1],[7,2,3],[6,1,2],[0,4,0],[2,9,8],[2,8,4],[8,12,8],[9,13,9],[10,14,13],[10,13,12],[11,15,14],[11,14,13]],[[3,6,7],[5,10,6],[4,11,10],[3,7,11],[5,6,7],[4,10,6],[3,11,10],[5,7,11],[4,6,7],[3,10,6],[5,11,10],[4,7,11]]],"wind":[[1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"k":3},{"start":[1,5,4,7,11,10,2,3,8,9,12,13],"steps":[[[2,4,0],[1,5,4],[0,1,5],[2,0,1],[1,4,0],[0,5,4],[2,1,5],[1,0,1],[0,4,0],[2,5,4],[1,1,5],[0,0,1]],[[4,11,15],[4,15,14],[3,7,11],[7,3,7],[6,2,3],[2,4,0],[0,1,2],[2,0,1],[0,2,6],[2,1,2],[8,8,4],[8,4,0],[9,9,8],[9,8,4],[10,12,8],[11,13,12],[4,14,13],[3,11,15],[3,15,14],[4,13,9],[3,14,13],[7,7,11],[6,3,7],[7,11,15],[6,7,11],[1,5,1],[2,2,3],[2,3,7],[1,1,2],[8,0,1],[9,4,5],[10,8,4],[10,4,0],[11,12,8],[11,8,4],[3,13,12],[3,12,8],[5,10,14],[5,14,13],[7,15,14],[6,11,15],[2,7,11],[0,6,10],[1,2,6],[8,1,2],[8,2,3],[9,5,1],[9,1,2],[10,0,1],[11,4,0],[3,8,4],[4,9,5],[5,13,9],[7,14,13],[6,15,14],[7,13,12],[6,14,13],[0,10,14],[1,6,10],[8,3,7],[9,2,6],[10,1,2],[10,2,3],[11,0,1],[11,1,2],[3,4,0],[4,5,1],[5,9,5],[7,12,8],[6,13,12],[0,14,13],[1,10,9],[2,11,10],[8,7,11],[8,11,15],[9,6,7],[9,7,11],[10,3,7],[11,2,3],[5,5,6],[4,1,2],[3,0,1],[7,8,4],[6,12,8],[7,4,0],[6,8,4],[0,13,12],[0,12,8],[2,10,14],[2,14,13],[8,15,14],[9,11,10],[10,7,11],[10,11,15],[11,3,7],[11,7,11],[4,2,3],[3,1,2],[7,0,1],[6,4,0],[0,8,4],[1,9,5],[2,13,9],[8,14,13],[8,13,12],[9,10,14],[9,14,13],[10,15,14],[11,11,15],[5,6,10],[4,3,7],[4,7,11],[3,2,3],[3,3,7],[7,1,2],[6,0,1],[7,2,3],[6,1,2],[0,4,0],[2,9,8],[2,8,4],[0,0,1],[8,12,8],[9,13,9],[10,14,13],[10,13,12],[11,15,14],[11,14,13]],[[5,10,6],[4,11,10],[3,7,11],[5,6,7],[4,10,6],[3,11,10],[5,7,11],[4,6,7],[3,10,6],[5,11,10],[4,7,11],[3,6,7]]],"wind":[[1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"k":3},{"start":[0,5,4,7,15,14,10,6,2,3,8,12],"steps":[[[0,0,1],[2,4,0],[1,5,4],[0,1,5],[2,0,1],[1,4,0],[0,5,4],[2,1,5],[1,0,1],[0,4,0],[2,5,4],[1,1,5]],[[3,7,11],[5,14,13],[4,15,14],[6,10,9],[7,6,10],[9,3,7],[8,2,3],[0,0,1],[0,1,2],[1,5,6],[2,4,5],[10,8,4],[10,4,0],[11,12,8],[11,8,4],[5,13,12],[4,14,13],[6,9,8],[7,10,9],[3,11,10],[9,7,11],[9,11,15],[8,3,7],[8,7,11],[1,6,7],[2,5,6],[10,0,1],[11,4,0],[6,8,4],[5,12,8],[7,9,5],[3,10,9],[9,15,14],[8,11,15],[1,7,11],[2,6,10],[0,2,6],[10,1,2],[10,2,3],[11,0,1],[11,1,2],[6,4,0],[5,8,4],[7,5,1],[3,9,5],[4,13,9],[9,14,13],[9,13,12],[8,15,14],[8,14,13],[2,10,14],[0,6,10],[10,3,7],[11,2,3],[3,5,6],[4,9,5],[9,12,8],[8,13,12],[0,10,9],[1,11,10],[10,7,11],[10,11,15],[11,3,7],[11,7,11],[3,6,7],[4,5,6],[5,4,5],[7,1,2],[6,0,1],[9,8,4],[9,4,0],[8,12,8],[8,8,4],[0,9,8],[1,10,9],[2,14,13],[10,15,14],[11,11,15],[4,6,10],[4,10,11],[5,5,6],[5,6,10],[6,1,5],[6,5,6],[9,0,1],[8,4,0],[0,8,4],[1,9,5],[2,13,9],[10,14,13],[10,13,12],[11,15,14],[11,14,13],[4,11,15],[5,10,14],[6,6,10],[7,2,6],[9,1,2],[9,2,3],[8,0,1],[8,1,2],[0,4,0],[2,9,8],[2,8,4],[10,12,8],[11,13,12]],[[3,7,11],[7,6,7],[6,10,6],[5,14,10],[4,15,14],[3,11,15],[7,7,11],[6,6,7],[5,10,6],[4,14,10],[3,15,14],[7,11,15],[6,7,11],[5,6,7],[4,10,6],[3,14,10],[7,15,14],[6,11,15],[5,7,11],[4,6,7],[3,10,6],[7,14,10],[6,15,14],[5,11,15],[4,7,11],[3,6,7],[7,10,6],[6,14,10],[5,15,14],[4,11,15]]],"wind":[[1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[0,0,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,1,1,1,1,0,0,0,1,1,1,1,0,0,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"k":5},{"start":[1,5,4,6,11,15,14,10,2,3,8,12],"steps":[[[2,4,0],[1,5,4],[0,1,5],[2,0,1],[1,4,0],[0,5,4],[2,1,5],[1,0,1],[0,4,0],[2,5,4],[1,1,5],[0,0,1]],[[6,14,13],[5,15,14],[7,10,9],[3,6,10],[9,3,7],[8,2,3],[2,4,0],[0,1,2],[2,0,1],[0,2,6],[2,1,2],[10,8,4],[10,4,0],[11,12,8],[11,8,4],[6,13,12],[5,14,13],[4,11,15],[4,15,14],[9,7,11],[9,11,15],[8,3,7],[8,7,11],[1,5,1],[2,2,3],[2,3,7],[1,1,2],[10,0,1],[11,4,0],[7,9,5],[3,10,9],[6,12,8],[5,13,12],[4,14,13],[6,8,4],[5,12,8],[4,13,12],[9,15,14],[8,11,15],[2,7,11],[0,6,10],[1,2,6],[10,1,2],[10,2,3],[11,0,1],[11,1,2],[6,4,0],[5,8,4],[4,12,8],[9,14,13],[9,13,12],[8,15,14],[8,14,13],[0,10,14],[1,6,10],[10,3,7],[11,2,3],[7,5,6],[3,9,5],[6,0,1],[5,4,0],[4,8,4],[6,1,2],[5,0,1],[4,4,0],[9,12,8],[8,13,12],[0,14,13],[1,10,9],[2,11,10],[10,7,11],[10,11,15],[11,3,7],[11,7,11],[6,2,3],[5,1,2],[4,0,1],[9,8,4],[9,4,0],[8,12,8],[8,8,4],[0,13,12],[0,12,8],[2,10,14],[2,14,13],[10,15,14],[11,11,15],[7,6,10],[6,3,7],[6,7,11],[5,2,3],[4,1,2],[3,5,6],[9,0,1],[8,4,0],[0,8,4],[1,9,5],[2,13,9],[10,14,13],[10,13,12],[11,15,14],[11,14,13],[6,11,15],[6,15,14],[5,3,7],[5,7,11],[5,11,15],[4,2,3],[4,3,7],[4,7,11],[9,1,2],[9,2,3],[8,0,1],[8,1,2],[0,4,0],[2,9,8],[2,8,4],[0,0,1],[10,12,8],[11,13,12]],[[3,6,7],[7,10,6],[6,14,10],[5,15,14],[4,11,15],[3,7,11],[7,6,7],[6,10,6],[5,14,10],[4,15,14],[3,11,15],[7,7,11],[6,6,7],[5,10,6],[4,14,10],[3,15,14],[7,11,15],[6,7,11],[5,6,7],[4,10,6],[3,14,10],[7,15,14],[6,11,15],[5,7,11],[4,6,7],[3,10,6],[7,14,10],[6,15,14],[5,11,15],[4,7,11]]],"wind":[[1,1,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,0,0,0,0,1,1,1,0,0,0,0,1,1,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],"k":5}];
+const $=id=>document.getElementById(id);
+let en=false,tour=1,kind=1,m=1,n=0,a=0,b=3,selectP=true,states=[],paths=[],idx=[],turn=0;
+const msg=(jp,eng)=>en?eng:jp;
+const text=(key,ja,eng)=>$(key).textContent=msg(ja,eng);
+const label=i=>String(i+1);
+function family(i){return i<3?'a':i<3+turn.k?'b':'s'}
+function names(){return [msg('緑だけ','Green'),msg('運搬','Transport'),msg('橙だけ','Orange')]}
+function buttons(id,arr,active){
+  for(const r of $(id).children){const k=Number(r.dataset.j);r.textContent=arr[k];r.setAttribute('aria-pressed',String(k===active))}
+}
+function setup(){
+ turn=data[2*tour+kind];const start=turn.start.slice(),seen=new Set([start.join('/')]);
+ paths=[];idx=[];states=[start];
+ for(let i=0;i<12;i++)for(let j=i+1;j<12;j++)idx.push([i,j]);
+ for(const [i,u,v]of turn.steps[m]){
+   let q=states.at(-1).slice();const h=Math.abs(u%4-v%4)+Math.abs(Math.floor(u/4)-Math.floor(v/4));
+   if(q[i]!==u||q.includes(v)||v<0||v>15||h!==1)throw Error('move');
+   q[i]=v;states.push(q)
+ }
+ if(states.at(-1).join('/')!==start.join('/'))throw Error('open');
+ $('scrub').max=states.length-1;n=0;
+}
+function strings(){
+ document.documentElement.lang=en?'en':'ja';$('lang').textContent=en?'日本語':'English';
+ text('title','12枚の正方形で、66組を回す','Twelve squares, sixty-six pairs');document.title=$('title').textContent;
+ text('intro','4つの空きを使い、駒を1枚ずつ動かします。最後に12枚が元の位置へ戻ったとき、選んだ2枚の向きはどれだけ回ったでしょうか。','Slide a square into an adjacent empty site. When all twelve return, how far has the direction between two labels turned?');
+ text('gridLabel','1　手順を動かす','1　Explore a walk');text('pairTitle','2　2枚を選ぶ','2　Choose two labels');
+ buttons('tours',['3 + 3','3 + 5'],tour);
+ buttons('types',[msg('組内の回転なし','No internal turn'),msg('全組が1回転','All pairs turn once')],kind);
+ buttons('modes',names(),m);
+ text('la','緑の組','Green');text('lb','橙の組','Orange');text('ls','その他','Other labels');
+ text('aa','緑どうし','Two green');text('ab','緑と橙','Green and orange');text('ss','その他の2枚','Two others');
+ text('pairNote','盤面の駒を選ぶと、PとQを交互に変更できます。下の図はPを原点に固定したときのQの軌跡です。','Select tiles to change P and Q in turn. The plot follows Q relative to P, kept at the origin.');
+ text('sweep','ここまで','Angle so far');text('goal','終点での巻き数','Final winding');text('total','一周の記録','Three walks');
+ text('loop','手順','Walk');text('count','手数','Slides');text('move','回る組','Pairs turning');text('target','選択組','P → Q');
+ text('why','どこまでが最短か','What is minimized?');
+ text('explain','緑と橙の組を運ぶ順番と、各区間で使える外周を論文の表の通りに固定します。その範囲では、全組が1回転する運搬は3＋3で128手、3＋5で120手が最短です。組内の回転を求めなければ116手と106手に縮まり、同じ組内の巻き数は0になります。「緑だけ」「橙だけ」の一周は独立した別の動きです。','The order of the track changes and the allowed perimeter in each phase are fixed by the paper. In these schedules the shortest all-pair transports take 128 and 120 slides. Removing the internal winding requirement gives 116 and 106, with zero internal turns. The green and orange walks are independent of transport.');
+ text('paper','研究ノート','Research note');text('link','論文 PDF','Paper PDF');text('stamp','図解付録','Interactive appendix');
+ for(const [k,x,y]of [['reset','最初へ','Start'],['end','最後へ','End'],['back','1手戻る','Previous'],['fw','1手進む','Next'],['scrub','手数','Slide number']]){
+  $(k).setAttribute('aria-label',msg(x,y));$(k).title=msg(x,y)
+ }
+ text('reset','最初','Start');text('end','最後','End')
+}
+
+const xy=(pos,i)=>[pos[i]%4,Math.floor(pos[i]/4)];
+function board(){
+ const q=states[n],next=turn.steps[m][n];const board=$('board');
+ const focused=board.contains(document.activeElement)?document.activeElement.dataset.tile:null;
+ board.replaceChildren();
+ for(let j=0;j<16;j++){
+   const s=j^12,t=q.indexOf(s);
+   if(t<0){const hole=document.createElement('div');hole.className='hole';hole.setAttribute('aria-hidden','true');board.append(hole);continue}
+   let btn=document.createElement('button');
+   btn.className='tile '+family(t);btn.dataset.tile=t;btn.textContent=label(t);
+   const role=t===a?'P':t===b?'Q':'';
+   btn.setAttribute('aria-label',msg('駒','Label ')+label(t)+' '+role);btn.setAttribute('aria-pressed',!!role+'');
+   if(role){btn.classList.add('chosen');let badge=document.createElement('span');badge.className='badge';badge.textContent=role;btn.append(badge)}
+   if(next&&t===next[0]){
+     let k=next[2]-s;btn.classList.add('next');btn.dataset.arrow=({'1':'→','-1':'←','4':'↑','-4':'↓'})[k];
+   }
+   btn.onclick=()=>{choose(selectP,t);selectP=!selectP};
+   board.append(btn);
+ }
+ if(focused!=null)board.querySelector('[data-tile="'+focused+'"]')?.focus({preventScroll:true});
+ $('n').textContent=n+' / '+(states.length-1)+msg(' 手','');
+ $('back').disabled=n===0;$('fw').disabled=n===states.length-1;$('scrub').value=n;
+ if(!next)text('caption','一周が完了。12枚すべて元の位置に戻りました。','Complete. Every square is back at its starting site.');
+ else{
+   const dir=({1:['右','right'],'-1':['左','left'],4:['上','up'],'-4':['下','down']})[next[2]-next[1]];
+   text('caption','次は '+label(next[0])+' 番を'+dir[0]+'へ1マス。','Next, slide '+label(next[0])+' one site '+dir[1]+'.');
+ }
+}
+function chart(){
+ const k=idx.findIndex(([i,j])=>i===Math.min(a,b)&&j===Math.max(a,b));
+ const f=turn.wind[m][k],positions=states.map(r=>{let [x,y]=xy(r,b),[u,v]=xy(r,a);return [x-u,y-v]});
+ let angle=0,end=0;
+ for(let t=1;t<positions.length;t++){
+   const [x,y]=positions[t-1],[r,s]=positions[t],d=Math.atan2(x*s-y*r,x*r+y*s);
+   if(t<=n)angle+=d;
+   end+=d
+ }
+ if(Math.abs(end-2*Math.PI*f)>1e-8)throw Error('angle');
+ const deg=Math.round(angle*180/Math.PI);
+ $('degrees').textContent=(deg>0?'+':'')+deg+'°';$('times').textContent=f+msg(' 回','');
+ const plot=$('plot'),center=130,unit=35,coord=([x,y])=>[center+unit*x,center-unit*y],points=L=>L.map(v=>coord(v).join(',')).join(' ');
+ const [u,v]=coord(positions[n]),[s,t]=coord(positions[0]);
+ let h='<rect width="260" height="260" fill="#f5f8f8" rx="10"/>';
+ for(let z=-3;z<=3;z++){
+    let c=center+z*unit;h+='<path d="M '+c+' 13V247M13 '+c+'H247" stroke="'+(z?'#dce5e6':'#8b9ea5')+'" stroke-width="'+(z?1:1.4)+'"/>';
+    if(z)h+='<text text-anchor="middle" x="'+c+'" y="255">'+z+'</text><text text-anchor="end" x="19" y="'+(c+4)+'">'+(-z)+'</text>';
+ }
+ h+='<polyline points="'+points(positions)+'" stroke="#bccbce" fill="none" stroke-width="3.6" stroke-linejoin="round"/>';
+ h+='<polyline points="'+points(positions.slice(0,n+1))+'" stroke="#00695e" fill="none" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/>';
+ h+='<circle cx="'+s+'" cy="'+t+'" r="6.5" stroke="#00695e" fill="#fff" stroke-width="2"/>';
+ h+='<path d="M130 130 L'+u+' '+v+'" stroke="#9d491d" stroke-width="2.6"/>';
+ h+='<circle cx="130" cy="130" r="5.5" fill="#193b4d"/><text x="113" y="145" style="font-weight:700;fill:#163749">P</text>';
+ h+='<circle cx="'+u+'" cy="'+v+'" r="6" fill="#b34f19" stroke="#fff" stroke-width="1.6"/>';
+ h+='<text x="'+(u>210?u-19:u+9)+'" y="'+(v<45?v+18:v-8)+'" style="font-weight:700;fill:#8b3c18">Q</text>';
+ plot.innerHTML=h;plot.setAttribute('aria-label',msg('相対角度 ','Relative angle ')+deg+'°');
+ $('results').innerHTML=turn.wind.map((row,j)=>'<tr class="'+(m===j?'on':'')+'"><td>'+names()[j]+'</td><td>'+turn.steps[j].length+'</td><td>'+row.reduce((s,t)=>s+Number(t!==0),0)+'/66</td><td>'+row[k]+'</td></tr>').join('');
+ $('overall').textContent=a+1+' → '+(b+1);
+}
+function draw(){
+ $('p').value=a;$('q').value=b;board();chart();
+}
+function choose(first,x){
+ if(first){if(x===b)b=a;a=x}else{if(x===a)a=b;b=x}
+ draw()
+}
+function jump(x){n=Math.max(0,Math.min(states.length-1,x));draw()}
+function restart(){setup();strings();draw()}
+for(let i=0;i<12;i++)for (let id of ['p','q'])$(id).add(new Option(label(i),i));
+$('p').onchange=()=>choose(true,+$('p').value);$('q').onchange=()=>choose(false,+$('q').value);
+$('aa').onclick=()=>{a=0;b=1;draw()};$('ab').onclick=()=>{a=0;b=3;draw()};$('ss').onclick=()=>{a=10;b=11;draw()};
+$('reset').onclick=()=>jump(0);$('end').onclick=()=>jump(states.length-1);$('back').onclick=()=>jump(n-1);$('fw').onclick=()=>jump(n+1);$('scrub').oninput=()=>jump(+$('scrub').value);
+$('lang').onclick=()=>{en=!en;strings();draw()};
+for(const id of ['tours','types','modes'])for(const r of $(id).children)r.onclick=()=>{
+ const k=Number(r.dataset.j);if(id==='tours')tour=k;else if(id==='types'){kind=k;m=1}else m=k;restart()
+};
+restart();
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="orbit.pdf">D4 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#D4">English guide</a></div></html>

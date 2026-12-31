@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Detecting a factor of four | Angles and symmetry</title>
+<style>
+:root{--ink:#112f40;--muted:#46606b;--teal:#006957;--mint:#e4f3ed;--edge:#c6d7d7;--stone:#f6f6f1;--rust:#9c3e16;--rose:#fff1de}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.72 system-ui,"Yu Gothic",sans-serif;background:var(--stone)}main,header{width:min(calc(100% - 38px),1050px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--edge);padding:15px 0;margin-bottom:36px}header span,.k{font-size:.72rem;color:var(--teal);font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4.3vw,3.4rem);letter-spacing:-.035em;line-height:1.22;margin:.22em 0 .41em}
+p{max-width:53em}a{color:var(--teal);font-weight:bold;text-underline-offset:.2em}section{background:white;border:1px solid var(--edge);margin:24px 0;border-radius:14px;padding:clamp(16px,3vw,32px)}.lead{font-size:1.04em}.muted,small{color:var(--muted);font-size:.88rem}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}button,input,textarea,select{font:inherit;min-width:0;max-width:100%;border:1px solid var(--edge);background:#fff;color:inherit;border-radius:7px;padding:8px 13px}
+button{cursor:pointer;font-size:.9rem;font-weight:bold;line-height:1.5}button:hover{background:var(--mint)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e1933e;outline-offset:3px}
+button[aria-pressed=true],button.main{background:var(--teal);border-color:var(--teal);color:white}h2{font-size:clamp(1.2rem,3.1vw,1.64rem);letter-spacing:-.02em;line-height:1.4;margin:.18em 0 .38em}
+.call{background:var(--mint);color:var(--teal);border-radius:10px;padding:15px 20px;display:flex;gap:17px;align-items:center;margin:16px 0}
+.call strong{font:700 2.8rem/1.1 Georgia,serif;min-width:2.6ch;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.call[data-m="4"]{background:var(--rose);color:var(--rust)}
+#pairs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.pair{font-size:.86rem;text-align:center;border:1px solid var(--edge);border-radius:9px;padding:10px 2px;background:#fff}
+.fixed{background:var(--rose);border-color:#e6ba91}.bits{font:600 1rem/1.3 ui-monospace,monospace;letter-spacing:.08em}
+.pair svg{display:block;width:100%;max-width:93px;margin:5px auto}text{font:bold 12px system-ui;fill:white}
+.pair span{color:var(--muted);font-size:12px}.fixed span{color:var(--rust);font-weight:700}
+#twists{display:flex;gap:6px;min-height:58px;align-items:center;flex-wrap:wrap}#twists button{font-family:ui-monospace,monospace}
+.row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.field{font-family:ui-monospace,monospace;width:100%;display:block}
+#lab{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:13px 0}
+#lab span{width:9px;height:18px;border-radius:2px;background:var(--teal)}
+#lab>div{display:flex;max-width:100%;flex-wrap:wrap;gap:2px;margin-right:5px}
+#lab .odd span{background:var(--rust)}
+table{width:100%;border-collapse:collapse;font-size:.88em}th,td{text-align:left;border-bottom:1px solid var(--edge);padding:8px 5px}th{color:var(--muted)}
+.results{max-height:19em;overflow:auto}
+code{background:#f2f5f5;border-radius:3px;padding:1px 5px}
+footer{padding:0 0 32px;font-size:.81rem;color:var(--muted)}
+#blurb{min-height:3.4em}
+.k.short{margin-top:18px}label{font-weight:600;font-size:.91rem}.err{color:var(--rust)}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}#pairs{grid-template-columns:repeat(4,minmax(0,1fr))}.pair{padding:7px 1px}.call{padding:12px 14px;gap:12px}.call strong{font-size:2.2rem}header{margin-bottom:24px}}
+@media(max-width:460px){body{font-size:15px}#pairs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}header{gap:5px}header span{letter-spacing:.06em}header a{white-space:nowrap}main,header{width:calc(100% - 22px)}.call{align-items:flex-start;flex-direction:column;gap:5px}section{padding:13px}table{font-size:.8rem}.buttons{gap:6px}button{padding:7px 10px}}
+</style><style>
+.edition-switch{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;width:100%;padding:10px max(14px,calc((100% - 70rem) / 2));font:500 14px/1.45 system-ui,sans-serif;letter-spacing:0;color:#19424b;background:#ecf4f3;border-bottom:1px solid #c6d9d8}
+.edition-switch span{font-weight:650;margin-right:auto}
+.edition-switch a{display:inline-block;color:#07545b;text-underline-offset:.2em;font-weight:600}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{text-wrap:balance;letter-spacing:-.021em;line-height:1.16;overflow-wrap:break-word}
+html[lang=en] button{letter-spacing:normal;line-height:1.25;overflow-wrap:break-word;white-space:normal}
+html[lang=en] p{letter-spacing:normal}
+html[lang=en] strong,html[lang=en] dd,html[lang=en] div,html[lang=en] header,html[lang=en] span{overflow-wrap:break-word}
+@media(max-width:570px){html[lang=en] h1{font-size:clamp(1.62rem,7.4vw,2.5rem)}
+html[lang=en] h2{font-size:1.15rem}html[lang=en] select{min-width:0;max-width:100%}
+html[lang=en] .edition-switch{gap:5px 14px;font-size:13px}}
+@media print{.edition-switch{display:none}}
+</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style>
+
+
+<header><span>Hikaru Nakashima &nbsp;/&nbsp; 31 Dec 2026</span><a href="star.pdf">Read the paper ↗</a></header>
+<div class="edition-switch"><span>G3 · Interactive figure</span><a href="../../index.html#appendix">All figures</a><a href="star.html" lang="ja" hreflang="ja">日本語</a></div><main>
+<div class="k">Angular classes / Preprint</div>
+<h1>When do we need a factor of four?</h1>
+<p class="lead">Take points in the plane with no five collinear. A star records the three directions from one point to three others. We want a linear rule recovering the degree-3 angular data from the allowed star data, compatible with relabelling. Which multiple makes an integral rule possible?</p>
+<section>
+<div class="k">01 / 14 points</div><h2>An effect that needs three generators</h2>
+<p>Group 14 points into seven pairs. Operation A swaps the points within each pair whose left bit is 1. B uses the middle bit and C the right bit. Choose the operations allowed as symmetries.</p>
+<div class="buttons" id="choose"></div>
+<div class="call" id="output" aria-live="polite"></div>
+<div id="pairs"></div>
+<div class="k short">Combinations of the selected operations</div>
+<div id="twists"></div>
+<p class="muted" id="blurb"></p>
+<details><summary>Why two generators never suffice here</summary>
+<p>View each operation as a three-bit vector. Add the bits modulo two to compose operations. Any two or fewer independent vectors have a common nonzero orthogonal vector. Both points of the corresponding pair stay fixed, so the multiplier is at most 2. With all three generators no point stays fixed, and any two pairs can be swapped independently.</p>
+<p>For the same construction with d ≥ 3 required generators, the least number of points is 2(2ᵈ−1). For d = 3, 4, 5 this gives 14, 30, 62 points. Theorem 8 proves the lower bound.</p></details>
+</section>
+<section><div class="k">02 / Colour classes</div><h2>Permute labels within colours</h2>
+<div class="grid"><div>
+<label for="sizes">Enter colour class sizes separated by spaces</label>
+<input id="sizes" value="3 3 2" inputmode="text" class="field" maxlength="350">
+<div class="buttons" id="presets"></div>
+<p class="muted">Use 4 to 80 points in total. Brown indicates odd class sizes.</p></div>
+<div><div id="lab"></div><div class="call" id="yc" aria-live="polite"></div></div></div></section>
+<section><div class="k">03 / Any permutation group</div><h2>Try a permutation group</h2>
+<p>For 4 to 12 points, give the images of labels 1, 2, … in order. Each line is one permutation. We apply Theorem 1 to compute the least multiplier for the group they generate.</p>
+<div class="grid"><div>
+<div class="buttons" id="ex"></div>
+<label for="perm">One permutation per line</label><textarea class="field" rows="4" id="perm" maxlength="520" spellcheck="false"></textarea>
+<button class="main" id="run">Calculate</button>
+<div id="pc" class="call" aria-live="polite"></div>
+<p class="muted">Pairings in the same orbit share a row. The largest multipliers appear first. Everything runs locally.</p>
+</div><div>
+<div id="reason" style="margin:13px 0"></div>
+<div class="results"><table><thead><tr><th>Two pairs</th><th>Orbit size</th><th>Multiplier</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></div></section>
+<footer>This example concerns integral recovery in the degree-3 image in the homology of plane points. The minimum slide count and the index of the integral image for twelve squares are different quantities.</footer>
+</main>
+<script>
+const get=s=>document.getElementById(s),range=n=>Array.from({length:n},(_,i)=>i);
+const btn=(el,t,fn)=>{let b=document.createElement('button');b.textContent=t;b.onclick=fn;get(el).appendChild(b);return b};
+function result(el,m,msg){
+ const t=get(el);t.dataset.m=m;t.innerHTML='<strong>×'+m+'</strong><span>'+msg+'</span>';
+}
+let use=7,cur=4;
+function bits(m){return m.toString(2).padStart(3,'0')}
+function parity(m){return (m>>2 ^ m>>1 ^ m)&1}
+function render(){
+ for(let k=0;k<3;k++)get('choose').children[k].setAttribute('aria-pressed',!!(use&(4>>k)));
+ if((cur&use)!==cur)cur=use;
+ const num=use===7?4:use===0?1:2;
+ const comb=range(8).filter(j=>(j&use)===j);get('twists').replaceChildren();
+ for(let j of comb){let b=btn('twists',bits(j),()=>{cur=j;render();get('twists').children[comb.indexOf(j)].focus()});b.setAttribute('aria-pressed',j===cur);b.setAttribute('aria-label','Operation '+bits(j))}
+ let cnt=0,s='',moved=[];
+ for(let i=1;i<8;i++){
+  let fixed=!(i&use),swap=!!parity(i&cur),a=2*i-1,b=2*i;
+  if(swap)moved.push(i);if(fixed)cnt++;
+  let tint=fixed?'#914219':'#006957';
+  s+='<div class="pair '+(fixed?'fixed':'')+'"><div class="bits">'+bits(i)+'</div><svg role="img" aria-label="'+(swap?'Swap ':'Keep ')+(swap?b:a)+', '+(swap?a:b)+'" viewBox="0 0 90 41"><circle cx="21" cy="21" r="14" fill="'+(swap?'#17364b':tint)+'"/><circle cx="69" cy="21" r="14" fill="'+(swap?tint:'#17364b')+'"/><text x="21" y="25" text-anchor="middle">'+(swap?b:a)+'</text><text x="69" y="25" text-anchor="middle">'+(swap?a:b)+'</text>'+(swap?'<path d="M36 16H53l-5 -4M54 26H37l5 4" stroke="#9c3e16" fill="none" stroke-width="2"/>':'')+'</svg><span>'+(fixed?'Always fixed':swap?'Swapped now':'Fixed now')+'</span></div>'
+ }
+ get('pairs').innerHTML=s;result('output',num,num===4?'Every pair can move. Any two can be swapped independently, so a multiplier of 4 is required.':num===1?'Every point stays fixed. The original data suffice.':cnt+(cnt===1?' pair stays':' pairs stay')+' fixed. At least one pair can be swapped, giving a minimum multiplier of 2.');
+ get('blurb').textContent='Displayed operation '+bits(cur)+'  swaps '+moved.length+(moved.length===1?' pair. ':' pairs. ')+'The multiplier above allows all selected operations.';
+}
+function fail(el,s){let t=get(el);t.dataset.m='';t.replaceChildren();let p=document.createElement('span');p.className='err';p.textContent=s;t.appendChild(p)}
+function young(){
+ let l=get('lab'),s=get('sizes').value.trim(),q=s.split(/[\s,, ]+/).map(Number);l.replaceChildren();
+ if(!/^[0-9\s,, ]+$/.test(s)||q.some(x=>!Number.isInteger(x)||x<1)||q.reduce((a,b)=>a+b,0)<4||q.reduce((a,b)=>a+b,0)>80)return fail('yc','Enter positive integers adding up to between 4 and 80.');
+ for(let a of q){let d=document.createElement('div');if(a%2)d.className='odd';d.innerHTML='<span></span>'.repeat(a);l.appendChild(d)}
+ let o=q.filter(x=>x%2).length;
+ result('yc',Math.max(...q)===1?1:o>=2?2:4,'Total · '+q.reduce((a,b)=>a+b,0)+' points. Odd colour classes · '+o+'.');
+}
+
+const key=a=>a.join(','),compose=(g,h)=>h.map(x=>g[x]),inv=g=>{let z=[];g.forEach((u,i)=>z[u]=i);return z};
+const pt=(x,y)=>x<y?[x,y]:[y,x],pairing=(a,b)=>a[0]<b[0]?a.concat(b):b.concat(a);
+const move=(g,a)=>pt(g[a[0]],g[a[1]]),act=(g,x)=>pairing(move(g,x),move(g,x.slice(2)));
+function stab(n,G,x,op){
+ let e=range(n),I=key(e),todo=[x],rep=new Map([[key(x),e]]),S=new Map();
+ for(let v of todo){
+  let f=rep.get(key(v));
+  for(let g of G){
+   let w=op(g,v),k=key(w),u=compose(g,f);
+   if(!rep.has(k)){todo.push(w);rep.set(k,u)}
+   else{let a=compose(inv(rep.get(k)),u),t=key(a);if(t!==I)S.set(t,a)}
+  }
+ }
+ return [todo,[...S.values()]]
+}
+function test(n,K,r){
+ const [a,b,c,d]=r;
+ let [,L]=stab(n,K,[a,b],move),flip=new Set(L.map(g=>Number(g[a]===b)+2*Number(g[c]===d)));flip.delete(0);
+ if(!flip.size)return [1,'Every operation preserving the two pairs individually fixes the four points one by one.'];
+ const swap=K.find(g=>g[a]===c||g[a]===d);
+ let cy=swap&&swap[swap[a]]===b;
+ if(flip.size<2&&!cy)return [2,'There are internal swaps, but neither independent swaps nor a cyclic action on four points.'];
+ const outsiders=range(n).filter(i=>!r.includes(i));
+ let seen=new Set();
+ for(let i of outsiders)for(let j of outsiders)if(i!==j&&!seen.has(i*n+j)){
+   let q=[[i,j]];seen.add(i*n+j);
+   for(let [x,y] of q)for(let g of L){let a=g[x],b=g[y],h=a*n+b;if(!seen.has(h)){seen.add(h);q.push([a,b])}}
+   if(q.length%2)return [2,'The outside ordered pair ('+(i+1)+', '+(j+1)+') has orbit size '+q.length+', an odd number.']
+ }
+ return [4,(flip.size>=2?'The two pairs can be swapped independently.':'A cyclic group acts on the four points.')+' All orbits of outside ordered pairs have even size.']
+}
+function all(n,G){
+ let seen=new Set(),rows=[];
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=a+1;c<n;c++)if(c!==b)for(let d=c+1;d<n;d++)if(d!==b){
+  let r=[a,b,c,d];if(seen.has(key(r)))continue;
+  let [o,K]=stab(n,G,r,act);o.forEach(x=>seen.add(key(x)));
+  let [m,s]=test(n,K,r);rows.push({r,m,s,size:o.length});
+ }
+ rows.sort((a,b)=>b.m-a.m||b.size-a.size);return rows
+}
+const label=r=>(r[0]+1)+'·'+(r[1]+1)+' | '+(r[2]+1)+'·'+(r[3]+1);
+function evaluate(){
+ const lines=get('perm').value.trim().split(/\n/).map(s=>s.trim()).filter(Boolean);
+ let G=lines.map(s=>s.split(/[,\s, ]+/).map(x=>Number(x)-1)),n=G[0]?.length||0;
+ get('rows').replaceChildren();get('reason').replaceChildren();
+ if(!n||n<4||n>12||G.length>12||lines.some(l=>!/^[0-9\s, ,]+$/.test(l))||G.some(g=>g.length!==n||new Set(g).size!==n||g.some(v=>v<0||v>=n||!Number.isInteger(v))))return fail('pc','Use 4 to 12 points and at most 12 rows. In every row list each integer from 1 to the same number of points exactly once.');
+ let rows=all(n,G);
+ result('pc',rows[0].m,n+' points, with '+rows.reduce((s,r)=>s+r.size,0)+' pairings in '+rows.length+' orbits.');
+ get('rows').innerHTML=rows.map(({r,m,size})=>'<tr><td>'+label(r)+'</td><td>'+size+'</td><td>×'+m+'</td></tr>').join('');
+ get('reason').textContent='First pairing · '+label(rows[0].r)+' · '+rows[0].s;
+}
+for(let i=0;i<3;i++)btn('choose',['A 100','B 010','C 001'][i],()=>{use^=4>>i;cur=use;render()});
+btn('choose','Reset',()=>{use=7;cur=4;render()});
+for(let v of ['1 1 1 1','3 3 2','4 2 2','12 1 1'])btn('presets',v.replaceAll(' ',' + '),()=>{get('sizes').value=v;young()});
+const examples=[['3-cycle','2 3 1 4'],['Swap both','2 1 4 3'],['Independent swaps','2 1 3 4\n1 2 4 3'],['4-cycle','2 3 4 1'],['Fix two points','2 3 4 1 5 6']];
+function example(i){get('perm').value=examples[i][1];evaluate()}
+examples.forEach(([v],i)=>btn('ex',v,()=>example(i)));get('run').onclick=evaluate;
+get('perm').oninput=()=>{get('rows').replaceChildren();get('reason').replaceChildren();fail('pc','Enter a permutation, then press Calculate.')};
+get('sizes').oninput=young;render();young();example(2);
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="star.pdf">G3 · Paper (PDF)</a><a style="color:#135868" href="../../CONTENTS.md">Contents</a><a style="color:#135868" href="../../figures.html#G3">English guide</a></div></html>

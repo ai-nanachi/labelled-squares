@@ -1,0 +1,8 @@
+File SHA256 bcd6b615dac6fa1460fa17d0ac653a19ae8879afa27929bf754b45b54f649445
+desktop 1220 1220 1028 13枚の正方形の最短ループ 0 · 3 · 5
+dark 1000 1000 1040 Shortest loops of thirteen squares 0 · 3 · 12
+alternate 736 736 1380 Shortest loops of thirteen squares 0 · 3 · 12
+ 320 320 1788 Shortest loops of thirteen squares 4 · 5 · 6
+mobile 390 390 1847 13枚の正方形の最短ループ 0 · 2 · 5
+offline {"sets":560,"n":7248,"q":2826720,"g":0.3333333333333334,"distribution":[[8,40],[10,144],[12,216],[14,116],[16,40],[18,4]]}
+PASS no external requests, input, playback, scales, endpoints and widths

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一直線に並ぶ瞬間を除くと | Hikaru Nakashima</title>
+<style>
+:root{--ink:#112e43;--teal:#00665b;--muted:#46616c;--rust:#9e421e;--line:#c6d6d3;--back:#f8f8f1;--sky:#e0eaf2;--faint:#e8f3ee;--fig:#f3f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:16px/1.6 system-ui,"Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,100%);margin:auto;padding:16px clamp(13px,4vw,40px) 38px}
+h1,h2,p{margin:0}a{color:var(--teal);text-underline-offset:4px}header,footer,nav,.line,.example{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:0 0 15px}header b,.tag{font-size:13px;color:var(--teal);font-weight:750;letter-spacing:.1em}
+h1{font-size:clamp(26px,4.05vw,43px);line-height:1.32;text-wrap:balance;margin:28px 0 9px}
+h1:lang(en){font-family:Georgia,serif}h2{font-size:clamp(18px,2.2vw,23px);line-height:1.45}
+button,select{font:inherit;font-weight:600;line-height:1.35;background:#fff;color:var(--ink);border:1px solid #9fbab5;border-radius:9px;padding:8px 12px;cursor:pointer;min-height:44px}
+button:hover,select:hover{background:var(--faint)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.lead{max-width:850px;color:var(--muted);margin-bottom:23px}
+header a,footer,.example,.caption,.body,details{font-size:15px}header nav{gap:12px}
+.box,.calc,details{background:#fff;border:1px solid var(--line);border-radius:15px}
+.filters{display:flex;gap:12px 28px;align-items:center;flex-wrap:wrap;margin-bottom:17px}
+label{font-weight:650;display:flex;align-items:center;gap:10px}select{padding-right:19px;font-size:18px}
+.example{gap:8px;margin-left:auto}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1.04fr 1fr;gap:17px;align-items:start}
+.box,.calc{padding:clamp(15px,2.2vw,25px);min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:10px;margin:16px 0 8px}
+.stat{background:var(--fig);border-radius:11px;padding:10px 13px}.stat.r{background:var(--faint);color:var(--teal)}
+.stat b{display:block;font-size:clamp(20px,3vw,31px);line-height:1.3;margin-bottom:3px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.stat.long b{font-size:clamp(17px,2vw,21px)}.stat span{font-size:14px;font-weight:600}
+figcaption,.caption{color:var(--muted)}
+.scope{font-size:14px;color:var(--muted);margin-top:12px}.cols{border-top:1px solid var(--line)}
+.row{padding:10px 0;border-bottom:1px solid var(--line)}.row .line{flex-wrap:nowrap;align-items:baseline;gap:8px}.row b{font-size:18px}.row strong{font-size:19px;overflow-wrap:anywhere}
+.row p{font-size:14px;color:var(--muted);line-height:1.55}
+.row b:before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:3px;background:var(--c);margin-right:8px}
+.bar{height:17px;display:flex;border-radius:5px;overflow:hidden;margin:19px 0 11px;background:var(--sky)}
+.bar span{background:var(--c)}.a{--c:#1c4255}.b{--c:#006b60}.c{--c:#af5428}.d{--c:#76548a}
+.formula{font-weight:700;font-size:18px;margin-top:12px;color:var(--teal);overflow-wrap:anywhere}
+#readout{font-weight:600;font-size:16px;line-height:1.5}
+svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--fig);margin:13px 0 10px}
+input[type=range]{accent-color:var(--teal);width:100%;margin:9px 0 10px;min-height:24px;cursor:pointer}
+.moves{display:flex;flex-direction:column;gap:8px}.moves button{align-self:flex-start}
+details{margin-top:16px;padding:11px 17px}summary{cursor:pointer;font-weight:700;padding:4px 0;color:var(--teal)}
+details p{max-width:870px;margin:10px 0}code{font:15px/1.55 ui-monospace,Consolas,monospace;white-space:normal;overflow-wrap:anywhere}
+footer{margin-top:23px;border-top:1px solid var(--line);padding-top:15px;color:var(--muted)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.example{margin-left:0}.box,.calc{padding:18px}.stat.long b{font-size:20px}}
+@media(max-width:470px){main{padding:11px}.box,.calc{padding:13px}.example button{padding-inline:9px;font-size:14px}.stat{padding:9px}.stats{gap:7px}
+.row b{font-size:15px}.row strong{font-size:16px}.stat.long b{font-size:16px}.line{gap:7px}header nav{width:100%}header nav button{margin-left:auto}label{font-size:15px}.filters{gap:10px 15px}.stat span,.row p{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>G4 &nbsp; / &nbsp; HIKARU NAKASHIMA</b><nav><a id="pdf" href="first-kernel.pdf">論文を読む</a><button id="lang" type="button">English</button></nav></header>
+<h1 id="title">一直線に並ぶ瞬間を除くと</h1>
+<p class="lead" id="intro"></p>
+<div class="filters">
+<label><span id="nl">点の数 n</span><select id="n"></select></label>
+<label><span id="ql">並べない点の数 q</span><select id="q"></select></label>
+<div class="example">
+<button type="button" data-n="5" data-q="4">5 / 4</button>
+<button type="button" data-n="6" data-q="5">6 / 5</button>
+<button type="button" data-n="7" data-q="4">7 / 4</button>
+<button type="button" data-n="8" data-q="8">8 / 8</button>
+</div>
+</div>
+<div class="grid">
+<section class="box">
+<div class="tag" id="figure"></div>
+<h2 id="how"></h2>
+<svg id="scene" viewBox="0 0 482 246" role="img"></svg>
+<div class="moves">
+<label for="tilt" id="tlabel"></label>
+<input id="tilt" type="range" min="0" max="360" step="5" value="35">
+<button type="button" id="side"></button>
+</div>
+<p class="caption" id="note"></p>
+<p class="scope" id="scope"></p>
+</section>
+<section class="calc">
+<div class="tag" id="degree"></div>
+<h2 id="result"></h2>
+<div class="stats">
+<div class="stat"><b id="total"></b><span id="totalLabel"></span></div>
+<div class="stat r"><b id="kernel"></b><span id="kerLabel"></span></div>
+</div>
+<div id="readout" aria-live="polite"></div>
+<div class="bar" aria-hidden="true"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
+<div class="cols">
+<div class="row a"><div class="line"><b id="ah"></b><strong id="aa"></strong></div><p id="at"></p></div>
+<div class="row b"><div class="line"><b id="bh"></b><strong id="bb"></strong></div><p id="bt"></p></div>
+<div class="row c"><div class="line"><b id="ch"></b><strong id="cc"></strong></div><p id="ct"></p></div>
+<div class="row d"><div class="line"><b id="dh"></b><strong id="dd"></strong></div><p id="dt"></p></div>
+</div>
+<p class="formula" id="equation"></p><p class="scope" id="explanation"></p>
+</section>
+</div>
+<details id="methods"><summary id="method"></summary><p id="r1"></p><p><code id="steps"></code></p><p id="r2"></p><p id="r3"></p></details>
+<footer><span id="ref"></span><a href="first-kernel.pdf#page=17" id="paper"></a></footer>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s), put=(s,x)=>$(s).textContent=x;
+let en=false,side=1;
+const speak=(j,e)=>en?e:j;
+function range(el,a,b,x){el.replaceChildren();for(let i=a;i<=b;i++)el.add(new Option(i,i));el.value=String(x)}
+range($('n'),4,16,5);range($('q'),4,5,4);
+const f=[1n];for(let i=1;i<=16;i++)f[i]=BigInt(i)*f[i-1];
+function choose(n,j){return j<0||j>n?0n:f[n]/(f[j]*f[n-j])}
+function counts(n,q){
+ let r=1n,D=1n;for(let j=1;j<=q;j++){
+  D=BigInt(j)*D+(j%2?-1n:1n);
+  r=2n**BigInt(n-j+1)*f[n]/f[n-j+1]-r+choose(n,j)*D;
+ }
+ let b=BigInt(n)*choose(n-2,q-1)-choose(n-1,q),R=(r+b)/2n,L=choose(n,q)*f[q-1]-b;
+ let c=Array(q-2).fill(0n);c[0]=1n;
+ for(let j=1;j<n;j++)for(let k=q-3;k>0;k--)c[k]+=BigInt(j)*c[k-1];
+ const A=c[q-3],B=choose(n,q)*(f[q]/2n-f[q-1]),C=R-choose(n,q)*f[q]/2n;
+ if((r+b)%2n!==0n||B+C+b!==R-L||[A,B,C,b].some(a=>a<0n))throw Error('rank check');
+ return {A,B,C,b,r,R,L,ker:R-L,total:A+R-L}
+}
+function circle(x,y,r,col){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>'}
+function label(x,y,i,col,r=12){
+ return circle(x,y,r,col)+'<text x="'+x+'" y="'+(y+4.2)+'" text-anchor="middle" fill="white" font-size="12.2" font-family="system-ui,sans-serif" font-weight="700">'+i+'</text>'
+}
+function draw(){
+ const n=+$('n').value,q=+$('q').value,t=+$('tilt').value,a=t*Math.PI/180;
+ let s='<path d="M16 123 H465" stroke="#718c91" stroke-width="1.6" stroke-dasharray="4 4"/>';
+ for(let i=0;i<q;i++){
+  const x=38+406*i/(q-1),z=i===1?26*Math.cos(a):i===2?26*Math.sin(a):0;
+  const y=123-z;
+  if(i===1||i===2){
+   s+='<path d="M'+x+' 89 V157" stroke="#a2c7b9" stroke-width="2"/>';
+   s+=circle(x,123,3,'#7aa79a')
+  }
+  s+=label(x,y,i+1,i===1||i===2?'#00665b':'#183d51',q>12?10.8:12);
+ }
+ for(let i=0;i<n-q;i++){
+    const u=n-q===1?0:-1+2*i/(n-q-1),x=241+210*u,y=123-side*(95-12*u*u);
+    s+=label(x,y,q+i+1,'#a04621',12)
+ }
+ $('scene').innerHTML=s;
+ $('scene').setAttribute('aria-label',speak('点2と3を動かし、'+q+'点が同時に一直線になることを避けた断面。','Two coordinates vary to avoid alignment of all '+q+' marked points.'));
+ put('tlabel',speak('断面の角度　','Slice angle   ')+t+'°');
+ $('side').disabled=n===q;
+ put('side',n===q?speak('すべての点が対象','All points in the test'):side>0?speak('ほかの点を下側に置いた例','Compare the lower side'):speak('ほかの点を上側に置いた例','Compare the upper side'));
+}
+function show(){
+ const n=+$('n').value,q=+$('q').value,k=q-3,z=counts(n,q),fmt=x=>x.toLocaleString('en-US');
+ document.documentElement.lang=en?'en':'ja';
+ put('lang',en?'日本語':'English');put('pdf',speak('論文を読む','Read the paper'));
+ put('title',speak('一直線に並ぶ瞬間を除くと','What changes when alignments are forbidden?'));
+ document.title=$('title').textContent+' | Hikaru Nakashima';
+ put('intro',speak('平面上の番号付きの点を動かし、どの '+q+' 点も一直線に並ばないようにします。この制限を解くと消える成分を数えます。点の衝突はどちらの場合も禁止です。','Move labelled points in the plane without letting any '+q+' lie on one line. How many independent classes vanish when we drop this rule? Collisions are excluded throughout.'));
+ put('nl',speak('点の数 n','Points n'));put('ql',speak('禁止する点数 q','Forbidden count q'));
+ put('figure',speak('01　配置','01   CONFIGURATION'));
+ put('how',speak('点2と3の高さを変える','Vary the heights of points 2 and 3'));
+ put('note',speak('緑の2点が同時に破線に来ることはありません。','The two green points never meet the dashed line at the same time.')+(n===q?'':speak(' 茶色の点は直線の外にいます。上下の切替えは別々の例です。',' The rust-coloured points stay off the line. The two sides are separate examples.')));
+ put('scope',q===4?speak('角度を1周させると、禁止された並びを囲む小さな輪になります。','A full turn traces a small meridian around an excluded alignment.'):speak('これは2次元の断面です。実際の計算では '+k+' 次元の球面を使います。','This is a two-dimensional slice. The calculation uses a sphere of dimension '+k+'.'));
+ put('degree',speak('02　第'+k+'次の整数ホモロジー','02   INTEGRAL HOMOLOGY IN DEGREE '+k));
+ put('result',speak('独立な成分の数','Number of independent classes'));
+ put('total',fmt(z.total));put('kernel',fmt(z.ker));
+ document.querySelectorAll('.stat').forEach(el=>el.classList.toggle('long',el.querySelector('b').textContent.length>9));
+ put('totalLabel',speak('制限があるとき','With the restriction'));put('kerLabel',speak('制限を解くと消える','Lost without it'));
+ put('readout',speak('制限を解いた後も残るのは '+fmt(z.A)+' 個です。',fmt(z.A)+' remain after the restriction is removed.'));
+ const ranks=[z.A,z.B,z.C,z.b], names=speak(['通常の点配置','小さな組で見える分','線の両側の違い','組どうしの関係'],['Ordinary points','Detected on subsets','Changes of side','Joint constraints']);
+ const notes=speak([q===4?'2点の組ごとの巻き数。':'同じ次数の平面上の点配置から得られる分。',q+' 点だけ残す検査を全組で行うと見つかる分。','ほかの点が直線のどちら側にいたかで変わる分。','それぞれの組の値を独立には指定できないことから生じる分。'],[q===4?'One winding number per pair.':'The rank in the plane in this degree.','Detected by restricting to all sets of '+q+' labels.','Differences from placing other points on opposite sides.','Values on different subsets cannot always be specified independently.']);
+ for(let i=0;i<4;i++){
+  let s='abcd'[i];put(s+'h',names[i]);put(s+s,fmt(ranks[i]));put(s+'t',notes[i]);
+  document.querySelector('.bar .'+s).style.width=(100*Number(ranks[i])/Number(z.total))+'%';
+ }
+ put('equation',fmt(z.C)+' + '+fmt(z.b)+' = '+fmt(z.C+z.b));
+ put('explanation',speak('どの '+q+' 点だけを取り出しても見えない成分の数です。分け方は一通りとは限りません。','These classes vanish on every choice of '+q+' labels. The splitting need not be unique.'));
+ put('method',speak('数値を式から確認する','Check the numbers'));
+ put('r1',speak('定理1と命題6の式を整数で計算しています。R は線の周りの成分に関係式を入れた後の階数で、L は通常の点配置のサイクルに由来する関係の階数です。','These integers use Theorem 1 and Proposition 6. R is the relative rank after imposing the longer-line relations. L is the rank contributed by ordinary point cycles.'));
+ put('steps','n = '+n+', q = '+q+', r(q) = '+fmt(z.r)+', b = '+fmt(z.b)+'.   R = '+fmt(z.R)+', L = '+fmt(z.L)+'.');
+ put('r2','R − L = '+fmt(z.R)+' − '+fmt(z.L)+' = '+fmt(z.ker));
+ put('r3',speak('計算は制限の影響が最初に現れる次数だけを対象にしています。番号を区別しない場合や、それより高い次数は扱いません。','The count is for the first affected degree with labels retained. It makes no assertion about higher degrees or unlabelled spaces.'));
+ put('ref',speak('G4　直線と配置空間　／　2026年12月','G4   Lines and configurations   /   December 2026'));put('paper',speak('命題6と証明を読む','Read Proposition 6'));
+ for(let btn of document.querySelectorAll('button[data-n]'))btn.setAttribute('aria-pressed',String(+btn.dataset.n===n&&+btn.dataset.q===q));
+ draw();
+}
+$('n').onchange=()=>{range($('q'),4,+$('n').value,Math.min(+$('q').value,+$('n').value));show()};
+$('q').onchange=show;
+$('tilt').oninput=draw;
+$('lang').onclick=()=>{en=!en;show()};
+$('side').onclick=()=>{side=-side;draw()};
+document.querySelectorAll('button[data-n]').forEach(btn=>btn.onclick=()=>{$('n').value=btn.dataset.n;range($('q'),4,+btn.dataset.n,+btn.dataset.q);side=1;$('tilt').value=35;show()});
+show();
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="first-kernel.pdf">G4 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#G4">English guide</a></div></body></html>

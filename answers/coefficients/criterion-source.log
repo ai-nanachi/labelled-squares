@@ -1,0 +1,87 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BinaryPart 03d5b2eeb7c34a1a24911e2cac5290c127048fbd07ff02731b7b2b7e8ccd4131
+WhichCoefficients 45be78265c1fca3c0065377851650f4248704064ea9ea0fd5397c2c46e118117
+Named conclusions 10 modules 28
+'BinaryPart.in_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.Representatives.absorb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.rank_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked BinaryPart
+Checked PrizeQuestions
+Checked SquareMoves
+Checked SquaredThirteen
+Checked Coordinates
+Checked StripCore
+Checked GroupLogic
+Checked StripIndex
+Checked GroupResult
+Checked VectorTest
+Checked RankBoard
+Checked GridCensus
+Checked Moves
+Checked Detector
+Checked Independent
+Checked PhysicalWalks
+Checked BoardGeometry
+Checked CellsRaw
+Checked LoopsAndCycles
+Checked IntegralClassification
+Checked CentreMap
+Checked FullCentres
+Checked WithCentres
+Checked Answers
+Checked OpenSquares
+Checked Touching
+Checked GeometricAnswers
+'CoefficientTest.groups' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientTest.kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientTest.answer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientTest.twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CoefficientTest.thirteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked WhichCoefficients
+LEAN PASS 257.66
+Rejected four altered types
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 92cff790f2a25458091e1476183467c8aa9b2f7c4b1505ee3dab3e23eb7b56cd bytes 258553765
+declaration records {'meta': 1, 'inductive': 1020, 'def': 9647, 'thm': 27915, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 10
+BinaryPart.in_image
+BinaryPart.representatives
+BinaryPart.Representatives.absorb_iff
+BinaryPart.rank_absorb
+BinaryPart.criterion
+CoefficientTest.groups
+CoefficientTest.kernel
+CoefficientTest.answer
+CoefficientTest.twelve
+CoefficientTest.thirteen
+[anonymous]:thmDecl FourByFour.Book.matches13._proof_1_1: lean4lean took 2256
+[anonymous]:thmDecl FourByFour.Full.Squares.topSq._proof_1_1: lean4lean took 3409
+[anonymous]:thmDecl FourByFour.Full.Squares.bottomSq._proof_1_1: lean4lean took 4745
+[anonymous]:thmDecl FourByFour.Book.matches12._proof_1_1: lean4lean took 4524
+[anonymous]:thmDecl FourByFour.Book.Dozen.represented._proof_1_1: lean4lean took 1504
+[anonymous]:thmDecl FourByFour.Motion.samples._proof_1_2: lean4lean took 1287
+[anonymous]:thmDecl FourByFour.Motion.samples._proof_1_1: lean4lean took 1263
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_2: lean4lean took 2485
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_1: lean4lean took 1608
+[anonymous]:thmDecl FourByFour.Motion.pair_test._proof_1_1: lean4lean took 1775
+[anonymous]:thmDecl FourByFour.Census.inventory._proof_1_1: lean4lean took 1102
+[anonymous]:thmDecl FourByFour.Census.match13._proof_1_1: lean4lean took 3596
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_1: lean4lean took 1588
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_2: lean4lean took 1435
+[anonymous]:thmDecl FourByFour.Census.from2._proof_1_1: lean4lean took 2246
+[anonymous]:thmDecl FourByFour.Census.from0._proof_1_1: lean4lean took 1183
+[anonymous]:thmDecl FourByFour.Census.from1._proof_1_1: lean4lean took 1432
+[anonymous]:thmDecl FourByFour.Census.match12._proof_1_1: lean4lean took 1171
+[anonymous]:thmDecl FourByFour.Strip.distinctPairs._proof_1_1: lean4lean took 1866
+[anonymous]:thmDecl FourByFour.Nine.cancels._proof_1_1: lean4lean took 2208
+[anonymous]:thmDecl FourByFour.Shadow.certified._proof_1_1: lean4lean took 3547
+[anonymous]:thmDecl FourByFour.Assembly.Result.distinctPairs._proof_1_1: lean4lean took 1427
+checked 38588 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 474.3

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<title>Which direction does the twelve-square example settle? · Hikaru Nakashima</title>
+<style>:root{--ink:#152e34;--muted:#465e64;--accent:#006149;--edge:#b6cdc5;--sand:#f8f7f2;--coral:#a3401d;--bg:#fffefb}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:18px/1.65 Georgia,"Yu Mincho",serif;margin:0}
+main{margin:auto;padding:1.25rem clamp(1rem,5vw,3rem) 3rem;max-width:56rem;overflow-wrap:anywhere}
+h1,h2{line-height:1.23;letter-spacing:-.03em;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(2rem,5.1vw,2.86rem);margin:1.5rem 0 1.25rem}
+h2{font-size:clamp(1.43rem,3.4vw,1.82rem);margin:2.2rem 0 1rem;border-top:1px solid var(--edge);padding-top:1.2rem}
+nav,footer,.hint,.credits,.bar,button,table,html:lang(ja) section{font-family:system-ui,"Yu Gothic",Meiryo,sans-serif}
+html:lang(ja) section{font-size:1rem;line-height:1.88}
+html:lang(ja) h1,html:lang(ja) h2{font-family:"Yu Mincho",serif;line-height:1.4;letter-spacing:0}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.header,footer,.bar{display:flex;align-items:center;gap:.72rem 1rem;flex-wrap:wrap;justify-content:space-between}
+.header{border-bottom:1px solid var(--edge);padding-bottom:.96rem;font-size:.94rem;font-weight:600}
+.header span{font-size:.86rem;letter-spacing:.025em}
+.by,footer{line-height:1.8;font-size:.95rem}
+.hint{background:#e7f3ed;font-size:.91rem;border-left:3px solid var(--accent);padding:.65rem .9rem;margin:1.25rem 0}
+section>p:first-child{margin-top:1.2rem}
+.lean{color:var(--coral);font-weight:600}
+.lean span{font:normal .85em system-ui,sans-serif}
+p{margin:.86rem 0}
+strong{font-weight:700}
+li{padding-left:.22rem;margin:.8rem 0}
+ol{padding-left:1.4rem}
+li::marker{font-weight:bold;color:var(--accent)}
+.table{margin:1.45rem 0;overflow-x:auto}
+table{font-size:.91rem;width:100%;border-collapse:collapse;line-height:1.52}
+tr{border-bottom:1px solid #cfdcd9}
+th,td{padding:.66rem .74rem;text-align:left;vertical-align:top}
+th{background:#e7eeea;color:var(--ink)}
+tr:nth-child(even){background:#f8f8f4}
+.number{font-variant-numeric:tabular-nums;min-width:33rem}
+.number td,.number th{text-align:right}
+.number tr:last-child{font-weight:bold;color:var(--accent)}
+.directions td:first-child{width:31%}
+.directions td:nth-child(2){width:24%}
+.math{font:1.06em "Cambria Math",Cambria,"Times New Roman",serif;font-variant-numeric:lining-nums}
+.math sub{letter-spacing:0}
+.display{text-align:center;font-size:1.18em;background:var(--sand);padding:.65rem}
+pre,code{font-family:Consolas,ui-monospace,monospace}
+code{font-size:.92em;background:#f2f4ef;border-radius:.17em;padding:.06rem .18rem}
+pre{margin:1.25em 0;background:var(--sand);font-size:1rem;padding:.83em 1em;overflow:auto;border:1px solid #dce4e0}
+.smallboard{text-align:center;font-weight:500;line-height:1.57;letter-spacing:.065em}
+.smallboard:lang(ja){letter-spacing:0}
+pre code{background:none;padding:0}
+footer{margin-top:2.25rem;border-top:1px solid var(--edge);padding-top:1.15rem}
+.credits{font-size:.87rem;color:var(--muted)}
+dialog{max-width:min(94vw,62rem);width:60rem;background:var(--bg);color:var(--ink);border:1px solid var(--edge);border-radius:9px;padding:0;max-height:92vh}
+dialog::backdrop{background:rgba(6,29,35,.56)}
+.bar{padding:.76rem 1rem;font-size:.96rem;background:#ecf2ef}
+.bar strong{overflow-wrap:anywhere}
+.bar.bottom{font-size:.88rem}
+#close{color:#fff;background:var(--accent);border:0;padding:.55rem 1rem;font-size:.95rem;cursor:pointer;border-radius:.32rem}
+#excerpt{max-height:59vh;overflow:auto;padding:.7rem 0;font:15px/1.68 Consolas,"Cambria Math",monospace}
+#excerpt span{display:grid;grid-template-columns:3em 1fr;gap:1em;padding:.12rem .75rem .12rem .1rem}
+#excerpt b{color:var(--muted);font-weight:400;text-align:right;user-select:none}
+#excerpt code{background:transparent;white-space:pre-wrap;overflow-wrap:anywhere;font-size:inherit;padding:0}
+#excerpt span.focus{background:#e4f2e8;color:#073e35}
+@media(max-width:580px){body{font-size:17px}.header span{font-size:.79rem}h1{font-size:1.89rem}html:lang(ja) h1{font-size:1.65rem}.smallboard{font-size:clamp(.75rem,3.2vw,1rem);padding:.8rem .45rem;letter-spacing:0}.bar{gap:.5rem}#excerpt{font-size:.83rem}#excerpt span{grid-template-columns:2em 1fr;gap:.6em}.directions{min-width:27rem}th,td{padding:.5rem .56rem}}
+@media print{main{padding:0;max-width:none}body,html:lang(ja) section{font-size:10pt}.hint,.by,footer,dialog{display:none}pre,table,p{break-inside:avoid}h1,h2{break-after:avoid}.table,pre{overflow:visible}pre{white-space:pre-wrap;overflow-wrap:anywhere}table{font-size:9pt}th,td{padding:.3rem}.lean span{display:none}a{color:var(--ink);text-decoration:none}}
+@media screen and (max-width:650px){
+ .table{overflow:visible}
+ .table table,.table tbody{display:block;min-width:0;width:100%}
+ .table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .table tr{border:1px solid var(--edge);margin:.7rem 0;padding:0;background:#fff}
+ .table td{padding:.45rem .72rem;display:block;text-align:left;overflow-wrap:anywhere}
+ .table td:first-child{background:#eff4f0;font-weight:600}
+ .directions tr{display:block}
+ .directions tr td,.directions tr td:first-child,.directions tr td:nth-child(2){width:100%}
+ .directions tr td:nth-child(2){font-size:1.05rem}
+ .directions tr td:nth-child(3){border-top:1px solid #e4ece9}
+ .number tr{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+ .number tr td{grid-column:span 2;font-size:clamp(.81rem,3.35vw,.96rem);padding:.56rem .35rem;text-align:center}
+ .number tr td:first-child{grid-column:1/-1;text-align:left;padding:.35rem .7rem}
+ .number tr td:first-child::before{content:"Slides  ";font-weight:400;padding-right:.46rem}
+ html:lang(ja) .number tr td:first-child::before{content:"手数  "}
+ .number tr:last-child td:first-child::before,html:lang(ja) .number tr:last-child td:first-child::before{content:none}
+ .number tr td:nth-child(5),.number tr td:nth-child(6){grid-column:span 3;border-top:1px solid #d8e1dc;text-align:center}
+ .number td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--muted);font-size:.85rem;line-height:1.45;font-weight:500}
+ .number tr td:nth-child(2)::before,.number tr td:nth-child(3)::before,.number tr td:nth-child(4)::before{content:"Margin " attr(data-label)}
+ html:lang(ja) .number tr td:nth-child(2)::before,html:lang(ja) .number tr td:nth-child(3)::before,html:lang(ja) .number tr td:nth-child(4)::before{content:"距離 " attr(data-label)}
+ .smallboard{text-align:left;font-size:clamp(.72rem,3.5vw,1rem);padding:.65rem .4rem}
+}
+</style>
+</head>
+<body>
+<main>
+<nav class="header"><a href="../../en.html">Collected papers</a><span>A1 · F4 / Reading the proofs</span></nav>
+<h1>Which direction does the twelve-square example settle?</h1><p>F4 uses the integral versions of GKW Theorems 1.3 and 1.5 as inputs. The converse here refers specifically to Conjecture 6.2 in the AKM preprint.</p>
+<nav class="by"><a href="ja.html">日本語</a> · <a href="../../papers/A1/squares.pdf#page=1">A1, Theorem 1</a> · <a href="../../papers/F4/sharp.pdf#page=1">F4, main theorem</a></nav>
+<p class="hint">Open an underlined Lean reference to see the actual lines in this edition.</p>
+<section><p>Write <span class="math"><i>v</i> = <i>w</i><i>h</i> − <i>n</i></span> and <span class="math"><i>S</i><sub><i>k</i></sub> = (<i>k</i> + 1)(<i>k</i> + 2)</span>. Consider labelled open unit squares with fixed orientation in a rectangle with integer side lengths. Assume both sides are at least <span class="math"><i>k</i> + 2</span>. Let <span class="math"><i>I</i><sub><i>k</i></sub></span> mean that <strong>taking the centres induces an isomorphism</strong> in singular homology in degree <span class="math"><i>k</i></span>.</p><div role="region" tabindex="0" aria-label="Comparison of statements" class="table"><table class="directions"><thead><tr><th scope="col">Statement</th><th scope="col">Direction</th><th scope="col">What the formal file does</th></tr></thead><tbody><tr><td data-label="Statement"><a href="https://arxiv.org/pdf/2207.13139#page=15">Alpert, Kahle and MacPherson, Conjecture 6.2, p. 15</a></td><td data-label="Direction"><span class="math"><i>I</i><sub><i>k</i></sub> ⟺ <i>v</i> ≥ <i>S</i><sub><i>k</i></sub></span></td><td data-label="What the formal file does">Refutes necessity at <span class="math"><i>k</i> = 1</span>.</td></tr><tr><td data-label="Statement"><a href="https://arxiv.org/pdf/2602.21300#page=2">González, Kahle and Wawrykow, Conjecture 1.7, p. 2</a></td><td data-label="Direction"><span class="math"><i>v</i> ≥ <i>S</i><sub><i>k</i></sub> ⟹ <i>I</i><sub><i>k</i></sub></span></td><td data-label="What the formal file does">States the assertion and shows how its universal quantifiers imply the version through degree <span class="math"><i>k</i></span>.</td></tr><tr><td data-label="Statement"><a href="../../papers/F4/sharp.pdf">Theorem of F4</a></td><td data-label="Direction"><span class="math"><i>v</i> ≥ <i>S</i><sub><i>k</i></sub> ⟹ <i>I</i><sub><i>i</i></sub></span> for <span class="math">0 ≤ <i>i</i> ≤ <i>k</i></span></td><td data-label="What the formal file does">The general proof is in the manuscript. Its separate Lean package checks selected lemmas.</td></tr></tbody></table></div><h2>Check the counterexample in four lines</h2><p>For <span class="math"><i>w</i> = <i>h</i> = 4</span> and <span class="math"><i>k</i> = 1</span> the side condition reads <span class="math">4 ≥ 3</span>. With twelve squares there are only <span class="math">16 − 12 = 4</span> vacancies, fewer than <span class="math"><i>S</i><sub>1</sub> = 6</span>. The first report proves that <span class="math"><i>I</i><sub>1</sub></span> holds. Consequently <span class="math"><i>I</i><sub><i>k</i></sub> ⟹ <i>v</i> ≥ <i>S</i><sub><i>k</i></sub></span> fails in general. The same board cannot test the sufficiency implication because its hypothesis fails.</p><p>For thirteen squares there are three vacancies. With integer coefficients the comparison fails. With rational coefficients it succeeds. The conclusion at twelve squares works for <strong>every</strong> abelian coefficient group, so the counterexample to necessity does not depend on choosing between these conventions.</p><h2>What the sixteen Lean declarations say</h2><p>Start with <a class="lean" href="VacancyRange.lean#L24-L49" aria-haspopup="dialog" data-source="yes">the definitions<span aria-hidden="true"> ↗</span></a>, which import only Mathlib. The two ordered configuration spaces have their subspace topologies, and <code>Comparison</code> tests the specific map. The expression <code>Enough</code> uses <span class="math"><i>n</i> + <i>S</i><sub><i>k</i></sub> ≤ <i>w</i><i>h</i></span>. <a class="lean" href="VacancyRange.lean#L52-L57" aria-haspopup="dialog" data-source="yes">vacancy_count<span aria-hidden="true"> ↗</span></a> compares it with subtraction on natural numbers.</p><p>The <a class="lean" href="VacancyRange.lean#L61-L74" aria-haspopup="dialog" data-source="yes">quantifiers<span aria-hidden="true"> ↗</span></a> separate the two directions. The sufficient statements order the sides as <span class="math"><i>w</i> ≥ <i>h</i></span> as in Conjecture 1.7. The file also spells out the capacity check for necessity. <a class="lean" href="VacancyRange.lean#L84-L90" aria-haspopup="dialog" data-source="yes">same_sufficient_question<span aria-hidden="true"> ↗</span></a> is an equivalence <em>between statements</em>. If the implication is proved for every degree, it applies at <span class="math"><i>i</i> ≤ <i>k</i></span> since <span class="math"><i>S</i><sub><i>i</i></sub> ≤ <i>S</i><sub><i>k</i></sub></span>. Conversely, take <span class="math"><i>i</i> = <i>k</i></span>. This does not establish either implication by itself. The <span class="math">6 × 6</span> example at the end is an arithmetic check of a case beyond the additional bound <span class="math"><i>v</i> ≥ <i>k</i><i>h</i> + 2</span>.</p><p>There is a half-unit coordinate shift to check. The <a href="https://arxiv.org/pdf/2207.13139#page=3">definition on pp. 2–3 of Alpert, Kahle and MacPherson</a> uses <span class="math">[1, <i>p</i>] × [1, <i>q</i>]</span>. The first report uses <span class="math">[1/2, <i>p</i> − 1/2] × [1/2, <i>q</i> − 1/2]</span>. <a class="lean" href="ShiftedCoordinates.lean#L17-L46" aria-haspopup="dialog" data-source="yes">ShiftedCoordinates<span aria-hidden="true"> ↗</span></a> spells out the former inequalities, including the disjunction of the two coordinate tests. Add <span class="math">(1/2, 1/2)</span> to <strong>every centre and every target point</strong>. These two homeomorphisms intertwine the inclusions. <a class="lean" href="ShiftedCoordinates.lean#L67-L77" aria-haspopup="dialog" data-source="yes">same_question<span aria-hidden="true"> ↗</span></a> proves that the two tests for an isomorphism agree in every degree.</p><p>Now read <a class="lean" href="ConverseExample.lean#L17-L40" aria-haspopup="dialog" data-source="yes">the counterexample<span aria-hidden="true"> ↗</span></a>. The identification at <span class="math">4 × 4</span> in degree one is by <code>Iff.rfl</code>. Its two sides reduce to the same proposition. <a class="lean" href="../../first-report/questions/Answers.lean" aria-haspopup="dialog" data-source="yes">inclusion_maps<span aria-hidden="true"> ↗</span></a> supplies the actual isomorphism. No theorem of F4 is used. <a class="lean" href="ConverseExample.lean#L43-L56" aria-haspopup="dialog" data-source="yes">The final two statements<span aria-hidden="true"> ↗</span></a> explain the different behaviour at thirteen.</p><p>The <a class="lean" href="PrintedAnswer.lean#L15-L34" aria-haspopup="dialog" data-source="yes">last proof<span aria-hidden="true"> ↗</span></a> returns to the published coordinates and the subtraction form of the vacancy inequality. The outer negation in <code>printed_counterexample</code> refutes a universal biconditional. It does not negate the sufficient direction.</p><p>The 28 targets of <code>sharp.zip</code> cover exactness of word complexes, wall estimates and elementary elimination. A review of the general topological argument in <a href="../../papers/F4/sharp.pdf">F4</a> still has to check the geometric comparison, the cover and the induction on boards. The sixteen declarations here are separate from those targets and from the 473 in the first report.</p><h2>Reproduction</h2><p>Use the complete reader directory. In this directory put the pinned binary and prebuilt package paths from <a href="../../first-report/PROOF.md#reproduction">A1</a> in place of <code>BIN</code> and <code>PACKAGES</code>.</p><pre tabindex="0" class="shell"><code>python -I -B verify_directions.py --range-only --bin BIN --packages PACKAGES
+python -I -B verify_directions.py --bin BIN --packages PACKAGES</code></pre><p>The first command checks the seven statements about the vacancy condition and the coordinate change, starting from Mathlib. The second builds all the required project modules in a new directory. It checks the sixteen statements, tests three deliberate changes of conclusion and sends the export to Lean4Lean. Add <code>--lean-only</code> to stop before export.</p><p>To keep a fresh build for another run, add <code>--keep BUILD</code> with a new directory name. In a later run <code>--reuse BUILD</code> permits reuse of previously compiled project dependencies when their sources match. The four files of this guide are always compiled anew. Reuse only a trusted build you made locally. The script requires the second kernel in this mode.</p></section>
+<footer><a href="../coefficients/index.html">Isomorphisms and the centre map</a><a href="../geometry/index.html">Shortest words and geometry</a><a href="../../first-report/questions/index.html">The original questions in Lean</a><a href="README.md">Markdown</a></footer>
+<p class="credits">Hikaru Nakashima · Reader’s notes, December 2026</p>
+</main>
+<dialog id="source" aria-labelledby="fn">
+<div class="bar"><strong id="fn"></strong><button type="button" id="close">Close ×</button></div>
+<div id="excerpt" role="region" tabindex="0" aria-label="Lean"></div>
+<div class="bar bottom"><span id="status"></span><a href="README.md" id="original">Open source file</a></div>
+</dialog>
+<script type="application/json" id="sources">{"VacancyRange.lean#L24-L49":{"name":"VacancyRange.lean","lines":["abbrev Squares (w h : ℝ) (n : ℕ) :=","  {z : Fin n → ℂ //","    (∀ i, (1:ℝ)/2 ≤ (z i).re ∧ (z i).re ≤ w-1/2 ∧","          (1:ℝ)/2 ≤ (z i).im ∧ (z i).im ≤ h-1/2) ∧","    ∀ i j, i ≠ j → 1 ≤ max |(z i).re-(z j).re| |(z i).im-(z j).im|}","","/-- No wall on the target. Its points remain labelled and distinct. -/","abbrev Points (n : ℕ) := {z : Fin n → ℂ // Function.Injective z}","","def centres (w h : ℝ) (n : ℕ) : TopCat.of (Squares w h n) ⟶ TopCat.of (Points n) :=","  TopCat.ofHom ⟨fun z => ⟨z.val, by","    intro i j eq","    by_contra ne","    have apart := z.property.2 i j ne","    simp [eq] at apart","    exact (not_le_of_gt zero_lt_one) apart⟩, continuous_subtypeVal.subtype_mk _⟩","","/-- Is the homomorphism induced by the centre map itself an isomorphism? -/","def Comparison (A : Type) [AddCommGroup A] (w h n k : ℕ) : Prop :=","  IsIso (((singularHomologyFunctor AddCommGrpCat k).obj","    (AddCommGrpCat.of A)).map (centres (w:ℝ) (h:ℝ) n))","","/-- Addition avoids truncated subtraction on natural numbers. -/","def Enough (w h n k : ℕ) : Prop :=","  n + (k+1)*(k+2) ≤ w*h",""],"first":24,"last":49,"digest":"d71521b2d0cc7e529a7be965e3ef046fbc6f90fb590f616a1d5e1046d295536b"},"VacancyRange.lean#L52-L57":{"name":"VacancyRange.lean","lines":["theorem vacancy_count (w h n k : ℕ) :","    Enough w h n k ↔ (k+1)*(k+2) ≤ w*h - n := by","  unfold Enough","  have pos : 0 \u003c (k+1)*(k+2) :=","    Nat.mul_pos (Nat.succ_pos k) (Nat.succ_pos (k+1))","  omega"],"first":52,"last":57,"digest":"d71521b2d0cc7e529a7be965e3ef046fbc6f90fb590f616a1d5e1046d295536b"},"VacancyRange.lean#L61-L74":{"name":"VacancyRange.lean","lines":["def Sufficient : Prop :=","  ∀ w h n k : ℕ, h ≤ w → k+2 ≤ h → Enough w h n k → Comparison A w h n k","","def ThroughDegree : Prop :=","  ∀ w h n k : ℕ, h ≤ w → k+2 ≤ h → Enough w h n k →","    ∀ i : ℕ, i ≤ k → Comparison A w h n i","","def Necessary : Prop :=","  ∀ w h n k : ℕ, k+2 ≤ w → k+2 ≤ h → n ≤ w*h →","    Comparison A w h n k → Enough w h n k","","def BothDirections : Prop :=","  ∀ w h n k : ℕ, k+2 ≤ w → k+2 ≤ h → n ≤ w*h →","    (Comparison A w h n k ↔ Enough w h n k)"],"first":61,"last":74,"digest":"d71521b2d0cc7e529a7be965e3ef046fbc6f90fb590f616a1d5e1046d295536b"},"VacancyRange.lean#L84-L90":{"name":"VacancyRange.lean","lines":["theorem same_sufficient_question : Sufficient A ↔ ThroughDegree A := by","  constructor","  · intro s w h n k order side space i le","    exact s w h n i order (le_trans (Nat.add_le_add_right le 2) side)","      (monotone_budget le space)","  · intro a w h n k order side space","    exact a w h n k order side space k le_rfl"],"first":84,"last":90,"digest":"d71521b2d0cc7e529a7be965e3ef046fbc6f90fb590f616a1d5e1046d295536b"},"ShiftedCoordinates.lean#L17-L46":{"name":"ShiftedCoordinates.lean","lines":["def PaperFits (w h : ℝ) {n : ℕ} (z : Fin n → ℂ) : Prop :=","  (∀ i, 1 ≤ (z i).re ∧ (z i).re ≤ w ∧ 1 ≤ (z i).im ∧ (z i).im ≤ h) ∧","  ∀ i j, i ≠ j → 1 ≤ |(z i).re-(z j).re| ∨ 1 ≤ |(z i).im-(z j).im|","","abbrev PaperBoard (w h : ℝ) (n : ℕ) := {z : Fin n → ℂ // PaperFits w h z}","","def paperInclusion (w h : ℝ) (n : ℕ) :","    TopCat.of (PaperBoard w h n) ⟶ TopCat.of (Points n) :=","  TopCat.ofHom ⟨fun z => ⟨z.val, by","    intro i j eq","    by_contra ne","    have apart := z.property.2 i j ne","    simp [eq] at apart","    exact (not_le_of_gt zero_lt_one) apart⟩, continuous_subtypeVal.subtype_mk _⟩","","def PaperComparison (A : Type) [AddCommGroup A] (w h n k : ℕ) : Prop :=","  IsIso (((singularHomologyFunctor AddCommGrpCat k).obj","    (AddCommGrpCat.of A)).map (paperInclusion (w:ℝ) (h:ℝ) n))","","def offset : ℂ := ⟨1/2,1/2⟩","","def shiftAll (n : ℕ) : (Fin n → ℂ) ≃ₜ (Fin n → ℂ) :=","  Homeomorph.addRight (fun _ => offset)","","theorem translate_test (w h : ℝ) {n : ℕ} (z : Fin n → ℂ) :","    ((∀ i, (1:ℝ)/2 ≤ (z i).re ∧ (z i).re ≤ w-1/2 ∧","       (1:ℝ)/2 ≤ (z i).im ∧ (z i).im ≤ h-1/2) ∧","     ∀ i j, i ≠ j → 1 ≤ max |(z i).re-(z j).re| |(z i).im-(z j).im|) ↔","       PaperFits w h (shiftAll n z) := by","  have point (i : Fin n) : shiftAll n z i = z i + offset := rfl"],"first":17,"last":46,"digest":"260faa9decb5da949deddbed0000dbf26f21bc07e15e7a25b138a87670f418ab"},"ShiftedCoordinates.lean#L67-L77":{"name":"ShiftedCoordinates.lean","lines":["theorem same_inclusion (w h : ℝ) (n : ℕ) :","    centres w h n ≫ (planeIso n).hom =","      (boardIso w h n).hom ≫ paperInclusion w h n := rfl","","/-- All degrees, all abelian coefficient groups, no vacancy assumption. -/","theorem same_question (A : Type) [AddCommGroup A] (w h n k : ℕ) :","    Comparison A w h n k ↔ PaperComparison A w h n k := by","  let H := (singularHomologyFunctor AddCommGrpCat k).obj (AddCommGrpCat.of A)","  change IsIso (H.map (centres w h n)) ↔ IsIso (H.map (paperInclusion w h n))","  rw [← isIso_comp_right_iff (H.map (centres w h n)) (H.map (planeIso n).hom),","      ← H.map_comp, same_inclusion, H.map_comp, isIso_comp_left_iff]"],"first":67,"last":77,"digest":"260faa9decb5da949deddbed0000dbf26f21bc07e15e7a25b138a87670f418ab"},"ConverseExample.lean#L17-L40":{"name":"ConverseExample.lean","lines":["theorem same_map (A : Type) [AddCommGroup A] (n : ℕ) :","    Comparison A 4 4 n 1 ↔ IsIso (FourByFourQuestion.onH₁ A n) :=","  Iff.rfl","","/-- The four vacancies are fewer than the proposed six. Nevertheless","the map on first homology is an isomorphism for every abelian group of coefficients. -/","theorem twelve_squares (A : Type) [AddCommGroup A] :","    (1 + 2 ≤ (4:ℕ)) ∧ 12 ≤ 4 * 4 ∧ ¬ Enough 4 4 12 1 ∧ Comparison A 4 4 12 1 := by","  refine ⟨by decide, by decide, ?_, ?_⟩","  · unfold Enough","    decide","  · exact (same_map A 12).mpr (FourByFourQuestion.inclusion_maps A).1","","theorem not_necessary (A : Type) [AddCommGroup A] : ¬ Necessary A := by","  intro converse","  obtain ⟨side,fit,few,iso⟩ := twelve_squares A","  exact few (converse 4 4 12 1 side side fit iso)","","theorem not_both_directions (A : Type) [AddCommGroup A] : ¬ BothDirections A := by","  intro both","  apply not_necessary A","  intro w h n k left right fit","  exact (both w h n k left right fit).mp",""],"first":17,"last":40,"digest":"b1b8073d857acf8566575b6bbdcadc9c490c4053a1cffa9f45134dfc4edda554"},"../../first-report/questions/Answers.lean":{"name":"Answers.lean","lines":["theorem inclusion_maps (A : Type) [AddCommGroup A] :","    IsIso (onH₁ A 12) ∧","    Function.Surjective (onH₁ A 13) ∧","    (IsIso (onH₁ A 13) ↔ ∀ a : A, ∃ b : A, b + b = a) := by","  have h : Function.Bijective (onH₁ A 12) := by","    have e : (onH₁ A 12 : H₁ A (SF 12) → H₁ A (F 12)) = iso12 A :=","      funext fun x => (iso12_value A x).symm","    rw [e]","    exact (iso12 A).bijective","  refine ⟨LabelledSquare.AnyGroup.isIso_of_bij _ h, onto13 A, ?_⟩","  rw [← injective13]","  exact ⟨fun h => (ConcreteCategory.bijective_of_isIso _).1,","    fun h => LabelledSquare.AnyGroup.isIso_of_bij _ ⟨h, onto13 A⟩⟩",""],"first":23,"last":36,"digest":"2ec072a82a92061f0f9929a5915367cd489366fed554f2e52f87442aad14eb0a"},"ConverseExample.lean#L43-L56":{"name":"ConverseExample.lean","lines":["theorem thirteen_squares :","    ¬ Enough 4 4 13 1 ∧ ¬ Comparison ℤ 4 4 13 1 ∧ ¬ FourByFourQuestion.Q13 ℤ := by","  refine ⟨?_, ?_, FourByFourQuestion.integer_answers.2⟩","  · unfold Enough","    decide","  intro yes","  have even := (FourByFourQuestion.inclusion_maps ℤ).2.2.mp ((same_map ℤ 13).mp yes)","  obtain ⟨b, hb⟩ := even 1","  omega","","/-- For the same thirteen tiles the answer depends on the coefficients. -/","theorem thirteen_iff (A : Type) [AddCommGroup A] :","    Comparison A 4 4 13 1 ↔ ∀ a : A, ∃ b : A, b + b = a :=","  (same_map A 13).trans (FourByFourQuestion.inclusion_maps A).2.2"],"first":43,"last":56,"digest":"b1b8073d857acf8566575b6bbdcadc9c490c4053a1cffa9f45134dfc4edda554"},"PrintedAnswer.lean#L15-L34":{"name":"PrintedAnswer.lean","lines":["theorem printed_twelve (A : Type) [AddCommGroup A] :","    PaperComparison A 4 4 12 1 ∧ 4*4 - 12 \u003c (1+1)*(1+2 : ℕ) :=","  ⟨(same_question A 4 4 12 1).mp (twelve_squares A).2.2.2, by decide⟩","","/-- Even restricting to nonempty, feasible boards, the biconditional in","AKM Conjecture 6.2 fails. The example refutes the implication from","an isomorphism to a lower bound on vacancies. -/","theorem printed_counterexample (A : Type) [AddCommGroup A] :","    ¬ (∀ p q n j : ℕ, 0 \u003c n → n ≤ p*q → j+2 ≤ p → j+2 ≤ q →","      (PaperComparison A p q n j ↔ (j+1)*(j+2) ≤ p*q - n)) := by","  intro both","  obtain ⟨iso, few⟩ := printed_twelve A","  exact (not_le_of_gt few)","    ((both 4 4 12 1 (by decide) (by decide) (by decide) (by decide)).mp iso)","","/-- The sufficient direction remains a separate statement. -/","theorem printed_sufficiency_iff (A : Type) [AddCommGroup A] :","    Sufficient A ↔","    ∀ w h n k : ℕ, h ≤ w → k+2 ≤ h → (k+1)*(k+2) ≤ w*h - n →","      PaperComparison A w h n k := by"],"first":15,"last":34,"digest":"d5d62a21b867873e38d0803da4a8c640b67c68396178ba53c1d1f25360922d95"}}</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const samples=JSON.parse($('sources').textContent)
+const ja=document.documentElement.lang==='ja'
+const panel=$('source')
+if(typeof panel.showModal==='function'){
+ document.querySelectorAll('a[data-source]').forEach(link=>{
+  link.addEventListener('click',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return
+    const ref=link.getAttribute('href'),r=samples[ref]
+    if(!r)return
+    e.preventDefault()
+    $('original').href=ref
+    $('fn').textContent=r.name+'  ·  '+r.first+'–'+r.last
+    $('status').textContent=(ja?'元ファイルの':'Source ')+' SHA256 '+r.digest.slice(0,16)+'…'
+    $('excerpt').replaceChildren()
+    for(let i=0;i<r.lines.length;i++){
+       const row=document.createElement('span'),num=document.createElement('b'),body=document.createElement('code')
+       num.textContent=String(r.first+i);body.textContent=r.lines[i]
+       if(/^(def |theorem |abbrev )/.test(r.lines[i]))row.className='focus'
+       row.append(num,body);$('excerpt').appendChild(row)
+    }
+    panel.showModal();$('excerpt').scrollTop=0
+  })
+ })
+ $('close').onclick=()=>panel.close()
+ panel.onclick=e=>{if(e.target===panel){const a=panel.getBoundingClientRect()
+  if(e.clientX<a.left||e.clientX>a.right||e.clientY<a.top||e.clientY>a.bottom)panel.close()}}
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja"><head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>26手で1組だけを回す｜Hikaru Nakashima</title>
+<style>
+:root{--ink:#17324c;--soft:#456173;--line:#ced8d7;--blue:#006c6a;--red:#a14015;--bg:#f7f6ef;--white:#fff;--lt:#dcefe9}
+*{box-sizing:border-box}html{font-family:system-ui,"Yu Gothic UI",sans-serif}
+body{background:var(--bg);color:var(--ink);margin:0;padding:0 1rem 2rem;line-height:1.6}
+main{width:min(1100px,100%);margin:auto}
+header{padding:1.6rem 0 .85rem;display:flex;justify-content:space-between;font-size:.8rem;font-weight:680;letter-spacing:.06em;color:var(--blue);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.65rem,4.1vw,2.6rem);line-height:1.35;margin:.9rem 0 .3rem;letter-spacing:-.04em}
+p{margin:.4rem 0 .7rem}p.intro{max-width:51rem;margin-bottom:1.4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
+.box{background:white;border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.3rem}
+.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem;gap:1rem;flex-wrap:wrap}
+h2{font-size:1.1rem;margin:0}
+.num{font-size:1rem;font-weight:740;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.num b{color:var(--blue);font-size:1.5rem}
+#board{display:block;max-width:346px;width:92%;margin:0 auto}
+#board text{font-weight:630;text-anchor:middle;font-size:31px;dominant-baseline:central}
+.hint{font-size:.85rem;color:var(--soft)}
+button,select{border:1px solid #adc1c6;border-radius:9px;background:#fff;padding:.55rem .78rem;cursor:pointer;font:inherit;color:var(--ink);font-weight:650;min-height:42px}
+button:disabled{opacity:.48;cursor:default}
+button:hover:enabled,select:hover{background:#eff6f5}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bd4812;outline-offset:3px}
+.accent{background:var(--blue);color:white;border-color:var(--blue);min-width:5.5rem}
+.accent:hover:enabled{background:#035b5c}
+.bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+input{width:100%;accent-color:var(--blue);height:31px;cursor:pointer;margin:.25rem auto 0}
+#next{min-height:1.8rem;margin:.4rem auto 0;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:.7rem 0 .35rem}
+.keys button{padding:.14rem .1rem;border-radius:6px;font-size:.85rem;min-height:31px;font-variant-numeric:tabular-nums}
+.keys [aria-current="step"]{color:white;background:var(--ink)}
+.keys .past{background:var(--lt);border-color:#a3d2c3}
+#diagram{max-width:313px;display:block;width:90%;margin:.2rem auto;color:var(--soft)}
+#diagram text{fill:var(--soft);font-size:12px}
+.swatch{font-weight:650;color:white;padding:.03rem .38rem;border-radius:5px}
+.a{background:var(--blue)}.b{background:var(--red)}
+.field{background:#f2f7f6;padding:.65rem .8rem;font-size:.9rem;margin-top:.65rem;border-radius:9px;display:flex;justify-content:space-between;gap:.4rem}
+#out{font-weight:bold;color:var(--red)}
+.note{margin-top:1rem}
+details{border-top:1px solid var(--line);margin-top:1rem;padding:.7rem 0 0}summary{cursor:pointer;font-weight:680}
+table{width:100%;text-align:center;border-collapse:collapse;margin-top:.6rem;font-variant-numeric:tabular-nums}
+td,th{padding:.2rem;border-bottom:1px solid #e1e7e7}td.hit{color:#fff;background:var(--red);font-weight:750}
+footer{margin-top:1rem;color:var(--soft);font-size:.82rem}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.box{padding:1rem}body{padding:0 .75rem 1.25rem}header{font-size:.68rem;gap:.75rem}#board{max-width:300px}.keys{grid-template-columns:repeat(9,1fr)}.keys button{min-height:33px}.bar{gap:.33rem}button,select{padding:.41rem .52rem;font-size:.91rem}.field{font-size:.86rem}}
+</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style>
+</head>
+<body>
+<details lang="en" class="hs-help"><summary>English · Using this figure</summary><a class="hs-read-en" href="twentysix-en.html" hreflang="en" style="display:block;width:fit-content;padding:.6em 0;color:#085355;font-size:1.06em;font-weight:600;text-underline-offset:.17em">Open the interactive figure in English →</a><strong>One vacancy per degree for labelled hard squares</strong><p>Select Play to run the 26 slides. Choose tiles 4 and 6 and watch the relative direction complete one clockwise turn. All other pairs have zero winding at the end. Select Reverse path to change the orientation.</p><dl><div><dt lang="ja">再生</dt><dd>Play</dd></div><div><dt lang="ja">1手戻る / 1手進む</dt><dd>Back / forward one slide</dd></div><div><dt lang="ja">最後</dt><dd>Last slide</dd></div><div><dt lang="ja">向きを反転</dt><dd>Reverse orientation</dd></div><div><dt lang="ja">相対位置</dt><dd>Relative position</dd></div></dl></details>
+
+<main>
+<header><span>番号付き正方形の配置空間</span><span>Hikaru Nakashima</span></header>
+<h1>空き1マス、26手で1組だけを回す</h1>
+<p class="intro">3×3の盤面で、8枚の駒をすべて元の位置に戻します。最初と最後は同じでも、<span class="swatch a">4</span> と <span class="swatch b">6</span> の間には時計回りの1周が残ります。ほかの27組の巻き数はすべて0です。</p>
+<div class="grid">
+<section class="box">
+<div class="title"><h2>駒の位置</h2><span class="num"><b id="count">0</b> / 26 手</span></div>
+<svg id="board" viewBox="-7 -7 314 314" role="img" aria-label="一手ごとの駒の位置。左下が空きの初期配置">
+<rect x="-2" y="-2" width="304" height="304" rx="5" fill="#f4f3eb" stroke="#17324c" stroke-width="3"/>
+<path d="M0 100H300M0 200H300M100 0V300M200 0V300" stroke="#ced8d7" fill="none"/>
+<g id="tiles"></g></svg>
+<div id="next"></div>
+<input type="range" id="at" aria-label="手順を選択" min="0" max="26" value="0" step="1">
+<div class="bar"><button id="play" class="accent">再生</button>
+<button id="prev">1手戻る</button><button id="plus">1手進む</button><button id="last">最後</button>
+<select id="speed" aria-label="再生速度"><option value="1100">ゆっくり</option><option value="630" selected>標準</option><option value="315">2倍</option></select></div>
+<div class="keys" id="keys" aria-label="空きマスの位置"></div>
+<div class="hint">数字を押すとその手まで進みます。空きマスの番号は下の列が左から0、1、2、中央が3、4、5、上が6、7、8です。</div>
+</section>
+<section class="box">
+<div class="title"><h2>2枚の相対位置</h2><button id="swap">向きを反転</button></div>
+<div class="bar"><select id="f" aria-label="基準の駒"></select> から見た <select id="g" aria-label="もう一方の駒"></select> の中心</div>
+<svg id="diagram" viewBox="-144 -144 288 288" role="img" aria-label="2枚の中心の差の軌跡。原点をまわった回数が巻き数">
+<g id="lines"></g>
+<path id="guide" fill="none" stroke="#bbc9cd" stroke-width="2" stroke-dasharray="4 4"/>
+<path id="trail" fill="none" stroke="#006c6a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+<path d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#17324c" stroke-width="3"/>
+<circle id="initial" r="8" fill="none" stroke="#a14015" stroke-width="1.6"/>
+<circle id="dot" r="5" fill="#a14015"/></svg>
+<div class="hint">× は2枚の中心が一致する位置。赤い点は現在地、白抜きの円は出発点です。破線はまだ通っていない経路も含みます。</div>
+<div class="field"><span>今までの角度の変化</span><span id="turn"></span></div>
+<div class="field"><span>最後の巻き数</span><span id="out"></span></div>
+<p class="hint">反時計回りを正とします。途中の角度は端数を含み、閉じたときに整数の巻き数になります。</p>
+<details id="all"><summary>全28組の結果を開く</summary><div id="table"></div></details>
+</section>
+</div>
+<section class="box note"><h2>なぜ26手が最短か</h2>
+<p>空きマスが1つの場合、手順は空きの通った道だけで決まります。全員が戻る道を中央で二つに分けると、両端から同じ途中配置にたどり着く二つの道が得られます。これを使って盤面の外側にも格子を延ばし、板の大きさを固定せずに調べました。</p>
+<p>24手以下には、1組だけに1周が残る手順はありません。26手で見つかった208組の半経路はすべて、上の手順の回転・鏡映・始点の取り替え・逆向きで得られます。一手は隣の駒を空きに1マス滑らせる操作です。結果は各組の巻き数について述べています。</p></section>
+<footer>図解付録 ／ 2026年12月31日 ／ ネット接続は不要です。</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const base="012587634785436745210347630".split("").map(Number);
+let rev=false,pause=true,time=0,start=0,raf=0,seq,ps,relative,first=4,second=6;
+const xy=n=>[n%3,Math.floor(n/3)];
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]];
+const spot=a=>[55*a[0],-55*a[1]];
+function mark(parent,shape,attr,txt){
+const v=document.createElementNS(NS,shape);for(const [k,x]of Object.entries(attr))v.setAttribute(k,x);
+if(txt!==undefined)v.textContent=txt;parent.append(v);return v}
+const tiles=[null];
+for(let i=1;i<=8;i++){let v=mark($("tiles"),"g",{});tiles.push(v);
+mark(v,"rect",{x:2,y:2,rx:7,width:96,height:96,stroke:"#90a9b9","stroke-width":1.3});
+mark(v,"text",{x:50,y:50},i);
+for(let id of ["f","g"])$(id).append(new Option(i,i))}
+for(let i=-2;i<=2;i++){
+for(let hor=0;hor<2;hor++)mark($("lines"),"path",{d:hor?"M-115 "+55*i+"h230":"M"+55*i+" -115v230",stroke:i?"#d6e1df":"#94aaad","stroke-width":i?1:1.4});
+if(i){mark($("lines"),"text",{x:55*i,y:131,"text-anchor":"middle"},i);mark($("lines"),"text",{x:-125,y:4-55*i,"text-anchor":"end"},i)}}
+function delta(p,q){return Math.atan2(p[0]*q[1]-p[1]*q[0],p[0]*q[0]+p[1]*q[1])}
+function turns(P){let x=0;for(let j=1;j<P.length;j++)x+=delta(P[j-1],P[j]);return x/(2*Math.PI)}
+function points(a,b){return ps.map(P=>sub(P[b],P[a]))}
+function format(x){return (Math.abs(x)<.00001?"0.000":x.toFixed(3)).replace("-","−")+" 周"}
+function change(){
+$("f").value=first;$("g").value=second;relative=points(first,second);
+$("guide").setAttribute("d","M"+relative.map(spot).join("L"));
+let p=spot(relative[0]);$("initial").setAttribute("cx",p[0]);$("initial").setAttribute("cy",p[1]);
+let rot=Math.round(turns(relative));$("out").textContent=rot===0?"0":rot<0?"−1（時計回り）":"+1（反時計回り）";
+for(let i=1;i<=8;i++){
+let z=i===first?"#006c6a":i===second?"#a14015":null;
+tiles[i].firstChild.setAttribute("fill",z||"#e6eef2");
+tiles[i].firstChild.setAttribute("stroke",z||"#90a9b9");tiles[i].lastChild.setAttribute("fill",z?"white":"#17324c")}
+draw(time)}
+function blend(p,q,s){return p.map((v,k)=>v+s*(q[k]-v))}
+function draw(t){
+time=Math.max(0,Math.min(t,26));let j=Math.floor(time),k=Math.min(26,j+1),s=time-j;
+$("at").value=j;$("count").textContent=j;
+for(let i=1;i<=8;i++){let [a,b]=blend(ps[j][i],ps[k][i],s);tiles[i].setAttribute("transform","translate("+100*a+" "+(2-b)*100+")")}
+let z=blend(relative[j],relative[k],s),p=spot(z),v=relative.slice(0,j+1).concat([z]);
+$("turn").textContent=format(turns(v));$("dot").setAttribute("cx",p[0]);$("dot").setAttribute("cy",p[1]);
+$("trail").setAttribute("d","M"+v.map(spot).join("L"));
+$("prev").disabled=time===0;$("plus").disabled=j===26;$("last").textContent=j===26?"最初":"最後";
+let mover=ps[j].findIndex((v,i)=>i>0&&v!==ps[k][i]);
+$("next").textContent=j===26?"全員がもとの位置に戻りました。":"次は "+mover+" 番を動かします。"+(rev?"　逆順":"");
+Array.from($("keys").children).forEach((el,i)=>{el.className=i<j?"past":"";if(i===j)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")})}
+function stop(){cancelAnimationFrame(raf);pause=true;$("play").textContent=time>=26?"もう一度":"再生"}
+function jump(t){stop();draw(t);stop()}
+function run(now){
+ if(pause)return;let elapsed=(now-start)/Number($("speed").value);start=now;draw(time+Math.min(.5,elapsed));if(time>=26){stop();return}
+ raf=requestAnimationFrame(run)}
+function reset(){
+seq=rev?[...base].reverse():base.slice();
+let L=Array.from({length:9},(_,a)=>a);
+ps=[L.map(xy)];
+for(let u of seq.slice(1)){
+ let j=L.indexOf(u),q=ps.at(-1).slice();q[j]=q[0];q[0]=xy(u);L[j]=L[0];L[0]=u;ps.push(q)}
+if(L.some((u,i)=>u!==i))throw Error("closure");
+$("keys").replaceChildren();seq.forEach((u,j)=>{let a=document.createElement("button");a.textContent=u;a.title=j+"手後の空きマス "+u;a.setAttribute("aria-label",a.title);a.onclick=()=>jump(j);$("keys").append(a)});
+let s="<table><tr><th></th>"+L.slice(1).map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+for(let i=1;i<=8;i++){
+ s+="<tr><th>"+i+"</th>";for(let j=1;j<=8;j++){
+ let x=Math.round(turns(points(i,j)));
+ if(i<j&&x!==((i===4&&j===6)?(rev?1:-1):0))throw Error("winding");
+ s+=j<=i?"<td>·</td>":x?"<td class='hit'>"+x+"</td>":"<td>0</td>"}
+ s+="</tr>"}
+$("table").innerHTML=s+"</table>";
+time=0;change();stop()}
+$("at").oninput=()=>jump(Number($("at").value));
+$("play").onclick=()=>{if(!pause){stop();return}if(time>=26)draw(0);pause=false;$("play").textContent="停止";start=performance.now();raf=requestAnimationFrame(run)}
+$("prev").onclick=()=>jump(Math.ceil(time)-1);$("plus").onclick=()=>jump(Math.floor(time)+1);$("last").onclick=()=>jump(time>=26?0:26);
+$("swap").onclick=()=>{rev=!rev;reset()};
+$("f").onchange=()=>{let x=Number($("f").value);if(x===second)second=first;first=x;change()};
+$("g").onchange=()=>{let x=Number($("g").value);if(x===first)first=second;second=x;change()};
+reset();
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="rings.pdf">F6 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#F6">English guide</a></div></body></html>

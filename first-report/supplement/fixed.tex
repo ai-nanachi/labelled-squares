@@ -1,0 +1,396 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=29mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,graphicx,fancyhdr,booktabs}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{171F2C}
+\definecolor{teal}{HTML}{184D68}
+\definecolor{slate}{HTML}{40484E}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdfauthor={Hikaru Nakashima},pdftitle={Shortest kernel loops from all 560 starting boards},pdfsubject={Supplement to Integral first homology of twelve and thirteen labelled squares in a four by four box}}
+
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Hikaru Nakashima}
+\fancyhead[R]{\footnotesize\itshape Shortest kernel loops from all 560 starting boards}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{corollary}{Corollary}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\SF}{\mathrm{SF}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\mathop{\rm pr}\nolimits}
+
+\newcommand{\newsec}[1]{\section{#1}}
+\newcommand{\tagline}[1]{\par\smallskip\noindent{\small #1}\par}
+% Use the underscore glyph in the OT1 typewriter font.
+\newcommand{\fid}[1]{{\small\ttfamily\def\_{\char95\relax}#1}}
+\newcommand{\img}[2]{\begin{figure}[!htb]\centering
+  \includegraphics[width=#2\linewidth]{#1.pdf}%
+  \csname caption#1\endcsname\label{fig:#1}\end{figure}}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt plus .35pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\byline}{%
+ \par\medskip{\large Hikaru Nakashima\par}%
+ \IfFileExists{contact.tex}{\input{contact.tex}\par}{}%
+ \smallskip{\small 31 December 2026 \enspace $\cdot$ \enspace Revision 1.5\par}}
+
+\newcommand{\captioncross}{\caption{At the cross centred at $5$ the two tiles make alternating passages. Each traverses its bent path once in each direction.}}
+\newcommand{\captiondistances}{\caption{White sites are vacant. In the third example the return trip through a cross can be improved by two slides. The four triples of corners are the only starts requiring eighteen slides.}}
+\newcommand{\captionfork}{\caption{The exceptional loop $f$ after every third slide. Numbers indicate labels. All tiles in the bottom two rows stay fixed.}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Shortest kernel loops from all\\[3pt]560 starting boards\par}
+\byline
+\end{center}
+\begin{abstract}
+A labelled board with three vacant sites admits a loop that survives
+in the integral first homology of hard squares but disappears when
+the tiles are replaced by points. We determine its minimum length
+from each starting board. Usually one can do no better than reach
+a cross, perform an eight-slide loop and retrace the approach.
+Exactly sixteen starts admit a saving of two slides. The longest
+minimum is eighteen, attained by the four triples of corners.
+\end{abstract}
+
+\noindent We prove Theorem 7 of~\cite{main}. A start records the three
+vacancies. Its $13!$ labellings give the same minimum by relabelling.
+The group calculation in~\cite{main} is independent of this supplement.
+
+\section{The problem}
+
+Thirteen disjoint open unit squares move by translation in a
+closed four by four box. Their sides remain parallel to the axes
+and their boundaries may touch. At a grid board
+their centres occupy thirteen of the sites $4y+x$ at positions
+$(x+\tfrac12,y+\tfrac12)$, counting from the upper left, $0\le x,y\le3$.
+A slide moves one label into an adjacent vacancy by a straight unit step.
+A word is closed if all labels return to their initial sites.
+
+We seek the shortest closed word with nonzero integral homology class
+whose centres trace the zero class in the configuration space of distinct
+points. There are $16\cdot15\cdot14/6=560$ choices for the vacant sites. Which
+labels occupy the other sites does not affect the answer. For example,
+the three vacancies $4,5,6$ permit the eight slides in Figure~\ref{fig:cross}.
+\[
+  1\to5\to6,\qquad 9\to5\to4,\qquad 6\to5\to1,\qquad 4\to5\to9 .
+\]
+\img{cross}{.98}
+
+\section{Testing a loop}
+By Theorem 1 and Propositions 2--3 of the paper the required test is
+zero pair windings and negative cubic sign. On a slide $i\to j$ multiply
+on the left by $\epsilon_{ij}(1+e_j e_i)/\sqrt2$ in the real Clifford
+algebra with $e_i^2=1$ and $e_i e_j=-e_j e_i$ for $i\ne j$. Put
+$\epsilon_{ij}=-1$ on vertical edges in odd columns and $+1$ elsewhere.
+For a labelled loop the product $U$ has $\chi=U^3\in\{-1,+1\}$. The
+corrected sign is $\theta=\chi(-1)^L$, where $L$ is the sum of all pair
+windings. It equals $\chi$ when all pair windings vanish.
+
+\noindent The two calculations below use the same topological
+criterion. For the upper bound we give explicit loops. The lower
+bound is a finite exclusion argument. It uses that the windings
+and the sign \emph{together} distinguish all integral homology
+classes, a stronger fact than the existence of the eight-slide loop.
+
+\setcounter{theorem}{6}
+\section{When the starting board is prescribed}\label{based}
+For a set $S$ of three vacancies, let $\ell(S)$ be the least number of
+unit slides in a labelled loop representing a nonzero integral class
+killed by the centre map. Renaming does not change the minimum.
+A \emph{cross} consists of an interior site $b$ and its four neighbours.
+By Proposition 6 of the paper, a board admits an eight-slide representative
+exactly when its three holes lie in one cross. Write $d(S)$ for the
+fewest slides to such a board, without prescribing the final labels.
+\begin{theorem}\label{profile}
+Put $h(S)=\min_{b\in\{5,6,9,10\}}\sum_{x\in S}(\|x-b\|_1-1)_+$,
+using grid coordinates and $t_+=\max(t,0)$. Then $d(S)=h(S)$ except when $S$ consists
+of a corner and both its neighbours, in which case $d(S)=2$.
+Moreover
+\[
+           \ell(S)=8+2d(S)-2\,\mathbf 1_{\mathcal E}(S).
+\]
+The sixteen exceptions $\mathcal E$ are the images of $\{0,1,3\}$
+and $\{0,3,5\}$ under the symmetries of the board. Each has $d=3$.
+At every start a minimizing loop can be chosen whose centre path
+contracts by straight interpolation to its initial point configuration.
+For these choices every square stays within one unit of its start in
+maximum norm, and every pair of points stays at least $1/3$ apart in
+that norm throughout the contraction.
+\end{theorem}
+
+\img{distances}{.98}
+
+\begin{table}[!htb]\centering
+\caption{Shortest lengths and numbers of starts. An orbit identifies
+vacancy triples under the eight symmetries of the board.}\label{tab:starts}
+\smallskip
+
+\begin{tabular}{lrrrrrr}
+\toprule
+Minimum $\ell$ & 8 & 10 & 12 & 14 & 16 & 18\\
+Vacancy triples & 40 & 144 & 216 & 116 & 40 & 4\\
+Orbits under the square group & 6 & 19 & 29 & 16 & 6 & 1\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+The exception in the formula for $d$ and the exceptions in the
+formula for $\ell$ are different. For example $\{0,1,4\}$ has
+$h=1$ and $d=2$, so the answer is $12$. The triple $\{0,3,5\}$
+has $h=d=3$, yet its answer is also $12$. See
+Figure~\ref{fig:distances} and Table~\ref{tab:starts}.
+
+\section{Moving the vacancies to a cross}
+Fix a centre $b$. For a single vacancy the distance to the cross
+is $(\|x-b\|_1-1)_+$. Thus $h$ is the best cost one gets by
+ignoring competition for the destination sites.
+
+No slide decreases the sum for a fixed $b$ by more than one.
+To realize this bound, choose a minimizing $b$, preferring a vacant
+one in a tie. Each vacancy can choose a nearest cross site. The
+centre chooses itself. Every other vacancy may choose the arm in
+any direction in which a shortest path from $b$ starts.
+
+If the holes admit distinct choices, draw directed shortest paths to them.
+The resulting integral flow has divergence equal to the indicator
+of the current holes minus that of the target holes. Until these sets
+agree we can move a hole along an arc leaving the set of holes and
+subtract that arc.
+
+Indeed the sum of the divergences over the current vacancy
+set $V$, for a chosen target set $B$, equals $|V\setminus B|$.
+The target of the outgoing arc is occupied. Sliding its tile
+backwards along the arc updates the vacancy set and the divergence
+at exactly those two sites. We use at most the initial total flow
+of $h(S)$ arcs, and the lower bound gives equality.
+
+\subsection*{Failure of distinct nearest choices}
+
+For distinct nearest choices to fail, two holes must need the same
+single arm, or all three must have just two possible sites between
+them. This is the three-element marriage criterion. In the first case
+the holes are one and two steps along the same ray. Moving $b$ one
+step along it saves one from the pair and costs at most one on the
+third hole. The new centre is vacant. If the old centre was vacant
+the cost strictly improves, so either conclusion contradicts our choice.
+
+In the second case we can now assume there is no such pair. The
+two arms must be adjacent. If they were opposite, every hole
+would have a single choice, and two would coincide in their choice.
+Thus the holes lie in a closed quadrant, excluding $b$. Suppose one of the arms points towards another interior
+site. Move $b$ to that site. At most one hole is on the other axis.
+Each of the other holes saves one unless it is at the new centre.
+The cost strictly improves or we get a tie with a vacant centre.
+This leaves only the quadrant pointing to the nearest corner. Its
+three sites are precisely that corner and its neighbours. A single
+slide cannot suffice, since the only minimizing centre would require
+moving the corner hole, whose two neighbours are themselves holes. For $\{0,1,4\}$ use
+$5\to1,\ 1\to0$. This proves the formula for $d$.
+
+\section{A shorter loop than the journey to a cross and back}
+An approach to a cross, the eight-slide loop there and the reverse
+approach give $\ell\le 8+2d$. The approach changes the basepoint
+and cancels in homology. For the holes $\{0,3,5\}$ there is a
+shorter route, shown in Figure~\ref{fig:fork}. It is the word $f$
+\[
+\begin{aligned}
+  &1\to5,\quad 2\to1,\quad 6\to2,\quad 2\to3,\quad 1\to2,\quad 5\to1,\\
+  &1\to0,\quad 2\to1,\quad 3\to2,\quad 2\to6,\quad 1\to2,\quad 0\to1 .
+\end{aligned}
+\]
+\img{fork}{.99}
+
+After the very first slide the holes are $\{0,1,3\}$. Shifting the
+start by one and applying board symmetries therefore gives the entire
+exceptional family. The three moving labels return. In the basis of
+Section 2 of the paper, direct multiplication gives
+\[
+              U(f)=\tfrac12(1+e_0e_3+e_0e_5+e_3e_5),\qquad U(f)^3=-1 .
+\]
+The tile initially at $1$ stays weakly to the left of both other
+moving tiles. For the pair at $2,6$ use row order. For sites $4,7$ use column order, and for all lower rows use row order.
+Thus the interpolation of Proposition 3 works and
+$\theta(f)=-1$. The nonzero kernel condition persists under cyclic shifts and
+board symmetries by change of base point and naturality.
+
+\section{A finite lower bound by comparing paths}
+Here we give an independently reproducible calculation for the lower
+bound in Theorem~\ref{profile}. It uses the kernel computation in the main paper.
+
+Start at one board, with each tile named by its initial site. Let $m$
+be the claimed minimum and set $r=m/2-1$. Every shorter closed walk
+has length at most $2r$ by parity. Cut it halfway, reading its last
+half backwards. Both paths from the start have length at most $r$.
+If all pair windings vanish, these paths have the same labelled
+endpoint and the same vector of integer ray counts. We use the
+half-open ray rule of Appendix D of the paper. Add the change of
+$[y_i>y_j]$ on a step if $x_i>x_j$ before the step, and zero otherwise.
+
+Run a breadth-first search of radius $r$ on the states consisting of
+these two pieces of data. Store one path $P_x$ to each state $x$,
+beginning with the empty path. Check
+\[
+                    \chi(P_x e P_y^{-1})=+1
+\]
+for every lifted edge $e:x\to y$ out of a state at distance less than
+$r$. For a discovery edge the equality is automatic. The test loop
+is pure. The sign is multiplicative, so induction on length shows
+that \emph{every} path $P$ of length at most $r$ to $y$ has
+$\chi(PP_y^{-1})=+1$. Indeed for $P=P'e$ the loop is the product
+of $P'P_x^{-1}$ and the tested loop, up to backtracking. The two
+halves above therefore give sign $+1$. By Theorem 1 and
+Proposition 3, this excludes a nonzero kernel class.
+
+\subsection*{Two checks of the radius bound}
+In \fid{proofs/based.py}, the upper paths are constructed from the forty
+cross starts by a search on triples of holes and the sixteen
+replacements above. All 560 words are tested directly. Board symmetries
+reduce the lower calculation to 77 starts. With disjoint slides commuted
+past each other to cancel backtracks, only $2\,704$ sign tests remain
+from $658\,668$ transitions on $242\,766$ states. The program computes
+the entire Clifford cube by integer arithmetic.
+
+A second check, \fid{proofs/radius.py}, uses all 560 starts and retains
+only the parity of the sum of pair crossings, with a vertical ray.
+This coarser state still suffices because zero winding implies even
+parity. Equality of the lists of incident slides at every site gives
+equal paths up to commuting disjoint slides. Indeed the first slide
+can be moved past all earlier slides in the other list since they
+touch neither endpoint, and one continues by induction. The remaining
+$15\,646$ comparisons use the dual Clifford calculation over $\F_3$.
+Both yield Table~\ref{tab:starts}. Table~\ref{tab:checks} gives the size of each calculation.
+
+\begin{table}[!htb]\centering
+\caption{Two ways to exclude shorter paths. The first keeps every
+crossing count. The second keeps just one parity bit in addition
+to the endpoint.}\label{tab:checks}
+\smallskip
+
+\begin{tabular}{lrr}
+\toprule
+Lifted state search & Integer counts & Total parity\\
+\midrule
+Initial boards tested & 77 & 560\\
+Distinct states over the starts & 242\,766 & 1\,630\,436\\
+Directed transitions & 658\,668 & 4\,405\,680\\
+Remaining cube tests & 2\,704 & 15\,646\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\section{How the formal lower bound differs}
+The Lean verification reduces the 560 inequalities to nine.
+Write $m(S)$ for the proposed length. If $p$ takes the vacancies
+from $S$ to $R$, any loop at $S$ can be approached from $R$ and
+retraced, so $\ell(R)\le\ell(S)+2|p|$. The label order reached
+at $R$ is immaterial. It thus suffices to reach a certified triple
+$R$, up to symmetry, with $m(R)\ge m(S)+2|p|$. The following targets
+cover all 560 starts, with paths in \fid{src/Ascent.lean}.
+\[
+\begin{array}{c|l}
+ m(R)&R\ \text{in site notation}\\ \hline
+ 12& (0,1,2), (0,1,3), (0,1,4), (0,2,5), (0,2,6)\\
+ 16& (0,1,15), (0,5,15), (0,6,15)\\
+ 18& (0,3,12)
+\end{array}
+\]
+
+At a target suppose a shorter counterexample exists and choose
+one of least length $2k$. Here $k\ge5$ since none of the nine starts
+admits a length-eight obstruction. Cut as before. Replace each half
+by a shortest path to its labelled endpoint with the same relative
+singular one-chain modulo boundaries, breaking ties in lexicographic
+order. A shorter replacement contradicts minimality, so the halves
+still have length $k$. Neither can contain a backtrack or an inversion
+of the lexicographic order exposed by commuting disjoint slides.
+
+If both halves can expose the same last slide, cancel it and its
+inverse. Again this contradicts minimality. Otherwise compare the
+two paths explicitly. The nine searches need only $741$ comparisons.
+Of these, $400$ have a nonzero pair winding, $281$ shorten cyclically
+to fewer than eight slides, and $60$ reduce to seven loops up to
+reflection, rotation, reversal and choice of initial time. Those seven
+have positive cubic sign. This rules out the supposed counterexample.
+
+The endpoint table is used only as a hint. Each entry suggests a last
+slide or a list of paths. The proof checks exposure of the suggested
+slide or membership in the list for every normalized path. Equal
+endpoints select the same entry. Collisions therefore cannot discard
+a comparison. All tests are reduced by the Lean kernel.
+
+\section{A shortest representative with a straight contraction}
+The solver in \fid{src/SolverTable.lean} chooses an approach and a
+specific circuit for each triple. Its coordinate bounds handle
+stationary tiles, leaving explicit tests for pairs of moving tiles.
+Orders on one axis
+may reverse, but each pair has a strict initial order on at least
+one axis that persists weakly at every vertex. Linear motion on
+each edge preserves these inequalities. Proposition 3's
+interpolation now gives the claimed based contraction.
+
+\subsection*{Two estimates on the same straight contraction}
+Let $a_i$ be the initial centre of label $i$, and let $x_i$ be its
+centre at an arbitrary time of the loop. Suppose that
+$\|x_i-a_i\|_\infty\le R$ for every label and time. For
+$z_i(s)=(1-s)x_i+s a_i$ and $i\ne j$ we claim
+\[
+      \|z_i(s)-z_j(s)\|_\infty
+          \ \ge\ \max\{s,1-2sR\}\ \ge\ \frac{1}{1+2R}.
+\]
+The coordinate with weakly preserved order has an initial gap of
+at least one, since the initial centres are on the grid. Its gap at
+parameter $s$ is at least $s$. On the other hand, each centre has
+moved by at most $sR$ from its current position, and the two current
+positions are at least one unit apart. This gives the second bound
+$1-2sR$, possibly on a different axis. The increasing and decreasing
+bounds meet at $s=1/(1+2R)$.
+
+For the chosen words $R=1$, as one checks at the vertices and
+therefore on the linear segments. We obtain separation at least
+$1/3$ throughout the homotopy. Equality occurs for this solver.
+With holes $\{0,2,5\}$, after four slides, the difference for labels
+$6,1$ has changed from $(1,1)$ to $(-1,0)$. Take $s=1/3$.
+This proves Theorem~\ref{profile}.\hfill$\square$
+
+This equality concerns the particular solver used here. Maximizing
+the separation over choices of loops or over choices of contractions
+is a different question.
+
+\section*{Independent reading of the statements}
+In \fid{questions/PrescribedStart.lean}, \fid{Run} describes a sequence
+of unit slides by a relation on lists of sites. Its equivalence with
+the executable rule is \fid{run\_iff}. The statements
+\fid{every\_start}, \fid{to\_eight} and \fid{worst\_triples} express
+the minimum, the distance to an eight-slide start and the four worst
+triples, respectively. The distance correction uses four triples,
+whereas the saving uses sixteen. The last display is formalized in
+\fid{questions/StraightGap.lean}. Its \fid{shortest\_and\_clear}
+combines minimality and the quantitative bound for one word.
+
+\smallskip\noindent \textit{Disclosure.} OpenAI GPT-6.3 Astra was the main AI contributor. Google Gemini Neon and Grok 4.7 (SpaceXSI, formerly xAI) assisted with review and auditing.
+\begin{thebibliography}{1}\small
+\bibitem{main} H. Nakashima. \emph{Integral first homology of twelve and
+thirteen labelled squares in a four by four box}. Paper A1, revision 1.5 (2026).
+\end{thebibliography}
+\end{document}

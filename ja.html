@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="ja"><head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正方形を中心点に置き換えると、何が消えるか · Hikaru Nakashima</title><style>
+:root{--ink:#142b3a;--ink2:#385060;--accent:#00665b;--hair:#c4cfce;--paper:#fffefa;--tint:#ecf3ef}
+*{box-sizing:border-box}html{scroll-padding-top:20px}body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 Georgia,'Yu Mincho',serif}
+main,header,footer{width:min(1070px,91%);margin:auto}
+header,nav,.kicker,footer,aside,.key,.files,.filters,.intro-links,.label,.figures,figcaption,#times,input,button,.links,.searchline,.tag,#note{font:15px/1.6 system-ui,'Yu Gothic',sans-serif}
+a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:hover{text-decoration-thickness:2px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #c4591b;outline-offset:3px}
+header{border-top:4px solid var(--ink);padding:21px 0;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--hair)}
+header b{letter-spacing:.02em}nav,.intro-links,.links,footer,.filters{display:flex;gap:7px 22px;flex-wrap:wrap;align-items:center}
+h1,h2,h3{line-height:1.16;font-weight:normal;margin:0 0 .45em}h1{font-size:clamp(40px,5.4vw,68px);letter-spacing:-.038em;text-wrap:balance}h2{font-size:clamp(28px,3vw,39px)}
+h3{font-size:24px}p{margin:.55em 0 1em}h3 a{color:var(--ink);text-decoration:none}h3 a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(290px,1fr);align-items:center;gap:5.3%;margin:50px 0 39px}
+.kicker,.label{color:var(--accent);font-weight:650;letter-spacing:.07em;font-size:13px;margin:0 0 14px}
+.by{color:var(--ink2);font-size:17px}.abstract{max-width:61ch;font-size:20px}.primary{color:white;background:var(--ink);text-decoration:none;padding:10px 18px;border-radius:3px;font-weight:600}.primary:hover{background:var(--accent)}
+aside{border-top:2px solid var(--accent);padding:18px 0 10px;border-bottom:1px solid var(--hair)}
+aside p{margin:11px 0 2px;color:var(--ink2)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 3px;border-bottom:1px solid var(--hair)}
+th{font-size:13px;color:var(--ink2)}td{font:18px Georgia,serif}td:first-child{font-family:system-ui;font-weight:600}
+.proof{background:var(--tint);padding:25px 29px 27px}
+.proof h2{font-size:27px}.proof ol{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0;margin:13px 0 0;list-style:none}
+.proof li{min-width:0;border-top:1px solid #b3c9c1;padding-top:8px}.proof a{font:15px/1.6 system-ui,sans-serif}.proof small{display:block;color:var(--ink2);font-size:13px}
+code{font-size:13px;overflow-wrap:anywhere}.proof code{display:block;color:var(--accent);margin-top:4px}
+section.major{margin:44px 0;border-top:1px solid var(--ink);padding-top:26px}
+.tours{display:grid;grid-template-columns:1fr 1fr;gap:0 37px;margin:20px 0}
+.tours a{display:flex;gap:12px;text-decoration:none;border-bottom:1px solid var(--hair);padding:9px 0;font-size:17px}
+.tours a:hover span{text-decoration:underline}.tours b{width:30px;font:600 14px/1.9 system-ui;color:var(--ink2);flex:none}
+.searchline{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.filters{gap:6px;margin:16px 0}input,button{border:1px solid #95aca8;color:var(--ink);background:white;border-radius:3px;padding:6px 13px}input{max-width:100%}button{min-width:40px;cursor:pointer}button[aria-pressed=true],button[aria-current=step]{color:#fff;background:var(--accent)}
+.group{margin-top:29px}.group h2{font-size:22px;color:var(--ink2);font-style:italic;border-bottom:1px solid var(--ink2);padding-bottom:12px}
+.record{display:grid;grid-template-columns:128px minmax(0,1fr) 104px;gap:16px;border-bottom:1px solid var(--hair);padding:19px 0}
+.record p{font-size:16.5px;line-height:1.48;color:var(--ink2);margin:0}.key span,.key small,.folio{display:block}.key span{font-weight:700}.key small{font-size:12.5px;color:var(--ink2)}
+.folio{font-size:13px;margin-top:5px}.files{align-self:start;text-align:right}.figures{columns:2;column-gap:50px;padding-left:20px}.figures li{break-inside:avoid;padding:5px 0}.figures small{color:var(--ink2)}
+figure{margin:28px 0;padding:18px 0;border-top:1px solid var(--hair)}.example{display:flex;align-items:center;gap:28px}svg{width:min(218px,53%)}#times{display:flex;flex-wrap:wrap;gap:5px;list-style:none;padding:0}#note{color:var(--ink2)}#move{white-space:pre-line}
+footer{padding:22px 0 48px;border-top:1px solid var(--hair)}[hidden]{display:none!important}
+:lang(ja) h1{font-size:clamp(35px,4.1vw,49px);line-height:1.35;letter-spacing:0}:lang(ja) h2,:lang(ja) h3{line-height:1.5}
+@media(max-width:820px){.hero{display:block;margin:32px 0}aside{margin-top:28px}.proof ol{grid-template-columns:1fr 1fr}.tours{grid-template-columns:1fr}.figures{columns:1}header{align-items:start;flex-wrap:wrap;gap:9px}nav{gap:7px 17px}.abstract{font-size:18px}}
+@media(max-width:560px){.record{grid-template-columns:minmax(0,1fr) auto;gap:8px}.record>div:nth-child(2){grid-column:1/-1;grid-row:2}.key{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.folio{margin:0}h3{font-size:21px}.proof{padding:20px 17px}.proof ol{grid-template-columns:1fr}.proof code{display:inline;margin-left:8px}.proof small{display:inline;margin-right:8px}.intro-links{gap:11px 18px}.example{gap:15px}.filters{gap:5px}button{padding:6px 9px}td{font-size:16px}.searchline label{width:100%}.searchline input{width:100%}}
+@media print{nav,.filters,.searchline,#times,footer{display:none}.hero{display:block}.record,aside{break-inside:avoid}a{color:#000}}
+.ex h2{text-wrap:balance}.ex #times{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;max-width:27rem;margin:1rem auto}.ex #times button{width:100%;padding:0;min-width:0;min-height:42px}.ex #note{margin:0;color:#385762}.ex figcaption{border-top:1px solid var(--hair);padding-top:12px}.ex .step-text{flex:1 1 300px}figcaption{display:block;margin-top:12px;color:#425862;max-width:66ch}.example #board{flex:0 0 auto}.step-text{flex:1;min-width:0}.step-text .caption{display:block}
+@media(max-width:560px){.ex .example{display:grid;grid-template-columns:1fr;gap:14px;justify-items:center}.ex .example #board{width:min(100%,268px);height:auto}.step-text{width:100%;text-align:center}.ex #times{justify-content:center}.step-text .caption{max-width:none}#times button{min-width:0;min-height:42px}}
+</style></head><body>
+<header id="top"><b>正方形と配置空間</b><nav><a href="#proof">証明</a><a href="#papers">論文</a><a href="#appendix">付録</a><a href="index.html">English</a></nav></header>
+<main>
+<section class="hero"><div><p class="kicker">第一報 1.5　／　整数係数の一次ホモロジー</p>
+<h1>正方形を中心点に置き換えると、何が消えるか</h1><p class="by">Hikaru Nakashima · 2026年12月31日</p>
+<p class="abstract">一辺4の閉じた箱で、番号付きの開単位正方形を動かします。各辺は箱の辺と平行に保ち、境界での接触は許します。平面全体の相異なる順序付き点の配置と比べると、12枚では中心の巻き数から整数係数の一次ホモロジー類が決まります。13枚では全ての巻き数がゼロでも消えない8手の閉路があります。</p><div class="intro-links"><a href="papers/A1/squares.pdf" class="primary">第一報 PDF</a><a href="answers/hard-squares-answer-ja.pdf">答えだけ・1ページ</a><a href="first-report/src/CentreTheorem.lean">Lean 主定理</a></div></div>
+<aside><p class="label">定理1　整数係数の一次ホモロジー上の写像</p>
+<table><thead><tr><th>枚数</th><th>正方形</th><th>中心点</th><th>核</th></tr></thead>
+<tbody><tr><td>12</td><td>ℤ<sup>66</sup></td><td>ℤ<sup>66</sup></td><td>0</td></tr><tr><td>13</td><td>ℤ<sup>78</sup> ⊕ ℤ/2</td><td>ℤ<sup>78</sup></td><td>ℤ/2</td></tr></tbody></table>
+<p>中心を取る写像が整数係数の一次ホモロジーに誘導する準同型は、両方とも全射です。12枚では同型です。13枚では核に位数2の非零元が一つあります。有理数係数では両方とも同型です。</p></aside></section>
+<section id="proof" class="proof"><h2>原問からLeanの主定理まで</h2>
+<div class="links"><a href="https://websites.umich.edu/jchw/SummerSchool2026/SummerSchoolSlides/SummerSchoolSlides-Wawrykow.pdf#page=60">原問・スライド60</a><a href="first-report/questions/question-ja.pdf">定義と証明の対照表 PDF</a><a href="papers/A1b/fixed.pdf">補足・全560盤面 PDF</a><a href="answers/coefficients/coefficient-note.pdf">係数による違い PDF</a></div>
+<ol><li><small>01</small><a href="first-report/questions/OpenSquares.lean">原問と開正方形<code>OpenSquares.lean</code></a></li><li><small>02</small><a href="first-report/questions/Touching.lean">接触条件の同値性<code>Touching.lean</code></a></li><li><small>03</small><a href="first-report/questions/GeometricAnswers.lean">係数ごとの答え<code>GeometricAnswers.lean</code></a></li><li><small>04</small><a href="first-report/src/CentreTheorem.lean">中心写像の主定理<code>CentreTheorem.lean</code></a></li></ol></section>
+<section class="major"><h2>テーマごとに読む</h2>
+<div class="tours"><a href="papers/A1/squares.pdf"><b>A1</b><span>12枚と13枚の一次ホモロジー</span></a><a href="papers/A2/sharp.pdf"><b>A2</b><span>縮小したときの限界</span></a><a href="papers/F5/threshold.pdf"><b>F5</b><span>高次元での共線条件</span></a><a href="papers/F4/sharp.pdf"><b>F4</b><span>空き数の十分条件と外部前提</span></a><a href="papers/B4/five-vacancies.pdf"><b>B4</b><span>空き5マスの長方形</span></a><a href="papers/G1/walls.pdf"><b>G1</b><span>球と最初の共線条件</span></a><a href="papers/C4/pivots.pdf"><b>C4</b><span>12枚の整数階数</span></a></div>
+<p>途中の評価と最終的な結果をあわせて収録しています。12枚の階数はC4、対称性はC5をご覧ください。F4の証明案は、GKWの定理1.3と1.5の整数係数版を前提にします。</p></section>
+<section id="papers" class="major"><h2>論文と補足</h2><div class="links"><a href="hard-squares-collected-papers-2026-v15.pdf">全48編・合本 PDF</a><a href="CONTENTS.md">個別目次</a><a href="SCOPE.md">形式化の範囲</a></div>
+<div class="searchline"><p id="count" aria-live="polite"></p><label>論文を検索 <input id="query" type="search"></label></div>
+<div class="filters" id="filters"><button type="button" data-group="*">全て</button><button type="button" data-group="A">A</button><button type="button" data-group="B">B</button><button type="button" data-group="C">C</button><button type="button" data-group="D">D</button><button type="button" data-group="E">E</button><button type="button" data-group="F">F</button><button type="button" data-group="G">G</button><button type="button" id="clear">解除</button></div>
+<section class="group" id="part-A"><h2>A · 第一報と最短手順</h2><article id="A1" class="record first" data-group="A" data-key="A1" data-text="Integral first homology of twelve and thirteen labelled squares in a four by four box Integral first homology of twelve and thirteen squares 12枚と13枚で消えるもの 正方形を中心点に置き換えると、12枚の一次ホモロジーは保たれます。13枚で消えるのは、二度足すとゼロになる一つの成分です。 Does recording every pair winding detect all of first homology? It does for twelve labelled tiles. A single class of order two escapes at thirteen.">
+<div class="key"><span>A1</span><small>第一報 1.5</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=9" aria-label="12枚と13枚で消えるもの · 全体版 9">pp. 9–39</a></div>
+<div><h3><a href="papers/A1/squares.pdf">12枚と13枚で消えるもの</a></h3><p>正方形を中心点に置き換えると、12枚の一次ホモロジーは保たれます。13枚で消えるのは、二度足すとゼロになる一つの成分です。</p></div>
+<div class="files"><a class="paper" href="papers/A1/squares.pdf" aria-label="12枚と13枚で消えるもの · PDF">31頁 PDF</a></div>
+</article>
+<article id="A1b" class="record first" data-group="A" data-key="A1b" data-text="Shortest kernel loops from all 560 starting boards Shortest kernel loops from all 560 starting boards 空き3マスからの最短手数 13枚の駒を置いた盤面で、空き3マスの選び方は560通り。空き配置ごとの最短手数は8〜18手で、16通りでは十字形への往復より2手短くできます。 All 560 sets of three vacant sites have shortest witnesses of length 8 to 18. A distance formula also explains why sixteen starting boards can save two moves.">
+<div class="key"><span>A1b</span><small>第一報の補足</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=40" aria-label="空き3マスからの最短手数 · 全体版 40">pp. 40–45</a></div>
+<div><h3><a href="papers/A1b/fixed.pdf">空き3マスからの最短手数</a></h3><p>13枚の駒を置いた盤面で、空き3マスの選び方は560通り。空き配置ごとの最短手数は8〜18手で、16通りでは十字形への往復より2手短くできます。</p></div>
+<div class="files"><a class="paper" href="papers/A1b/fixed.pdf" aria-label="空き3マスからの最短手数 · PDF">6頁 PDF</a></div>
+</article>
+<article id="A2" class="record" data-group="A" data-key="A2" data-text="How far must thirteen labelled squares shrink? How far must thirteen labelled squares shrink? どこまで小さくすればほどけるか 直線で戻す場合と、自由に動かす場合を比較。中心の範囲を保つと一辺3/4、箱全体を使うと4/5まで保てます。 In a contraction the centre region matters. Retaining the original region gives a sharp side length of 3/4. In the full box the answer is 4/5.">
+<div class="key"><span>A2</span><small>最短手順と幾何</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=46" aria-label="どこまで小さくすればほどけるか · 全体版 46">pp. 46–54</a></div>
+<div><h3><a href="papers/A2/sharp.pdf">どこまで小さくすればほどけるか</a></h3><p>直線で戻す場合と、自由に動かす場合を比較。中心の範囲を保つと一辺3/4、箱全体を使うと4/5まで保てます。</p></div>
+<div class="files"><a class="paper" href="papers/A2/sharp.pdf" aria-label="どこまで小さくすればほどけるか · PDF">9頁 PDF</a></div>
+</article>
+<article id="A3" class="record" data-group="A" data-key="A3" data-text="Twelve patterns for 13,351,184 shortest motions Twelve patterns for 13,351,184 shortest motions 1,335万通りの最短手順を12型に分類 初期配置ごとの最短手順は計13,351,184通り。46,848通りは直線で戻すと途中で中心が重なります。 The 13,351,184 shortest words fall into twelve types under the stated moves on words. Straight interpolation forces a collision of centres for 46,848 of them.">
+<div class="key"><span>A3</span><small>最短手順と幾何</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=55" aria-label="1,335万通りの最短手順を12型に分類 · 全体版 55">pp. 55–71</a></div>
+<div><h3><a href="papers/A3/twelve-patterns.pdf">1,335万通りの最短手順を12型に分類</a></h3><p>初期配置ごとの最短手順は計13,351,184通り。46,848通りは直線で戻すと途中で中心が重なります。</p></div>
+<div class="files"><a class="paper" href="papers/A3/twelve-patterns.pdf" aria-label="1,335万通りの最短手順を12型に分類 · PDF">17頁 PDF</a></div>
+</article></section><section class="group" id="part-B"><h2>B · 長方形と組みひも</h2><article id="B1" class="record" data-group="B" data-key="B1" data-text="Four vacancies for square-section braid groups Four vacancies for square-section braid groups 空き4マスと組みひも群 辺が3以上の長方形で通常の組みひも群が現れる空き数を調べます。3×3盤では空きが6マス必要です。 Four vacancies recover the ordinary braid group when both dimensions are at least three, with one exception. The three-by-three square needs six vacancies.">
+<div class="key"><span>B1</span><small>基本群</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=72" aria-label="空き4マスと組みひも群 · 全体版 72">pp. 72–85</a></div>
+<div><h3><a href="papers/B1/four-vacancies.pdf">空き4マスと組みひも群</a></h3><p>辺が3以上の長方形で通常の組みひも群が現れる空き数を調べます。3×3盤では空きが6マス必要です。</p></div>
+<div class="files"><a class="paper" href="papers/B1/four-vacancies.pdf" aria-label="空き4マスと組みひも群 · PDF">14頁 PDF</a></div>
+</article>
+<article id="B2" class="record" data-group="B" data-key="B2" data-text="Three vacancies, a double cover and a torus knot Three vacancies, a double cover and a torus knot 空き3マスと二重被覆 番号を持つ駒の一次ホモロジーに現れる符号を解析します。3×3盤の例外をトーラス結び目に結び付けます。 A sign records exchanges with three vacancies. The exceptional three-by-three case is related to a torus knot.">
+<div class="key"><span>B2</span><small>一次</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=86" aria-label="空き3マスと二重被覆 · 全体版 86">pp. 86–98</a></div>
+<div><h3><a href="papers/B2/three-vacancies.pdf">空き3マスと二重被覆</a></h3><p>番号を持つ駒の一次ホモロジーに現れる符号を解析します。3×3盤の例外をトーラス結び目に結び付けます。</p></div>
+<div class="files"><a class="paper" href="papers/B2/three-vacancies.pdf" aria-label="空き3マスと二重被覆 · PDF">13頁 PDF</a></div>
+</article>
+<article id="B3" class="record" data-group="B" data-key="B3" data-text="Hard squares in two rows Hard squares in two rows 2行の盤と幅の境界 番号を外したときの高次ホモトピーの消滅と、基本群の表示の違いを分類。空き3マスでは幅5が両条件を分けます。 Forget the labels. A classification of the two-row spaces separates a question about higher homotopy from a question about the fundamental group.">
+<div class="key"><span>B3</span><small>幅2</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=99" aria-label="2行の盤と幅の境界 · 全体版 99">pp. 99–133</a></div>
+<div><h3><a href="papers/B3/two-rows.pdf">2行の盤と幅の境界</a></h3><p>番号を外したときの高次ホモトピーの消滅と、基本群の表示の違いを分類。空き3マスでは幅5が両条件を分けます。</p></div>
+<div class="files"><a class="paper" href="papers/B3/two-rows.pdf" aria-label="2行の盤と幅の境界 · PDF">35頁 PDF</a></div>
+</article>
+<article id="B4" class="record" data-group="B" data-key="B4" data-text="Five vacancies for second homology Five vacancies for second homology 空き5マスと番号なしの二次 両辺が5以上の盤で、番号を区別しない二次ホモロジーと点への写像を密度ごとに調べます。 For boards with both sides at least five, compare the second homology of unlabelled tiles with that of unlabelled points, as the number of vacant sites varies.">
+<div class="key"><span>B4</span><small>幅5以上</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=134" aria-label="空き5マスと番号なしの二次 · 全体版 134">pp. 134–160</a></div>
+<div><h3><a href="papers/B4/five-vacancies.pdf">空き5マスと番号なしの二次</a></h3><p>両辺が5以上の盤で、番号を区別しない二次ホモロジーと点への写像を密度ごとに調べます。</p></div>
+<div class="files"><a class="paper" href="papers/B4/five-vacancies.pdf" aria-label="空き5マスと番号なしの二次 · PDF">27頁 PDF</a></div>
+</article>
+<article id="B5" class="record" data-group="B" data-key="B5" data-text="The narrow-board completion The narrow-board completion 幅3・4を含む全長方形の二次 幅の狭い場合を補い、全長方形の番号なしの二次ホモロジーを求めます。4×4盤の12枚と13枚も含みます。 Adding widths three and four completes the computation for unlabelled squares in rectangles. It includes twelve and thirteen tiles in the four-by-four box.">
+<div class="key"><span>B5</span><small>番号なし</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=161" aria-label="幅3・4を含む全長方形の二次 · 全体版 161">pp. 161–183</a></div>
+<div><h3><a href="papers/B5/narrow.pdf">幅3・4を含む全長方形の二次</a></h3><p>幅の狭い場合を補い、全長方形の番号なしの二次ホモロジーを求めます。4×4盤の12枚と13枚も含みます。</p></div>
+<div class="files"><a class="paper" href="papers/B5/narrow.pdf" aria-label="幅3・4を含む全長方形の二次 · PDF">23頁 PDF</a></div>
+</article></section><section class="group" id="part-C"><h2>C · 高次ホモロジーと対称性</h2><article id="C1" class="record" data-group="C" data-key="C1" data-text="Higher homology for twelve and thirteen labelled squares Higher homology for twelve and thirteen labelled squares 12枚と13枚の高次ホモロジー 13枚は全次数の整数群、12枚は最高次数と中間の階数差が対象です。12枚の中間値には後続の確定表があります。 For thirteen tiles we obtain integral homology in every degree. For twelve we get the top group and the difference of the middle ranks. See C4 for the individual ranks.">
+<div class="key"><span>C1</span><small>12枚の階数は更新済み</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=184" aria-label="12枚と13枚の高次ホモロジー · 全体版 184">pp. 184–206</a></div>
+<div><h3><a href="papers/C1/labelled.pdf">12枚と13枚の高次ホモロジー</a></h3><p>13枚は全次数の整数群、12枚は最高次数と中間の階数差が対象です。12枚の中間値には後続の確定表があります。</p></div>
+<div class="files"><a class="paper" href="papers/C1/labelled.pdf" aria-label="12枚と13枚の高次ホモロジー · PDF">23頁 PDF</a></div>
+</article>
+<article id="C2" class="record" data-group="C" data-key="C2" data-text="Reflections and the second homology of twelve squares Reflections and the second homology of twelve squares 鏡映を使った最初の26型 12枚で、77型の一部を別の方法で計算した記録。現時点の全表は「77型すべての階数」へ。 Reflections give a separate calculation for 26 of the 77 label types at twelve tiles. See C4 for the full table.">
+<div class="key"><span>C2</span><small>途中の計算</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=207" aria-label="鏡映を使った最初の26型 · 全体版 207">pp. 207–214</a></div>
+<div><h3><a href="papers/C2/sectors.pdf">鏡映を使った最初の26型</a></h3><p>12枚で、77型の一部を別の方法で計算した記録。現時点の全表は「77型すべての階数」へ。</p></div>
+<div class="files"><a class="paper" href="papers/C2/sectors.pdf" aria-label="鏡映を使った最初の26型 · PDF">8頁 PDF</a></div>
+</article>
+<article id="C3" class="record" data-group="C" data-key="C3" data-text="Labels and reflections on the four-by-four board Labels and reflections on the four-by-four board 二つの鏡映と13枚の全101型 13枚の全101型を二つの鏡映で分けます。12枚では59型を直接計算。C4はこの59型を使い、長方形2型も含む残り18型を計算します。 Two reflections separate all 101 label types at thirteen tiles. At twelve, C4 uses the 59 types computed directly here and evaluates the other 18, including the two rectangles.">
+<div class="key"><span>C3</span><small>12枚は途中の計算</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=215" aria-label="二つの鏡映と13枚の全101型 · 全体版 215">pp. 215–238</a></div>
+<div><h3><a href="papers/C3/slim.pdf">二つの鏡映と13枚の全101型</a></h3><p>13枚の全101型を二つの鏡映で分けます。12枚では59型を直接計算。C4はこの59型を使い、長方形2型も含む残り18型を計算します。</p></div>
+<div class="files"><a class="paper" href="papers/C3/slim.pdf" aria-label="二つの鏡映と13枚の全101型 · PDF">24頁 PDF</a></div>
+</article>
+<article id="C4" class="record" data-group="C" data-key="C4" data-text="Integer rank certificates for twelve hard squares Integer rank certificates for twelve hard squares 12枚の77型すべての階数 第2次が1,713,209,145、第3次が3,156,127,480。独立な整数関係と法13の階数を突き合わせます。 All 77 label types give ranks 1,713,209,145 and 3,156,127,480 in degrees two and three. Exact identities and ranks modulo 13 supply matching bounds.">
+<div class="key"><span>C4</span><small>12枚の最新値</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=239" aria-label="12枚の77型すべての階数 · 全体版 239">pp. 239–262</a></div>
+<div><h3><a href="papers/C4/pivots.pdf">12枚の77型すべての階数</a></h3><p>第2次が1,713,209,145、第3次が3,156,127,480。独立な整数関係と法13の階数を突き合わせます。</p></div>
+<div class="files"><a class="paper" href="papers/C4/pivots.pdf" aria-label="12枚の77型すべての階数 · PDF">24頁 PDF</a></div>
+</article>
+<article id="C5" class="record" data-group="C" data-key="C5" data-text="All eight board symmetries of twelve labelled squares All eight board symmetries of twelve labelled squares 盤面の8通りの対称操作 12枚の二次と三次を回転・反射まで分解します。二次では素数13のねじれがありません。固定点のある作用では鎖の余不変量について述べます。 For twelve squares the joint action determines the rational middle groups. The exclusion of 13-primary torsion in degree two extends to homology of the signed chain coinvariants.">
+<div class="key"><span>C5</span><small>対称性の最新値</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=263" aria-label="盤面の8通りの対称操作 · 全体版 263">pp. 263–285</a></div>
+<div><h3><a href="papers/C5/diagonals.pdf">盤面の8通りの対称操作</a></h3><p>12枚の二次と三次を回転・反射まで分解します。二次では素数13のねじれがありません。固定点のある作用では鎖の余不変量について述べます。</p></div>
+<div class="files"><a class="paper" href="papers/C5/diagonals.pdf" aria-label="盤面の8通りの対称操作 · PDF">23頁 PDF</a></div>
+</article>
+<article id="C6" class="record" data-group="C" data-key="C6" data-text="The exact bouquet deficit for twelve hard squares The exact bouquet deficit for twelve hard squares 取り出せる球面の最大数 中心写像と最上次セルの仮定のもとで、第2ベッチ数から6,062,420を引くと、2次元球面のブーケの最大個数1,707,146,725が得られます。 Assuming the centre-map and top-cell hypotheses, the largest bouquet retract has 1,707,146,725 two-spheres. The calculation subtracts 6,062,420 from the second Betti number.">
+<div class="key"><span>C6</span><small>77型の表と併読</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=286" aria-label="取り出せる球面の最大数 · 全体版 286">pp. 286–298</a></div>
+<div><h3><a href="papers/C6/deficit.pdf">取り出せる球面の最大数</a></h3><p>中心写像と最上次セルの仮定のもとで、第2ベッチ数から6,062,420を引くと、2次元球面のブーケの最大個数1,707,146,725が得られます。</p></div>
+<div class="files"><a class="paper" href="papers/C6/deficit.pdf" aria-label="取り出せる球面の最大数 · PDF">13頁 PDF</a></div>
+</article>
+<article id="C7" class="record" data-group="C" data-key="C7" data-text="Colours and signs for twelve and thirteen hard squares Colours and signs for twelve and thirteen hard squares 色と符号を指定した1,018通り 色ごとに番号を区別しない場合と、交換で符号が変わる場合を比べます。12枚の整数二次は一部に未確定のねじれが残ります。 For products of symmetric groups within colour classes, we compare 1,018 profiles of colours and signs. In degree two at twelve tiles some integral groups remain open.">
+<div class="key"><span>C7</span><small>色分け</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=299" aria-label="色と符号を指定した1,018通り · 全体版 299">pp. 299–326</a></div>
+<div><h3><a href="papers/C7/palette.pdf">色と符号を指定した1,018通り</a></h3><p>各色の対称群の直積に対して、符号の選び方が二次のねじれに与える効果を調べます。12枚の整数二次は一部未決です。</p></div>
+<div class="files"><a class="paper" href="papers/C7/palette.pdf" aria-label="色と符号を指定した1,018通り · PDF">28頁 PDF</a></div>
+</article>
+<article id="C8" class="record" data-group="C" data-key="C8" data-text="Torsion from relabelling thirteen hard squares Torsion from relabelling thirteen hard squares 番号の入れ替えで生じるねじれ 13枚の番号を置換群で同一視します。通常の整数係数での二次のねじれは位数3の成分だけで、最大50,400個です。 In degree two of the quotients by label permutations at thirteen, ordinary integral torsion has only cyclic summands of order three, at most 50,400 of them.">
+<div class="key"><span>C8</span><small>13枚</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=327" aria-label="番号の入れ替えで生じるねじれ · 全体版 327">pp. 327–355</a></div>
+<div><h3><a href="papers/C8/turns.pdf">番号の入れ替えで生じるねじれ</a></h3><p>13枚の番号を置換群で同一視します。通常の整数係数での二次のねじれは位数3の成分だけで、最大50,400個です。</p></div>
+<div class="files"><a class="paper" href="papers/C8/turns.pdf" aria-label="番号の入れ替えで生じるねじれ · PDF">29頁 PDF</a></div>
+</article></section><section class="group" id="part-D"><h2>D · 中心写像の像</h2><article id="D1" class="record" data-group="D" data-key="D1" data-text="Three vacancies and the integral second homology of plane points Three vacancies and integral second homology 空き3マスで点の二次をすべて実現 13枚の駒で点の二次の2,717方向を整数で実現。全射性と同型の違いが分かる例です。 For thirteen squares the comparison on second homology reaches all 2,717 independent point classes over the integers. Its kernel is a separate question.">
+<div class="key"><span>D1</span><small>二次</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=356" aria-label="空き3マスで点の二次をすべて実現 · 全体版 356">pp. 356–376</a></div>
+<div><h3><a href="papers/D1/three.pdf">空き3マスで点の二次をすべて実現</a></h3><p>13枚の駒で点の二次の2,717方向を整数で実現。全射性と同型の違いが分かる例です。</p></div>
+<div class="files"><a class="paper" href="papers/D1/three.pdf" aria-label="空き3マスで点の二次をすべて実現 · PDF">21頁 PDF</a></div>
+</article>
+<article id="D2" class="record" data-group="D" data-key="D2" data-text="Top-degree winding classes of twelve and thirteen hard squares Top-degree winding classes of twelve and thirteen squares 最高次数の回転の障害 13枚で独立な3組を回す類は8倍で最初に実現します。12枚で4組を独立に回す類には、実現する正の倍数がありません。 At thirteen, three independent pair rotations first occur at multiple eight. At twelve, no positive multiple of the corresponding four-pair class occurs.">
+<div class="key"><span>D2</span><small>最高次数</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=377" aria-label="最高次数の回転の障害 · 全体版 377">pp. 377–397</a></div>
+<div><h3><a href="papers/D2/top.pdf">最高次数の回転の障害</a></h3><p>13枚で独立な3組を回す類は8倍で最初に実現します。12枚で4組を独立に回す類には、実現する正の倍数がありません。</p></div>
+<div class="files"><a class="paper" href="papers/D2/top.pdf" aria-label="最高次数の回転の障害 · PDF">21頁 PDF</a></div>
+</article>
+<article id="D3" class="record" data-group="D" data-key="D3" data-text="Degree three on the four-by-four board Degree three on the four-by-four board 4枚から16枚までの三次の像 中心点の運動に残る方向を有理係数で数えます。11枚から12枚で星形の読み取りが消える理由も扱います。 Track the degree-three image from four tiles to sixteen. At twelve, three angles about a common label no longer contribute.">
+<div class="key"><span>D3</span><small>有理係数</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=398" aria-label="4枚から16枚までの三次の像 · 全体版 398">pp. 398–417</a></div>
+<div><h3><a href="papers/D3/shadow.pdf">4枚から16枚までの三次の像</a></h3><p>中心点の運動に残る方向を有理係数で数えます。11枚から12枚で星形の読み取りが消える理由も扱います。</p></div>
+<div class="files"><a class="paper" href="papers/D3/shadow.pdf" aria-label="4枚から16枚までの三次の像 · PDF">20頁 PDF</a></div>
+</article>
+<article id="D4" class="record" data-group="D" data-key="D4" data-text="The fourfold obstruction for twelve squares The fourfold obstruction for twelve squares 12枚で生じる4倍の障害 比較先に選んだ格子の中で、位数2のずれが2,376個、位数4が220個あります。区別するのは写像の像です。 In the saturation of the degree-three image at twelve, 2,376 cyclic factors of order two and 220 of order four remain after taking the quotient by the image.">
+<div class="key"><span>D4</span><small>整数係数</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=418" aria-label="12枚で生じる4倍の障害 · 全体版 418">pp. 418–448</a></div>
+<div><h3><a href="papers/D4/orbit.pdf">12枚で生じる4倍の障害</a></h3><p>比較先に選んだ格子の中で、位数2のずれが2,376個、位数4が220個あります。区別するのは写像の像です。</p></div>
+<div class="files"><a class="paper" href="papers/D4/orbit.pdf" aria-label="12枚で生じる4倍の障害 · PDF">31頁 PDF</a></div>
+</article>
+<article id="D5" class="record" data-group="D" data-key="D5" data-text="Disjoint triangles in an oriented matching lattice Disjoint triangles in an oriented matching lattice 三角形とペアの数え方 独立な辺と頂点を共有しない三角形が作る整数格子を解析。12枚で現れる220個を55と165に分けます。 Count contributions of disjoint edges and triangles in an oriented matching lattice. At twelve, two contributions of sizes 55 and 165 give the 220 factors in D4.">
+<div class="key"><span>D5</span><small>一般式</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=449" aria-label="三角形とペアの数え方 · 全体版 449">pp. 449–468</a></div>
+<div><h3><a href="papers/D5/triangles.pdf">三角形とペアの数え方</a></h3><p>独立な辺と頂点を共有しない三角形が作る整数格子を解析。12枚で現れる220個を55と165に分けます。</p></div>
+<div class="files"><a class="paper" href="papers/D5/triangles.pdf" aria-label="三角形とペアの数え方 · PDF">20頁 PDF</a></div>
+</article>
+<article id="D6" class="record" data-group="D" data-key="D6" data-text="From nine to eleven squares From nine to eleven squares 9枚・10枚・11枚で何が変わるか 三次で5点の共線を避ける点配置と比較。9枚までは一致し、10枚は指数が3候補です。11枚で得た144倍はD12とD14で36倍に改善しました。 Compare integral images with the space of points having no five collinear. The index at ten is 1, 256 or 512. At eleven D6 supplies a factor of 144, subsequently improved in D12 and D14.">
+<div class="key"><span>D6</span><small>未決部分あり</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=469" aria-label="9枚・10枚・11枚で何が変わるか · 全体版 469">pp. 469–496</a></div>
+<div><h3><a href="papers/D6/nested.pdf">9枚・10枚・11枚で何が変わるか</a></h3><p>三次で5点の共線を避ける点配置と比較。9枚までは一致し、10枚は指数が3候補です。11枚で得た144倍はD12とD14で36倍に改善しました。</p></div>
+<div class="files"><a class="paper" href="papers/D6/nested.pdf" aria-label="9枚・10枚・11枚で何が変わるか · PDF">28頁 PDF</a></div>
+</article>
+<article id="D7" class="record" data-group="D" data-key="D7" data-text="What six colours detect for eleven labelled squares What six colours detect for eleven labelled squares 11枚で残る12候補 3の累乗に関わる部分を二つの固定した空間の計5項目で判定できます。D14と合わせると、12倍で十分かどうかを一つの合同条件で判定できます。 At eleven tiles, five readings on two quotients suffice to identify the part at three. A separate two-reading test detects whether 48 suffices. The geometric outcome is open.">
+<div class="key"><span>D7</span><small>判定定理</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=497" aria-label="11枚で残る12候補 · 全体版 497">pp. 497–519</a></div>
+<div><h3><a href="papers/D7/colours.pdf">11枚で残る12候補</a></h3><p>3の累乗に関わる部分を二つの固定した空間の計5項目で判定できます。D14と合わせると、12倍で十分かどうかを一つの合同条件で判定できます。</p></div>
+<div class="files"><a class="paper" href="papers/D7/colours.pdf" aria-label="11枚で残る12候補 · PDF">23頁 PDF</a></div>
+</article>
+<article id="D8" class="record" data-group="D" data-key="D8" data-text="Parity tests for all eleven-square motions Parity tests for all eleven-square motions 11枚の運動と偶奇の判定 最小倍率を決めるために、星・回転・マッチングの座標をどう組み合わせて読むかを示します。2の成分が残れば、その中で最大位数を持つ巡回因子は少なくとも44個あります。 The star, rotation and matching readings distinguish the possible powers of two in the least multiplier. Each nonzero top binary layer has dimension at least 44.">
+<div class="key"><span>D8</span><small>必要十分条件</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=520" aria-label="11枚の運動と偶奇の判定 · 全体版 520">pp. 520–537</a></div>
+<div><h3><a href="papers/D8/hurdles.pdf">11枚の運動と偶奇の判定</a></h3><p>最小倍率を決めるために、星・回転・マッチングの座標をどう組み合わせて読むかを示します。2の成分が残れば、その中で最大位数を持つ巡回因子は少なくとも44個あります。</p></div>
+<div class="files"><a class="paper" href="papers/D8/hurdles.pdf" aria-label="11枚の運動と偶奇の判定 · PDF">18頁 PDF</a></div>
+</article>
+<article id="D9" class="record" data-group="D" data-key="D9" data-text="Two colour patterns suffice for eleven squares Two colour patterns suffice for eleven squares 3色で調べるなら2種類で足りる 3色の方法で得る像に限れば、3・4・4と6・3・2で全ての星型の像を尽くせます。指数が72か144かを一つの偶奇で判定します。 The patterns 3+4+4 and 6+3+2 suffice for the three-colour star image. One parity decides its exponent, 72 or 144.">
+<div class="key"><span>D9</span><small>色分けの最適性</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=538" aria-label="3色で調べるなら2種類で足りる · 全体版 538">pp. 538–552</a></div>
+<div><h3><a href="papers/D9/triparity.pdf">3色で調べるなら2種類で足りる</a></h3><p>3色の方法で得る像に限れば、3・4・4と6・3・2で全ての星型の像を尽くせます。指数が72か144かを一つの偶奇で判定します。</p></div>
+<div class="files"><a class="paper" href="papers/D9/triparity.pdf" aria-label="3色で調べるなら2種類で足りる · PDF">15頁 PDF</a></div>
+</article>
+<article id="D10" class="record" data-group="D" data-key="D10" data-text="Which groups survive the eleven-square relations? Which groups survive the eleven-square relations? 11枚の従来の候補18,408種類を分類 既知の5系列を使ったときの不変格子69,216個を数えました。D12で新しい運動を加え、候補をさらに絞っています。 The original five families leave 69,216 invariant lattices and 18,408 quotient types. See D14 for the latest list.">
+<div class="key"><span>D10</span><small>有限分類</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=553" aria-label="11枚の従来の候補18,408種類を分類 · 全体版 553">pp. 553–569</a></div>
+<div><h3><a href="papers/D10/oddcover.pdf">11枚の従来の候補18,408種類を分類</a></h3><p>既知の5系列を使ったときの不変格子69,216個を数えました。D12で新しい運動を加え、候補をさらに絞っています。</p></div>
+<div class="files"><a class="paper" href="papers/D10/oddcover.pdf" aria-label="11枚の従来の候補18,408種類を分類 · PDF">17頁 PDF</a></div>
+</article>
+<article id="D11" class="record" data-group="D" data-key="D11" data-text="How many labellings suffice? How many labellings suffice? 情報を失わないラベル付けの最小数 一つの群での和と名前の付け替えで全候補を復元する条件を特定。最小のラベル付けは2の成分で492,800通り、3の成分で249,480通りです。 For a single subgroup norm recovering every intermediate image, 492,800 labellings suffice at two and 249,480 at three. There are seven optimal actions at three.">
+<div class="key"><span>D11</span><small>対称性の最適性</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=570" aria-label="情報を失わないラベル付けの最小数 · 全体版 570">pp. 570–585</a></div>
+<div><h3><a href="papers/D11/norms.pdf">情報を失わないラベル付けの最小数</a></h3><p>一つの群での和と名前の付け替えで全候補を復元する条件を特定。最小のラベル付けは2の成分で492,800通り、3の成分で249,480通りです。</p></div>
+<div class="files"><a class="paper" href="papers/D11/norms.pdf" aria-label="情報を失わないラベル付けの最小数 · PDF">16頁 PDF</a></div>
+</article>
+<article id="D12" class="record" data-group="D" data-key="D12" data-text="Halving the multiplier for eleven squares Halving the multiplier for eleven squares 11枚の倍率を144から72へ ラベルの偶奇を区別し、対象を72倍で実現。8,760種類まで絞った候補を、D14でさらに減らします。 A two-sheet cycle reduces the sufficient multiplier from 144 to 72 and leaves 8,760 quotient types. D14 goes on to prove that 36 suffices.">
+<div class="key"><span>D12</span><small>整数の証明書</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=586" aria-label="11枚の倍率を144から72へ · 全体版 586">pp. 586–599</a></div>
+<div><h3><a href="papers/D12/half.pdf">11枚の倍率を144から72へ</a></h3><p>ラベルの偶奇を区別し、対象を72倍で実現。8,760種類まで絞った候補を、D14でさらに減らします。</p></div>
+<div class="files"><a class="paper" href="papers/D12/half.pdf" aria-label="11枚の倍率を144から72へ · PDF">14頁 PDF</a></div>
+</article>
+<article id="D13" class="record" data-group="D" data-key="D13" data-text="The first possible quotient for a factor of 36 The first possible quotient for a factor of 36 36倍を試せる最初の商空間 直接の転送で36倍を得るには、1配置当たり少なくとも9,240通りのラベル付けが必要です。等号が可能な作用を特定し、D14で実現します。 Direct transfers require at least 9,240 labellings to reach a factor of 36. At equality a single action can work. D14 passes the one-bit test on the board.">
+<div class="key"><span>D13</span><small>手法の限界</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=600" aria-label="36倍を試せる最初の商空間 · 全体版 600">pp. 600–614</a></div>
+<div><h3><a href="papers/D13/fourfold-test.pdf">36倍を試せる最初の商空間</a></h3><p>直接の転送で36倍を得るには、1配置当たり少なくとも9,240通りのラベル付けが必要です。等号が可能な作用を特定し、D14で実現します。</p></div>
+<div class="files"><a class="paper" href="papers/D13/fourfold-test.pdf" aria-label="36倍を試せる最初の商空間 · PDF">15頁 PDF</a></div>
+</article>
+<article id="D14" class="record" data-group="D" data-key="D14" data-text="A factor of 36 for eleven squares A factor of 36 for eleven squares 11枚で36倍が十分 6枚と4枚の組で偶奇を分け、9,240通りのラベル付けで36倍を実現しました。残る商群の候補は3,288種類です。最小倍率は未決です。 Four signed systems give a square cycle with sufficient multiplier 36. The sharp transfer cost is attained and 3,288 quotient types remain. The least multiplier is open.">
+<div class="key"><span>D14</span><small>整数の証明書</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=615" aria-label="11枚で36倍が十分 · 全体版 615">pp. 615–629</a></div>
+<div><h3><a href="papers/D14/fourfold-lift.pdf">11枚で36倍が十分</a></h3><p>6枚と4枚の組で偶奇を分け、9,240通りのラベル付けで36倍を実現しました。残る商群の候補は3,288種類です。最小倍率は未決です。</p></div>
+<div class="files"><a class="paper" href="papers/D14/fourfold-lift.pdf" aria-label="11枚で36倍が十分 · PDF">15頁 PDF</a></div>
+</article>
+<article id="D15" class="record" data-group="D" data-key="D15" data-text="Five pairs and the first quotient at three Five pairs and the first quotient at three 5組のペアと1枚 11枚で12倍を目指す直接転送には10,395通り以上のラベル付けが必要です。等号候補は1群だけ。正方形での実現は未決です。 To seek a factor of 12 by direct transfer one needs at least 10,395 labellings. Five unordered pairs and a singleton give the unique candidate at equality. Attainment by squares is open.">
+<div class="key"><span>D15</span><small>群作用の最適性</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=630" aria-label="5組のペアと1枚 · 全体版 630">pp. 630–645</a></div>
+<div><h3><a href="papers/D15/five-pairs.pdf">5組のペアと1枚</a></h3><p>11枚で12倍を目指す直接転送には10,395通り以上のラベル付けが必要です。等号候補は1群だけ。正方形での実現は未決です。</p></div>
+<div class="files"><a class="paper" href="papers/D15/five-pairs.pdf" aria-label="5組のペアと1枚 · PDF">16頁 PDF</a></div>
+</article></section><section class="group" id="part-E"><h2>E · 面を選ぶパズル</h2><article id="E1" class="record" data-group="E" data-key="E1" data-text="The central face of a twelve-square puzzle The central face of a twelve-square puzzle 中央の面を通る回数 中央の面を通る駒と残り11枚の巡回順を記録し、二次サイクルと球面を比較します。二次ホモロジー全体の階数はC4で与えます。 Record the label crossing the central face and the cyclic order of the others. Compare visits by two-cycles and spheres. C4 gives the rank of the whole second homology group.">
+<div class="key"><span>E1</span><small>中央の面</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=646" aria-label="中央の面を通る回数 · 全体版 646">pp. 646–658</a></div>
+<div><h3><a href="papers/E1/ring.pdf">中央の面を通る回数</a></h3><p>中央の面を通る駒と残り11枚の巡回順を記録し、二次サイクルと球面を比較します。二次ホモロジー全体の階数はC4で与えます。</p></div>
+<div class="files"><a class="paper" href="papers/E1/ring.pdf" aria-label="中央の面を通る回数 · PDF">13頁 PDF</a></div>
+</article>
+<article id="E2" class="record" data-group="E" data-key="E2" data-text="Eight off-centre faces of the twelve-square puzzle Eight off-centre faces of the twelve-square puzzle 外側の8面の通過記録 各面・各ラベルについて合計がゼロという条件のもとで、外側8面の760,320方向を同時に指定します。 The eight outer faces admit simultaneous prescriptions in 760,320 directions, with the indicated zero-sum constraint for each face and label.">
+<div class="key"><span>E2</span><small>周囲の面</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=659" aria-label="外側の8面の通過記録 · 全体版 659">pp. 659–671</a></div>
+<div><h3><a href="papers/E2/outer.pdf">外側の8面の通過記録</a></h3><p>各面・各ラベルについて合計がゼロという条件のもとで、外側8面の760,320方向を同時に指定します。</p></div>
+<div class="files"><a class="paper" href="papers/E2/outer.pdf" aria-label="外側の8面の通過記録 · PDF">13頁 PDF</a></div>
+</article>
+<article id="E3" class="record" data-group="E" data-key="E3" data-text="The 512 face deletions of a twelve-square puzzle The 512 face deletions of a twelve-square puzzle 9面の使い方を制限する512通り 移動に使える辺を残したまま、中心格子の面を選んで除いたときの第1ベッチ数を調べます。 Delete arbitrary subsets of the nine grid faces, leaving the edges in place. A formula computes the first Betti number for all 512 choices.">
+<div class="key"><span>E3</span><small>階数の公式</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=672" aria-label="9面の使い方を制限する512通り · 全体版 672">pp. 672–689</a></div>
+<div><h3><a href="papers/E3/nine.pdf">9面の使い方を制限する512通り</a></h3><p>移動に使える辺を残したまま、中心格子の面を選んで除いたときの第1ベッチ数を調べます。</p></div>
+<div class="files"><a class="paper" href="papers/E3/nine.pdf" aria-label="9面の使い方を制限する512通り · PDF">18頁 PDF</a></div>
+</article>
+<article id="E4" class="record" data-group="E" data-key="E4" data-text="Integral homology for all face deletions in a twelve-square puzzle Integral homology for all face deletions 9面の選び方512通りと整数係数の一次ホモロジー 9面を除くか残すかの全512通りで、整数係数の一次ホモロジーにねじれがないことを示します。各辺を残す格子模型での結果です。 All 512 ways to retain or delete nine faces give torsion-free integral first homology in the grid model with all edges retained.">
+<div class="key"><span>E4</span><small>整数への精密化</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=690" aria-label="9面の選び方512通りと整数係数の一次ホモロジー · 全体版 690">pp. 690–706</a></div>
+<div><h3><a href="papers/E4/integral.pdf">9面の選び方512通りと整数係数の一次ホモロジー</a></h3><p>9面を除くか残すかの全512通りで、整数係数の一次ホモロジーにねじれがないことを示します。各辺を残す格子模型での結果です。</p></div>
+<div class="files"><a class="paper" href="papers/E4/integral.pdf" aria-label="9面の選び方512通りと整数係数の一次ホモロジー · PDF">17頁 PDF</a></div>
+</article></section><section class="group" id="part-F"><h2>F · 空き数の境界</h2><article id="F1" class="record" data-group="F" data-key="F1" data-text="Twelve vacancies for second homology Twelve vacancies for second homology 第2次までの空き12マス条件 GKWの定理1.3・1.5の整数係数版を仮定します。GKWの定理1.3・1.5の整数係数版を仮定します。短辺4以上で番号を区別するときに、空き12マスで点の配置空間と第2次まで一致する証明です。 Assume the integral versions of GKW Theorems 1.3 and 1.5. Assume the integral versions of GKW Theorems 1.3 and 1.5. Twelve vacancies suffice through degree two for labelled squares on rectangles with both sides at least four.">
+<div class="key"><span>F1</span><small>整数係数の比較定理を前提</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=707" aria-label="第2次までの空き12マス条件 · 全体版 707">pp. 707–722</a></div>
+<div><h3><a href="papers/F1/twelve-vacancies.pdf">第2次までの空き12マス条件</a></h3><p>GKWの定理1.3・1.5の整数係数版を仮定します。短辺4以上で番号を区別するときに、空き12マスで点の配置空間と第2次まで一致する証明です。</p></div>
+<div class="files"><a class="paper" href="papers/F1/twelve-vacancies.pdf" aria-label="第2次までの空き12マス条件 · PDF">16頁 PDF</a></div>
+</article>
+<article id="F2" class="record" data-group="F" data-key="F2" data-text="Twenty vacancies for third homology Twenty vacancies for third homology 第3次までの空き20マス条件 GKWの定理1.3・1.5の整数係数版を仮定します。GKWの定理1.3・1.5の整数係数版を仮定します。短辺5以上での三次とそれ以下の比較を、順序付きのリストと境界の一列を使って調べます。 Assume the integral versions of GKW Theorems 1.3 and 1.5. Assume the integral versions of GKW Theorems 1.3 and 1.5. Ordered lists and a strip of boundary cells handle comparison through degree three with twenty vacancies and both sides at least five.">
+<div class="key"><span>F2</span><small>整数係数の比較定理を前提</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=723" aria-label="第3次までの空き20マス条件 · 全体版 723">pp. 723–735</a></div>
+<div><h3><a href="papers/F2/twenty-vacancies.pdf">第3次までの空き20マス条件</a></h3><p>GKWの定理1.3・1.5の整数係数版を仮定します。短辺5以上での三次とそれ以下の比較を、順序付きのリストと境界の一列を使って調べます。</p></div>
+<div class="files"><a class="paper" href="papers/F2/twenty-vacancies.pdf" aria-label="第3次までの空き20マス条件 · PDF">13頁 PDF</a></div>
+</article>
+<article id="F3" class="record" data-group="F" data-key="F3" data-text="A quadratic vacancy bound for labelled hard squares A quadratic vacancy bound for labelled hard squares 次数に対する二次式の上界 GKWの定理1.3・1.5の整数係数版を仮定します。GKWの定理1.3・1.5の整数係数版を仮定します。空き数2k(k−1)＋8での最初の一般定理。大きな次数の条件を緩めた後続の証明と比較できます。 Assume the integral versions of GKW Theorems 1.3 and 1.5. Assume the integral versions of GKW Theorems 1.3 and 1.5. A first general bound is quadratic in the degree. F4 improves the vacancy count in high degrees.">
+<div class="key"><span>F3</span><small>整数係数の比較定理を前提</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=736" aria-label="次数に対する二次式の上界 · 全体版 736">pp. 736–754</a></div>
+<div><h3><a href="papers/F3/quadratic.pdf">次数に対する二次式の上界</a></h3><p>GKWの定理1.3・1.5の整数係数版を仮定します。空き数2k(k−1)＋8での最初の一般定理。大きな次数の条件を緩めた後続の証明と比較できます。</p></div>
+<div class="files"><a class="paper" href="papers/F3/quadratic.pdf" aria-label="次数に対する二次式の上界 · PDF">19頁 PDF</a></div>
+</article>
+<article id="F4" class="record" data-group="F" data-key="F4" data-text="A vacancy threshold for labelled hard squares A vacancy threshold for labelled hard squares 次数kまで一致する空き数 短辺が k＋2 以上で空きが (k＋1)(k＋2) 以上なら、中心写像が第 k 次まで同型を誘導するという予想への証明案です。GKWの定理1.3・1.5の整数係数版を仮定します。 The proposed vacancy threshold uses integral forms of GKW Theorems 1.3 and 1.5. See section 1 for the hypotheses.">
+<div class="key"><span>F4</span><small>外部前提あり</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=755" aria-label="次数kまで一致する空き数 · 全体版 755">pp. 755–781</a></div>
+<div><h3><a href="papers/F4/sharp.pdf">次数kまで一致する空き数</a></h3><p>短辺が k＋2 以上で空きが (k＋1)(k＋2) 以上なら、中心写像が第 k 次まで同型を誘導するという予想への証明案です。GKWの定理1.3・1.5の整数係数版を仮定します。</p></div>
+<div class="files"><a class="paper" href="papers/F4/sharp.pdf" aria-label="次数kまで一致する空き数 · PDF">27頁 PDF</a></div>
+</article>
+<article id="F5" class="record" data-group="F" data-key="F5" data-text="When labelled cubes first stop behaving like points When labelled cubes first stop behaving like points 立方体が点と違い始める境界 一つ少ない空き数で失敗する例の族を構成します。必要性はF4に依存せず、最適性の十分条件にはF4の仮定を使います。 One vacancy fewer gives counterexamples independently of F4. The sufficiency direction of sharpness uses the integral comparison hypotheses of F4.">
+<div class="key"><span>F5</span><small>境界の例</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=782" aria-label="立方体が点と違い始める境界 · 全体版 782">pp. 782–805</a></div>
+<div><h3><a href="papers/F5/threshold.pdf">立方体が点と違い始める境界</a></h3><p>一つ少ない空き数で失敗する例の族を構成します。必要性はF4に依存せず、最適性の十分条件にはF4の仮定を使います。</p></div>
+<div class="files"><a class="paper" href="papers/F5/threshold.pdf" aria-label="立方体が点と違い始める境界 · PDF">24頁 PDF</a></div>
+</article>
+<article id="F6" class="record" data-group="F" data-key="F6" data-text="One vacancy per degree for labelled hard squares One vacancy per degree for labelled hard squares 点への全射に必要な空き数 十分広い盤で、第k次の全方向を実現するのに必要な空き数はkマスです。1マスの空きで一組だけが回る26手も示します。 In sufficiently large rectangles, k vacancies are necessary and sufficient to realize every class in degree k. One pair winding with one vacancy can be made in 26 slides.">
+<div class="key"><span>F6</span><small>全射性</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=806" aria-label="点への全射に必要な空き数 · 全体版 806">pp. 806–828</a></div>
+<div><h3><a href="papers/F6/rings.pdf">点への全射に必要な空き数</a></h3><p>十分広い盤で、第k次の全方向を実現するのに必要な空き数はkマスです。1マスの空きで一組だけが回る26手も示します。</p></div>
+<div class="files"><a class="paper" href="papers/F6/rings.pdf" aria-label="点への全射に必要な空き数 · PDF">23頁 PDF</a></div>
+</article></section><section class="group" id="part-G"><h2>G · 球・共線・角度</h2><article id="G1" class="record" data-group="G" data-key="G1" data-text="Hard balls in a ball and the first collinearity thresholds Hard balls in a ball and the first collinearity thresholds 球の中の球と共線の境界 単位球の中に半径の等しい球を n 個置きます。半径が 3/(2n＋1) 以下のとき、中心の配置空間と、同一直線上に並ぶ点の個数を制限した点の配置空間を比較します。 For balls of radius up to 3/(2n + 1) inside a unit ball, compare the space of their centres with spaces of points subject to collinearity restrictions.">
+<div class="key"><span>G1</span><small>球の配置</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=829" aria-label="球の中の球と共線の境界 · 全体版 829">pp. 829–853</a></div>
+<div><h3><a href="papers/G1/walls.pdf">球の中の球と共線の境界</a></h3><p>単位球の中に半径の等しい球を n 個置きます。半径が 3/(2n＋1) 以下のとき、中心の配置空間と、同一直線上に並ぶ点の個数を制限した点の配置空間を比較します。</p></div>
+<div class="files"><a class="paper" href="papers/G1/walls.pdf" aria-label="球の中の球と共線の境界 · PDF">25頁 PDF</a></div>
+</article>
+<article id="G2" class="record" data-group="G" data-key="G2" data-text="The angular image of configurations without collinear subsets The angular image of configurations without collinear subsets 長い共線を禁じた点配置 一直線上に並ぶ点の個数を制限し、通常の点の配置空間の中で実現する整数ホモロジー類を調べます。 Forbid sufficiently large collinear subsets of a planar point configuration. Which integral homology classes can still be realized?">
+<div class="key"><span>G2</span><small>一般の比較</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=854" aria-label="長い共線を禁じた点配置 · 全体版 854">pp. 854–879</a></div>
+<div><h3><a href="papers/G2/lines.pdf">長い共線を禁じた点配置</a></h3><p>一直線上に並ぶ点の個数を制限し、通常の点の配置空間の中で実現する整数ホモロジー類を調べます。</p></div>
+<div class="files"><a class="paper" href="papers/G2/lines.pdf" aria-label="長い共線を禁じた点配置 · PDF">26頁 PDF</a></div>
+</article>
+<article id="G3" class="record" data-group="G" data-key="G3" data-text="Equivariant lifting of four-point angular data Equivariant lifting of four-point angular data 4点の角度と対称性 中心から3方向を測る星の情報を、ラベルの対称性を保って復元します。必要な倍率が1・2・4に分かれます。 Reconstruct a star of three angular coordinates equivariantly under permutations of four labels. Different symmetry requirements lead to multipliers 1, 2 and 4.">
+<div class="key"><span>G3</span><small>整数係数</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=880" aria-label="4点の角度と対称性 · 全体版 880">pp. 880–897</a></div>
+<div><h3><a href="papers/G3/star.pdf">4点の角度と対称性</a></h3><p>中心から3方向を測る星の情報を、ラベルの対称性を保って復元します。必要な倍率が1・2・4に分かれます。</p></div>
+<div class="files"><a class="paper" href="papers/G3/star.pdf" aria-label="4点の角度と対称性 · PDF">18頁 PDF</a></div>
+</article>
+<article id="G4" class="record" data-group="G" data-key="G4" data-text="The first kernel for configurations without long lines The first kernel for configurations without long lines 一直線に並ぶ瞬間を除くと 平面上でどの4点も一直線に並べない5点の一次の階数は68です。制限を外す写像の核の階数は58で、うち28はどの4点の検査でも見えません。 For five labelled points with no four collinear, first homology has rank 68. The kernel of the map forgetting this restriction has rank 58. A subgroup of rank 28 is invisible on every four-point subset.">
+<div class="key"><span>G4</span><small>整数ホモロジー</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=898" aria-label="一直線に並ぶ瞬間を除くと · 全体版 898">pp. 898–920</a></div>
+<div><h3><a href="papers/G4/first-kernel.pdf">一直線に並ぶ瞬間を除くと</a></h3><p>平面上でどの4点も一直線に並べない5点の一次の階数は68です。制限を外す写像の核の階数は58で、うち28はどの4点の検査でも見えません。</p></div>
+<div class="files"><a class="paper" href="papers/G4/first-kernel.pdf" aria-label="一直線に並ぶ瞬間を除くと · PDF">23頁 PDF</a></div>
+</article>
+<article id="G5" class="record" data-group="G" data-key="G5" data-text="Configurations without long lines after forgetting the labels Configurations without long lines after forgetting the labels 点の番号を外すと 禁止する点の数が2の累乗なら、最初に違い得る次数の整数ホモロジーは一致します。全点の直線配置だけを除く場合は、全ての次数を決定します。 The first comparison is an isomorphism exactly for a forbidden length that is a power of two. For a full forbidden row the calculation covers all degrees.">
+<div class="key"><span>G5</span><small>整数ホモロジー</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=921" aria-label="点の番号を外すと · 全体版 921">pp. 921–943</a></div>
+<div><h3><a href="papers/G5/unlabelled-lines.pdf">点の番号を外すと</a></h3><p>禁止する点の数が2の累乗なら、最初に違い得る次数の整数ホモロジーは一致します。全点の直線配置だけを除く場合は、全ての次数を決定します。</p></div>
+<div class="files"><a class="paper" href="papers/G5/unlabelled-lines.pdf" aria-label="点の番号を外すと · PDF">23頁 PDF</a></div>
+</article>
+<article id="G6" class="record" data-group="G" data-key="G6" data-text="A half-turn for unordered points A half-turn for unordered points 群が同じでも失われる情報 72枚と80枚の例では、前後の群が同じでも中心点への写像で情報が失われます。任意の奇数を位数とする巡回群の例も構成します。 For 72 disks the degree-69 groups can both be cyclic of order six while the centre map loses the order-two part. Every odd cyclic order occurs for a suitable vessel.">
+<div class="key"><span>G6</span><small>全次数の計算</small>
+<a class="folio" href="hard-squares-collected-papers-2026-v15.pdf#page=944" aria-label="群が同じでも失われる情報 · 全体版 944">pp. 944–972</a></div>
+<div><h3><a href="papers/G6/line-sweep.pdf">群が同じでも失われる情報</a></h3><p>72枚と80枚の例では、前後の群が同じでも中心点への写像で情報が失われます。任意の奇数を位数とする巡回群の例も構成します。</p></div>
+<div class="files"><a class="paper" href="papers/G6/line-sweep.pdf" aria-label="群が同じでも失われる情報 · PDF">29頁 PDF</a></div>
+</article></section></section>
+<section id="appendix" class="major"><p class="kicker">付録</p><h2>図解と読解ツール</h2>
+<p class="links"><a href="answers/lean/index.html?lang=ja">Lean 検索</a><a href="answers/check-ja.html">定理への案内</a><a href="first-report/questions/strip.html?lang=ja">表1の実例</a><a href="answers/geometry/ja.html">最短手順と幾何</a><a href="answers/vacancies/ja.html">空きマスの条件</a><a href="answers/coefficients/ja.html">任意係数</a><a href="companions/README.md">旧稿4編</a></p>
+<noscript><p><a href="answers/hard-squares-answer-ja.pdf">図と全8手を1ページのPDFで読む</a></p><style>.ex,.filters,.searchline{display:none}</style></noscript><figure id="example" class="ex" aria-label="駒1と駒9を動かす8手の例">
+<h2>13枚の盤面で最短の8手</h2>
+<div class="example">
+<svg id="board" role="img" viewBox="0 0 216 216" aria-label="4、5、6が空いた4×4盤"></svg>
+<div class="step-text"><div aria-live="polite"><div class="counter"><span id="step">0</span> / 8</div><div id="move"></div></div>
+<span class="caption">左上を0とし、右へ順に数えます。<br>番号は駒の初期位置です。</span></div></div>
+<ol id="times" aria-label="手数を選択"></ol>
+<div id="note">0は初期位置です。8まで進むと、すべての駒が元の場所に戻ります。</div>
+<figcaption>駒1は最初の2手でマス5を通り、6に着きます。付録A1の十字の例では、5を通って4に着きます。左右を入れ替えたこの2つの型が第一報の命題6に現れます。</figcaption></figure>
+<p>以下は各論文の補助図です。全28点を日英で利用できます。英語版へのリンクは<a href="figures.html">図のガイド</a>にまとめました。</p>
+<ol class="figures"><li><a href="papers/A1/index.html">A1 · 12枚と13枚で消えるもの</a></li><li><a href="papers/A2/explore.html">A2 · どこまで小さくすればほどけるか</a></li><li><a href="papers/A3/shortest.html">A3 · 1,335万通りの最短手順を12型に分類</a></li><li><a href="papers/C3/atlas.html">C3 · 二つの鏡映と13枚の全101型</a></li><li><a href="papers/C4/ladder.html">C4 · 12枚の77型すべての階数</a></li><li><a href="papers/C5/diagonals.html">C5 · 盤面の8通りの対称操作</a></li><li><a href="papers/C7/palette.html">C7 · 色と符号を指定した1,018通り</a></li><li><a href="papers/C8/turns.html">C8 · 番号の入れ替えで生じるねじれ</a></li><li><a href="papers/D1/six.html">D1 · 空き3マスで点の二次をすべて実現</a></li><li><a href="papers/D4/tour.html">D4 · 12枚で生じる4倍の障害</a></li><li><a href="papers/D5/triangles.html">D5 · 三角形とペアの数え方</a></li><li><a href="papers/D6/nested.html">D6 · 9枚・10枚・11枚で何が変わるか</a></li><li><a href="papers/D7/colours.html">D7 · 11枚で残る12候補</a></li><li><a href="papers/D10/oddcover.html">D10 · 11枚の従来の候補18,408種類を分類</a></li><li><a href="papers/D11/norms.html">D11 · 情報を失わないラベル付けの最小数</a></li><li><a href="papers/D12/half.html">D12 · 11枚の倍率を144から72へ</a></li><li><a href="papers/D14/fourfold-lift.html">D14 · 11枚で36倍が十分</a></li><li><a href="papers/D15/five-pairs.html">D15 · 5組のペアと1枚</a></li><li><a href="papers/E1/viewer.html">E1 · 中央の面を通る回数</a></li><li><a href="papers/E3/atlas.html">E3 · 9面の使い方を制限する512通り</a></li><li><a href="papers/E4/atlas.html">E4 · 9面の選び方512通りと整数係数の一次ホモロジー</a></li><li><a href="papers/F5/meridians.html">F5 · 立方体が点と違い始める境界</a></li><li><a href="papers/F6/twentysix.html">F6 · 点への全射に必要な空き数</a></li><li><a href="papers/G2/lines.html">G2 · 長い共線を禁じた点配置</a></li><li><a href="papers/G3/star.html">G3 · 4点の角度と対称性</a></li><li><a href="papers/G4/first-kernel.html">G4 · 一直線に並ぶ瞬間を除くと</a></li><li><a href="papers/G5/unlabelled-lines.html">G5 · 点の番号を外すと</a></li><li><a href="papers/G6/line-sweep.html">G6 · 群が同じでも失われる情報</a></li></ol></section></main>
+<footer>Hikaru Nakashima · 2026-v15 <a href="VERIFICATION.md">検証手順</a> <a href="EDITION.md">改訂記録</a> <a href="LICENSE-ARTICLES.md">論文・自作図 · CC BY-SA 4.0</a> <a href="LICENSE-LEAN.md">Lean · Apache 2.0</a> <a href="#top">先頭へ</a></footer>
+<script>
+const elt=id=>document.getElementById(id)
+const route=[[1,5],[5,6],[9,5],[5,4],[6,5],[5,1],[4,5],[5,9]]
+const tables=[Array.from({length:16},(_,i)=>[4,5,6].includes(i)?null:i)]
+for(const [a,b] of route){
+  const t=tables.at(-1).slice()
+  if(t[a]==null || t[b]!=null || Math.abs((a%4)-(b%4))+Math.abs((a>>2)-(b>>2))!==1) throw new Error("Invalid route")
+  t[b]=t[a];t[a]=null;tables.push(t)
+}
+if(tables[0].join()!==tables[8].join())throw Error("Label positions")
+function display(j){
+  let svg=elt("board")
+  svg.replaceChildren()
+  const add=(t,attr,word)=>{
+    let o=document.createElementNS("http://www.w3.org/2000/svg",t)
+    for(let [k,v] of Object.entries(attr))o.setAttribute(k,v)
+    if(word!=null)o.textContent=word
+    svg.append(o)
+  }
+  let [a,b]=j?route[j-1]:[-1,-1], label=j?tables[j][b]:""
+  tables[j].forEach((v,i)=>{
+    let x=(i%4)*54+2,y=(i>>2)*54+2,colour=v===1?"#006454":v===9?"#a74720":v==null?"#fffefa":"#e5eceb"
+    add("rect",{x,y,rx:5,width:50,height:50,fill:colour,stroke:v==null?"#86afa3":colour,"stroke-width":v==null?1.35:0,"stroke-dasharray":v==null?"3 3":"none"})
+    if(v!=null) add("text",{x:x+25,y:y+32,"font-family":"Segoe UI, sans-serif","font-size":18,"font-weight":600,"text-anchor":"middle",fill:v===1||v===9?"white":"#314953"},v)
+  })
+  let msg=j?"駒"+label+"　"+a+" → "+b:"4・5・6が空き"
+  if(j===8)msg+="　元の配置へ"
+  elt("step").textContent=j
+  elt("move").textContent=msg
+  svg.setAttribute("aria-label",j+"手目。"+msg+"。駒1の場所は"+tables[j].indexOf(1)+"、駒9の場所は"+tables[j].indexOf(9)+"。")
+  Array.from(elt("times").querySelectorAll("button")).forEach((b,i)=>{if(j===i)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current")})
+}
+for(let i=0;i<=8;i++){
+  let li=document.createElement('li'),b=document.createElement("button")
+  b.textContent=i;b.type="button";b.setAttribute("aria-label",i?i+"手目":"初めに戻る")
+  b.onclick=()=>display(i);li.append(b);elt("times").append(li)
+}
+display(0)
+
+const records=[...document.querySelectorAll('article.record')], buttons=[...document.querySelectorAll('button[data-group]')];
+let current='*';
+function search(){
+ const terms=elt('query').value.normalize('NFKC').toLowerCase().replaceAll(',','').trim().split(/\s+/);
+ let n=0;
+ for(const a of records){
+  const haystack=(a.dataset.text+' '+a.id+' '+a.innerText).normalize('NFKC').toLowerCase().replaceAll(',','');
+  a.hidden=!((current==='*'||a.dataset.group===current)&&terms.every(t=>haystack.includes(t)));
+  if(!a.hidden)n++;
+ }
+ for(const part of document.querySelectorAll('.group'))part.hidden=!part.querySelector('article:not([hidden])');
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.group===current));
+ elt('count').textContent=(document.documentElement.lang==='ja'?n+' 編を表示':n+(n===1?' paper':' papers'));
+}
+buttons.forEach(b=>b.onclick=()=>{current=b.dataset.group;search()});
+elt('query').oninput=search;
+elt('clear').onclick=()=>{current='*';elt('query').value='';search();elt('query').focus()};
+search();
+</script></body></html>

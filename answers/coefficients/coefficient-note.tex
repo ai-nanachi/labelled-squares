@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=26mm,bottom=27mm,headheight=15pt,headsep=9mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,microtype}
+\definecolor{ink}{HTML}{171F2C}
+\definecolor{teal}{HTML}{184D68}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={When do the groups agree for thirteen hard squares?},
+pdfauthor={Hikaru Nakashima},pdfsubject={First homology with abelian coefficients}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Hikaru Nakashima}
+\fancyhead[R]{\footnotesize\itshape Thirteen hard squares and change of coefficients}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\file}[1]{{\small\ttfamily\def\_{\char95\relax}#1}}
+\newcommand{\rk}{\dim_{\F}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parindent}{1.4em}
+\raggedbottom
+\begin{document}
+\color{ink}
+\thispagestyle{plain}
+\pdfbookmark[1]{Two comparisons for the same squares}{intro}
+\begin{center}
+{\Large\bfseries When do the groups agree for thirteen hard squares?\par}
+\medskip
+Hikaru Nakashima\par
+\small A note accompanying the first report \quad 31 December 2026
+\end{center}
+\begin{abstract}
+For thirteen labelled unit squares in a four by four box, the centre map
+on first homology need not be injective even when the two groups are
+isomorphic. We characterize all abelian coefficient groups for which
+this happens. The proof uses only the integral calculation in the first
+report and an elementary observation about direct summands.
+\end{abstract}
+
+\section{Two comparisons}
+Let $X_n$ be the space of ordered configurations of $n$ disjoint open,
+axis-parallel unit squares in $[0,4]^2$. The boundaries may touch.
+Taking centres gives a map to the space $F_n(\C)$ of ordered distinct
+points in the plane. For an abelian group $A$ write
+\[
+ w_n\colon S_n(A)=H_1(X_n;A)\longrightarrow P_n(A)=H_1(F_n(\C);A)
+\]
+for the induced map on singular homology.
+Does $S_n(A)\cong P_n(A)$ as an abelian group? Does $w_n$ itself give
+such an isomorphism? In the second question the homomorphism is fixed.
+
+For $n=12$ both answers are affirmative for every $A$.
+For $n=13$ the input from the first report \cite[Theorem~1 and
+Appendix~H]{first} is a coordinate description of $w_{13}$, given by
+\begin{equation}\label{projection}
+ A^{78}\oplus C \longrightarrow A^{78},\qquad (u,c)\longmapsto u,
+ \qquad C=A/2A .
+\end{equation}
+Indeed, over $\Z$ the last summand is $\Z/2$. In degree one the universal
+coefficient theorem gives the natural tensor description since $H_0$
+is free. In particular, $w_{13}$ is an isomorphism exactly when
+doubling on $A$ is onto.
+
+Let $A[2]=\{a\in A:2a=0\}$ and put
+\[
+ V=\operatorname{im}\bigl(A[2]\longrightarrow A/2A\bigr).
+\]
+Both $C$ and $V$ are vector spaces over $\F$. Dimensions in this note
+are cardinals. To see why the image matters, take $A=\Z/4$. Its
+element of order two is already a double, so $V=0$.
+
+\begin{theorem}\label{answer}
+The groups $S_{13}(A)$ and $P_{13}(A)$ are isomorphic if and only if
+either $2A=A$ or
+\[
+ \aleph_0\leq \rk V=\rk C .
+\]
+In the second case the centre map has a nonzero kernel.
+\end{theorem}
+
+For instance, take all infinite binary sequences with coordinatewise
+addition. Here $V=C=A$. One can rearrange $79$ sequences into $78$
+without losing a digit. The centre map deletes a whole sequence.
+\newpage
+
+\section{The algebra behind the criterion}
+For any abelian group $B$ let $V(B)$ denote the image of $B[2]$ in
+$B/2B$. Thus $V=V(A)$. An isomorphism $B\to B'$ restricts to an
+isomorphism of the subgroups killed by doubling and induces one on
+the quotients by doubles. The square of the two natural maps commutes,
+so it also identifies $V(B)$ with $V(B')$. Moreover
+\[
+ V(B\oplus B')\cong V(B)\oplus V(B'),\qquad
+ V(E)\cong E\quad\text{if }2E=0.
+\]
+The first identity holds component by component. The second holds
+because $E[2]=E$ and $E/2E=E$.
+
+\begin{lemma}\label{algebra}
+Suppose $m$ is a positive integer and $E$ is a nonzero abelian group
+with $2E=0$. Then
+\[
+ A^m\oplus E\cong A^m
+ \quad\Longleftrightarrow\quad
+ \rk V\geq\aleph_0\ \text{ and }\ \rk E\leq\rk V .
+\]
+\end{lemma}
+\begin{proof}
+An isomorphism on the left gives $V^m\oplus E\cong V^m$ by the
+preceding identities. Additive maps between these binary vector
+spaces are linear. If $v=\rk V$ and $e=\rk E$, then
+\begin{equation}\label{cardinals}
+ mv+e=mv .
+\end{equation}
+As $e>0$, $v$ cannot be finite. For infinite $v$, a positive finite
+multiple $mv$ is $v$ itself, and \eqref{cardinals} says exactly that
+$e\leq v$.
+
+Conversely, these dimension conditions give an isomorphism
+$V^m\oplus E\cong V^m$ by choosing bases. To use it in $A^m$ we need
+a copy of $V$ which is a direct summand of $A$.
+
+Write $q\colon A\to C$ for the quotient. Choose a linear section
+$s\colon V\to A[2]$ of $q|_{A[2]}\colon A[2]\to V$. Choose also a
+linear projection $p\colon C\to V$ which fixes $V$. Viewing $s$ as a
+map to $A$, we have $pqs=\operatorname{id}_V$. Thus, with $K=\ker(pq)$,
+the homomorphisms
+\[
+ a\longmapsto (a-s(pq(a)),pq(a)),\qquad
+ (k,v)\longmapsto k+s(v)
+\]
+are inverse isomorphisms between $A$ and $K\oplus V$. Consequently
+\[
+ A^m\oplus E \cong K^m\oplus(V^m\oplus E)
+ \cong K^m\oplus V^m \cong A^m .\qedhere
+\]
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{answer}]
+If $C=0$, use \eqref{projection}. Otherwise take $m=78$ and $E=C$
+in Lemma~\ref{algebra}. Since $V\subseteq C$, the reverse dimension
+inequality is automatic. The kernel in \eqref{projection} is $C$.
+\end{proof}
+\subsection*{Recognizing the relevant summand}
+There is another way to recognize the elements of $A[2]$ that contribute
+to $V$. A class represented by $a\in A[2]$ is nonzero in $V$ precisely when
+some homomorphism $\chi\colon A\to\F$ satisfies $\chi(a)=1$.
+Every such homomorphism kills doubles. Conversely, if $q(a)\ne0$,
+extend $q(a)$ to a basis of $C$ and take its coordinate functional,
+composed with $q$. The map $1\mapsto a$ then splits $\chi$. Thus the
+test detects an actual direct summand of order two in $A$.
+
+\newpage
+
+\section{Examples and the formal statements}
+
+\subsection*{Seventy-nine columns and seventy-eight}
+Let $A=\F^{\NN}$ be the group of all binary sequences. For each positive
+integer $m$, regard $A^m$ as an array with $m$ columns and rows indexed by
+the nonnegative integers. Number both rows and columns from zero. An
+explicit additive isomorphism $I_m\colon A^m\to A$ is given by
+\[
+ (I_m x)_{mi+j}=(x_j)_i,\qquad i\geq 0,\quad 0\leq j<m .
+\]
+Division with remainder recovers the row and column. Order the columns
+of $S_{13}(A)$ with the extra summand first. Then $I_{78}^{-1} I_{79}$
+is an isomorphism $S_{13}(A)\to P_{13}(A)$. The array whose only $1$
+lies in row zero, column zero is sent to a nonzero array by this
+isomorphism and to zero by $w_{13}$.
+
+\subsection*{Why both dimension conditions matter}
+For a single binary digit, $A=\F$, the dimensions of $V$ and $C$
+agree but are finite. The source and target have orders $2^{79}$
+and $2^{78}$. At the other extreme let $I$ be uncountable and take
+\[
+ A=\bigoplus_{j\in\NN}\F\ \oplus\ \bigoplus_{i\in I}\Z .
+\]
+Only the first family contributes to $A[2]$, and its image in $C$
+has countably infinite dimension. The second family contributes one
+independent class to $C$ for each $i\in I$. Hence $\rk V<\rk C$ and
+the groups are again nonisomorphic.
+
+If $A$ is the additive group of an infinite field of characteristic two,
+then $V=C=A$ has infinite dimension over $\F$. The groups are isomorphic
+as additive groups. Their dimensions over the given field are nevertheless
+$79$ and $78$, so a linear isomorphism over that field is impossible.
+
+\subsection*{Reading the Lean statements}
+The files below accompany this note in the reader distribution.
+\renewcommand{\labelitemi}{\(\circ\)}
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item \file{BinaryPart.lean} uses only Mathlib. The predicate
+\file{Condition} uses $\rk C\leq\rk V$. The reverse inequality follows
+from the definition of $V$ as a subspace of $C$.
+\item \file{WhichCoefficients.lean} states the two tests separately.
+Theorem \file{thirteen} answers the group question.
+Theorem \file{answer} asks also for failure of injectivity.
+\item \file{BinarySequences.lean} proves the reindexing formula and
+the two conclusions for the sequence example. The other examples above
+are illustrations deduced in the text.
+\end{itemize}
+
+\noindent \textit{Disclosure.} OpenAI GPT-6.3 Astra was the main AI contributor. Google Gemini Neon and Grok 4.7 (SpaceXSI, formerly xAI) assisted with review and auditing.
+
+\begingroup
+\small
+\begin{thebibliography}{1}
+\bibitem{first}
+H. Nakashima, \emph{Integral first homology of twelve and thirteen
+labelled squares in a four by four box}, first report, version 1.5,
+31 December 2026.
+\end{thebibliography}
+\noindent\footnotesize
+\hfill\href{https://creativecommons.org/licenses/by-sa/4.0/}{CC BY-SA 4.0 (text)}
+\par
+\endgroup
+\end{document}

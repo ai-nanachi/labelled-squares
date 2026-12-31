@@ -1,0 +1,126 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BinarySequences ba81575fa72fed19e5a6a5f1b4baae280a28aa2c29ec27c71bdddaebc7b82313
+Named conclusions 4 modules 27
+Reused from the specified local build PrizeQuestions
+Reused from the specified local build SquareMoves
+Reused from the specified local build SquaredThirteen
+Reused from the specified local build Coordinates
+Reused from the specified local build StripCore
+Reused from the specified local build GroupLogic
+Reused from the specified local build StripIndex
+Reused from the specified local build GroupResult
+Reused from the specified local build VectorTest
+Reused from the specified local build RankBoard
+Reused from the specified local build GridCensus
+Reused from the specified local build Moves
+Reused from the specified local build Detector
+Reused from the specified local build Independent
+Reused from the specified local build PhysicalWalks
+Reused from the specified local build BoardGeometry
+Reused from the specified local build CellsRaw
+Reused from the specified local build LoopsAndCycles
+Reused from the specified local build IntegralClassification
+Reused from the specified local build CentreMap
+Reused from the specified local build FullCentres
+Reused from the specified local build WithCentres
+Reused from the specified local build Answers
+Reused from the specified local build OpenSquares
+Reused from the specified local build Touching
+Reused from the specified local build GeometricAnswers
+'BinarySequences.read_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySequences.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySequences.abstract_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySequences.centres_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked BinarySequences
+LEAN PASS 9.78
+Rejected three altered types
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 98cab2592d6c7c47817b4d8b157c82998bfb9ba3b4c0a393463de80a79895868 bytes 234791173
+declaration records {'meta': 1, 'inductive': 980, 'def': 8914, 'thm': 25212, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 4
+BinarySequences.read_entry
+BinarySequences.twice
+BinarySequences.abstract_yes
+BinarySequences.centres_not_injective
+[anonymous]:thmDecl LabelledSquare.Winding.common_side._proof_1_4: lean4lean took 1035
+[anonymous]:thmDecl FourByFour.Book.matches13._proof_1_1: lean4lean took 1672
+[anonymous]:thmDecl FourByFour.Full.Squares.topSq._proof_1_1: lean4lean took 3760
+[anonymous]:thmDecl FourByFour.Full.Squares.bottomSq._proof_1_1: lean4lean took 7377
+[anonymous]:thmDecl FourByFour.Book.matches12._proof_1_1: lean4lean took 5443
+[anonymous]:thmDecl FourByFour.Book.Dozen.represented._proof_1_1: lean4lean took 4788
+[anonymous]:thmDecl FourByFour.Full.Input.raw_action._proof_1_1: lean4lean took 1088
+[anonymous]:thmDecl FourByFour.Motion.samples._proof_1_2: lean4lean took 12220
+[anonymous]:thmDecl FourByFour.Motion.samples._proof_1_1: lean4lean took 15254
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_2: lean4lean took 7222
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_1: lean4lean took 6415
+[anonymous]:thmDecl FourByFour.Motion.capacity_table._proof_1_1: lean4lean took 4295
+[anonymous]:thmDecl FourByFour.Motion.pair_test._proof_1_1: lean4lean took 5527
+[anonymous]:thmDecl FourByFour.Motion.Across.bounds._proof_1_4: lean4lean took 1331
+[anonymous]:thmDecl FourByFour.Census.inventory._proof_1_1: lean4lean took 3026
+[anonymous]:thmDecl Lean.Grind.Ring.OfSemiring.mul_helper: lean4lean took 1033
+[anonymous]:thmDecl TensorProduct.prodRight._proof_1: lean4lean took 1028
+[anonymous]:thmDecl FourByFour.Census.match13._proof_1_1: lean4lean took 12695
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK2._proof_1_1: lean4lean took 1391
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK1._proof_1_1: lean4lean took 2170
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK3._proof_1_1: lean4lean took 1727
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK10._proof_1_1: lean4lean took 1693
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK15._proof_1_1: lean4lean took 1617
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK14._proof_1_1: lean4lean took 1800
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK17._proof_1_1: lean4lean took 1446
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK4._proof_1_1: lean4lean took 1210
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK5._proof_1_1: lean4lean took 1026
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK8._proof_1_1: lean4lean took 2100
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK7._proof_1_1: lean4lean took 1426
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK6._proof_1_1: lean4lean took 1306
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK13._proof_1_1: lean4lean took 1853
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK16._proof_1_1: lean4lean took 1811
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK12._proof_1_1: lean4lean took 1935
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK0._proof_1_1: lean4lean took 2161
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK9._proof_1_1: lean4lean took 1811
+[anonymous]:thmDecl FourByFour.Signed.Data.batchOK11._proof_1_1: lean4lean took 1496
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_1: lean4lean took 21265
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_2: lean4lean took 14090
+[anonymous]:thmDecl FourByFour.Nine.nine_bound._proof_1_4: lean4lean took 2057
+[anonymous]:thmDecl FourByFour.Compression.raw_counts._proof_1_8: lean4lean took 1984
+[anonymous]:thmDecl FourByFour.Census.from4._proof_1_1: lean4lean took 1366
+[anonymous]:thmDecl FourByFour.Nine.cancels._proof_1_1: lean4lean took 14630
+[anonymous]:thmDecl FourByFour.Census.from7._proof_1_1: lean4lean took 2316
+[anonymous]:thmDecl FourByFour.Census.from3._proof_1_1: lean4lean took 2502
+[anonymous]:thmDecl _private.Mathlib.Analysis.Complex.Trigonometric.0.Real.sin_pos_of_pos_of_le_one._proof_1_3: lean4lean took 1165
+[anonymous]:thmDecl FourByFour.Compression.fullSize._proof_1_12: lean4lean took 1284
+[anonymous]:thmDecl FourByFour.Census.from9._proof_1_1: lean4lean took 1192
+[anonymous]:thmDecl FourByFour.Census.from6._proof_1_1: lean4lean took 3050
+[anonymous]:thmDecl FourByFour.Census.from8._proof_1_1: lean4lean took 2523
+[anonymous]:thmDecl FourByFour.Census.from2._proof_1_1: lean4lean took 10018
+[anonymous]:thmDecl FourByFour.Census.from0._proof_1_1: lean4lean took 5508
+[anonymous]:thmDecl FourByFour.Census.from1._proof_1_1: lean4lean took 7523
+[anonymous]:thmDecl FourByFour.Census.from5._proof_1_1: lean4lean took 4590
+[anonymous]:thmDecl FourByFour.Census.match12._proof_1_1: lean4lean took 4559
+[anonymous]:thmDecl FourByFour.Shadow.certified._proof_1_1: lean4lean took 14159
+[anonymous]:thmDecl FourByFour.Strip.distinctPairs._proof_1_1: lean4lean took 5792
+[anonymous]:thmDecl FourByFour.Book.More.traces._proof_1_3: lean4lean took 1448
+[anonymous]:thmDecl FourByFour.Assembly.Result.distinctPairs._proof_1_1: lean4lean took 4820
+[anonymous]:thmDecl FourByFour.all_pairs_zero._proof_1_1: lean4lean took 2707
+[anonymous]:thmDecl FourByFour.Spin.pull3._proof_1_1: lean4lean took 1065
+[anonymous]:thmDecl FourByFour.Spin.pull11._proof_1_1: lean4lean took 1037
+[anonymous]:thmDecl FourByFour.Strip.Flat.bridges._proof_1_2: lean4lean took 1246
+[anonymous]:thmDecl FourByFour.Strip.Flat.di2._proof_1_15: lean4lean took 1070
+[anonymous]:thmDecl FourByFour.Strip.Flat.di0._proof_1_20: lean4lean took 1302
+[anonymous]:thmDecl FourByFour.Strip.Flat.di0._proof_1_13: lean4lean took 1109
+[anonymous]:thmDecl FourByFour.Strip.Flat.di0._proof_1_11: lean4lean took 1381
+[anonymous]:thmDecl FourByFour.Strip.Flat.di1._proof_1_7: lean4lean took 1315
+[anonymous]:thmDecl FourByFour.Strip.Flat.di3._proof_1_21: lean4lean took 1311
+[anonymous]:thmDecl FourByFour.Strip.Flat.di3._proof_1_19: lean4lean took 1009
+[anonymous]:thmDecl FourByFour.Strip.Flat.di3._proof_1_17: lean4lean took 1128
+[anonymous]:thmDecl FourByFour.Strip.Flat.twoHalves._proof_1_7: lean4lean took 1086
+[anonymous]:thmDecl FourByFour.Compression.literal_back._proof_1_4: lean4lean took 1121
+[anonymous]:thmDecl FourByFour.Compression.raw_counts._proof_1_10: lean4lean took 1204
+[anonymous]:thmDecl FourByFour.Compression.endpoints._proof_1_2: lean4lean took 1080
+[anonymous]:thmDecl FourByFour.Compression.endpoints._proof_1_1: lean4lean took 1669
+[anonymous]:thmDecl LabelledSquare.Thirteen.all_orders._proof_1_1: lean4lean took 4333
+checked 35112 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 679.11

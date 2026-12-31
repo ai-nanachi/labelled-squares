@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Triangles and pairs over the integers | Hikaru Nakashima</title>
+<style>
+:root{--text:#132f42;--muted:#4c6572;--main:#006b60;--tint:#d7ede5;--line:#c7d8d5;--brick:#a33708;--ivory:#faf9f3}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--text);font:16px/1.73 "Yu Gothic UI","Meiryo",system-ui,sans-serif}main{margin:auto;width:min(1050px,94%);padding:18px 10px 48px}.mast{font-weight:650;display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--main);font-size:13px;padding:6px 0 14px;border-bottom:2px solid var(--main);flex-wrap:wrap}a{color:var(--main);text-decoration-thickness:1px;text-underline-offset:4px}h1{font-size:clamp(25px,4.5vw,42px);letter-spacing:-.04em;line-height:1.36;margin:.7em 0 .23em}h2{font-size:19px;line-height:1.45;margin:0 0 9px}p{margin:.3em 0 .8em}small,.note,footer{color:var(--muted);font-size:14px}.intro{max-width:52em}button,select,input{font:inherit;accent-color:var(--main);cursor:pointer}button,select{color:var(--text);background:white;border:1px solid #93aca9;border-radius:6px;line-height:1.4;min-height:42px;padding:8px 13px}button[aria-pressed=true]{border-color:var(--main);background:var(--main);color:white}button:hover,select:hover{box-shadow:0 0 0 2px #167a6528}button:focus-visible,select:focus-visible{outline:3px solid #b04d1d;outline-offset:3px}.scenes{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 16px}.slab{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden;min-width:0}.controls{display:flex;gap:12px 20px;flex-wrap:wrap;padding:15px 22px;align-items:center;background:#f0f5f3;border-bottom:1px solid var(--line)}.controls label{display:flex;gap:9px;align-items:center;font-weight:600}.controls input{width:19px;height:19px;margin:0;flex-shrink:0}.controls label:last-child{font-size:14px;line-height:1.5;font-weight:500}.result{display:grid;grid-template-columns:1fr 1.17fr;align-items:start;padding:24px 22px;gap:24px}.result>section{min-width:0}.lead{font-size:clamp(26px,3.9vw,38px);font-variant-numeric:tabular-nums;font-weight:650;color:var(--main);line-height:1.3;overflow-wrap:anywhere}.eyebrow{color:var(--muted);font-weight:600;font-size:14px}.badge{color:var(--brick);font-weight:600}#drawing{display:block;width:100%;max-height:170px;background:#fafbf9;border-radius:8px;margin:12px 0}.stepButtons{display:flex;gap:12px;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}.stepButtons button{min-height:38px;padding:4px 14px}#formula{font-family:Georgia,serif;text-align:center;font-size:18px;overflow-wrap:anywhere;margin:5px 0 12px}.bars{display:grid;gap:10px;margin:16px 0 12px}.row{display:grid;grid-template-columns:58px 1fr minmax(86px,auto);align-items:center;column-gap:8px;font-feature-settings:"tnum";font-weight:600}.row b{font-size:18px}.row strong{text-align:right;overflow-wrap:anywhere}.under{height:13px;background:#f0f3f2;border-radius:8px;overflow:hidden}.under i{display:block;background:var(--main);height:100%;border-radius:7px;min-width:2px}.under.odd i{background:var(--brick)}.callout{background:var(--tint);padding:18px 24px;border-top:1px solid var(--line)}.callout p{margin:0}.red{color:var(--brick)}.scope{font-size:14px;margin-bottom:0}.below{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:25px 0}.below article{border-top:1px solid var(--line);padding-top:17px}.below p{font-size:15px}.op{font-family:Georgia,"Yu Gothic",serif;color:#005b53;background:#eff3ec;padding:10px 12px;margin:11px 0;overflow-wrap:anywhere}details{border:1px solid var(--line);padding:14px 18px;border-radius:8px;margin-top:10px}summary{cursor:pointer;font-weight:650}footer{margin-top:25px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:780px){.result,.below{grid-template-columns:1fr}.controls,.result,.callout{padding:15px}.controls{gap:12px}.result{gap:18px}.scenes button{flex:auto}.row{grid-template-columns:49px 1fr minmax(83px,auto)}}
+@media(max-width:430px){body{font-size:15px}main{width:100%;padding:12px}.result,.controls,.callout{padding:13px}.controls{font-size:14px}.controls label{gap:5px}.controls select{min-height:39px;padding:6px}.scenes button{padding:8px 7px;font-size:14px}.row{grid-template-columns:45px 1fr auto}.row strong{max-width:155px;font-size:14px}.stepButtons{gap:9px}.lead{font-size:24px}}
+</style><style>
+.edition-switch{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;width:100%;padding:10px max(14px,calc((100% - 70rem) / 2));font:500 14px/1.45 system-ui,sans-serif;letter-spacing:0;color:#19424b;background:#ecf4f3;border-bottom:1px solid #c6d9d8}
+.edition-switch span{font-weight:650;margin-right:auto}
+.edition-switch a{display:inline-block;color:#07545b;text-underline-offset:.2em;font-weight:600}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{text-wrap:balance;letter-spacing:-.021em;line-height:1.16;overflow-wrap:break-word}
+html[lang=en] button{letter-spacing:normal;line-height:1.25;overflow-wrap:break-word;white-space:normal}
+html[lang=en] p{letter-spacing:normal}
+html[lang=en] strong,html[lang=en] dd,html[lang=en] div,html[lang=en] header,html[lang=en] span{overflow-wrap:break-word}
+@media(max-width:570px){html[lang=en] h1{font-size:clamp(1.62rem,7.4vw,2.5rem)}
+html[lang=en] h2{font-size:1.15rem}html[lang=en] select{min-width:0;max-width:100%}
+html[lang=en] .edition-switch{gap:5px 14px;font-size:13px}}
+@media print{.edition-switch{display:none}}
+</style><style id="reader-targets">#extra{min-height:24px;min-width:24px;vertical-align:middle}</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style>
+
+
+<div class="edition-switch"><span>D5 · Interactive figure</span><a href="../../index.html#appendix">All figures</a><a href="triangles.html" lang="ja" hreflang="ja">日本語</a></div><main>
+ <header class="mast"><span>Hikaru Nakashima / Integral comparison</span><a href="triangles.pdf">Read the proof ↗</a></header>
+ <h1>Which multiple can be realized?</h1>
+ <p class="intro">For points in the plane, each pair can turn independently. With large tiles, we may only be able to realize the sum of the three pair rotations in a triangle. Which multiple of a prescribed product of rotations can we realize in integral homology?</p>
+ <nav class="scenes" aria-label="Examples">
+  <button data-i="0">12 tiles · two pairs</button>
+  <button data-i="1">12 tiles · three pairs</button>
+  <button data-i="2">13 tiles · three pairs</button>
+  <button data-i="3">11 tiles · forget one</button>
+  <button data-i="4">14 labels · algebra</button>
+ </nav>
+ <div class="slab">
+  <div class="controls">
+   <label>Labels <select id="n" aria-label="Labels"></select></label>
+   <label>Pairs <select id="k" aria-label="Pairs"></select></label>
+   <label>Triangles <select id="j" aria-label="Number of triangles"></select></label>
+   <label><input id="extra" type="checkbox">Also allow twice a sum with one fewer triangle</label>
+  </div>
+  <div class="result">
+   <section>
+    <h2>Expanding a sum of products</h2>
+    <p id="method" class="note"></p>
+    <svg viewBox="0 0 410 145" role="img" aria-label="Bold lines show the chosen edges" id="drawing"></svg>
+    <div id="formula"></div>
+    <div class="stepButtons"><button id="back">← Back</button><span id="which"></span><button id="next">Next →</button></div>
+    <p class="scope" id="sign"></p>
+   </section>
+   <section aria-live="polite">
+    <div class="eyebrow">Least multiple of a product of individual pairs</div><div id="mult" class="lead"></div>
+    <div class="bars" id="bars"></div>
+    <p id="total" class="note"></p>
+    <p id="rules" class="scope"></p>
+   </section>
+  </div>
+  <div class="callout"><h2 id="heading"></h2><p id="caption"></p></div>
+ </div>
+ <div class="below">
+  <article><h2>Reading the bars</h2><p>For example, ℤ/4 with count 165 means there are 165 independent cyclic factors of order 4. The length of a bar is proportional to the count, with a minimum width of two pixels.</p>
+  <p>We measure the quotient of the saturation of the image by the image in the chosen pair coordinates. The configuration space of squares need not have the same torsion.</p></article>
+  <article><h2>Factors of the largest 2-power order</h2>
+   <p>Two triangles give order 4 and three give order 8. Set one label aside, then choose as many remaining labels as there are pairs.</p>
+   <div class="op" id="binom"></div>
+   <p id="odd"></p>
+  </article>
+ </div>
+ <details><summary>The general formula and its range</summary>
+  <p>Each pair is unordered. Interchanging two pairs changes the sign. Take k pairs on n labels and replace j of the pairs by sums of the three edges of a triangle. This figure covers 1 ≤ j ≤ min(k, 4) and n ≥ 2k+j+2.</p>
+  <p>Let f<sub>a</sub>(n) count the ways to choose a objects from n−1. The operator P sends f to the following function.</p>
+  <div class="op">Pf(n) = n(n−1) f(n−2)/2 − n f(n−1) + f(n)</div>
+  <p>2<sup>j</sup> is the first order. For successive orders take the first j counts from f<sub>k</sub>, Pf<sub>k−1</sub>, (P²−1)f<sub>k−2</sub>/2, (P³−3P+2)f<sub>k−3</sub>/6. We use integer arithmetic throughout.</p>
+ </details>
+ <footer>31 December 2026 · Interactive figure<br><a href="triangles.pdf">Formula and proof (PDF)</a></footer>
+</main>
+<script>
+const by = x=>document.getElementById(x);
+const presets=[[12,2,2,true],[12,3,2,false],[13,3,3,true],[11,3,1,false],[14,4,4,false]];
+const notes=[
+ ['Two pairs and a full turn, 12 tiles','We combine two pair rotations with a rotation of the whole board. With four vacancies the resulting quotient has 485 factors of order 2 and 55 of order 4.'],
+ ['Three independent pairs, 12 tiles','The least multiple of one product on three prescribed pairs is 4. Including the two-pair contribution, the degree-3 quotient for 12 tiles has 2,376 factors of order 2 and 220 of order 4.'],
+ ['Three independent pairs, 13 tiles','The first realizable multiple of a prescribed product of three pairs is 8. On the board we can also use a doubled pair with two triangles. This removes the order-3 factors.'],
+ ['Forgetting one of 12 tiles','Passing from 12 to 11 tiles leaves 120 factors of order 2 in the three-pair part. The two-pair part adds 45, giving 165. This excludes new motions available on the 11-tile board.'],
+ ['Fourteen labels in the formula','An example in an abstract integer lattice. No claim about 14 squares in a box is required. Using only products of four triangles also gives factors of order 3.']
+];
+const fmt=n=>n.toLocaleString('en-US');
+function choose(n,a){if(a<0||n<a)return 0n;let x=1n;for(let t=1;t<=a;t++)x=x*BigInt(n+1-t)/BigInt(t);return x}
+function match(n,a){let x=1n;for(let t=1;t<=a;t++)x=x*choose(n-2*(t-1),2)/BigInt(t);return x}
+function op(n,a,t){if(!t)return choose(n-1,a);return choose(n,2)*op(n-2,a,t-1)-BigInt(n)*op(n-1,a,t-1)+op(n,a,t-1)}
+function counts(n,k,j,extra){
+ let row=[];
+ for(let i=0;i<j;i++){
+   let u=t=>op(n,k-i,t);
+   let x=i<2?u(i):i===2?(u(2)-u(0))/2n:(u(3)-3n*u(1)+2n*u(0))/6n;
+   row.push([2**(j-i),x]);
+ }
+ if(!extra&&k===j){let x=0n;for(let t=0;t<k;t++)x=match(n,t)-x;row.push([3,x])}
+ return row
+}
+let part=0;
+function sync(select,low,high,y){
+ let e=by(select);e.replaceChildren();for(let i=low;i<=high;i++)e.add(new Option(i,i));
+ e.value=Math.max(low,Math.min(high,y));
+}
+function set(n,k,j,extra){
+ sync('n',5,30,n);sync('k',1,Math.min(7,Math.floor((n-3)/2)),k);
+ k=Number(by('k').value);sync('j',1,Math.min(4,k,n-2*k-2),j);
+ by('extra').checked=extra;part=0;show();
+}
+function params(){return ['n','k','j'].map(k=>Number(by(k).value)).concat(by('extra').checked)}
+function draw(k,j){
+ const col=['#006b60','#ad420f','#25558a','#775591'];let s='',labels=[],v=part,first=1;
+ for(let i=0;i<k;i++){
+  let x=205+(i-(k-1)/2)*(k>4?56:90),w=k>4?16:23;
+  let A=i<j?[[x-w,94],[x,49],[x+w,94]]:[[x-w,72],[x+w,72]];
+  let tone=i<j?col[i]:'#152e43',choice=i<j?v%3:0;v=Math.floor(v/3);
+  let connectors=i<j?[[0,1],[0,2],[1,2]]:[[0,1]];
+  let [u,b]=connectors[choice];labels.push('('+[first+u,first+b].join(',')+')');
+  connectors.forEach(([h,l],i)=>{
+   let q=A[h],r=A[l];s+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+r[0]+'" y2="'+r[1]+'" stroke="'+(i===choice?tone:'#c3cbc9')+'" stroke-width="'+(i===choice?5:1.8)+'"/>';
+  });
+  A.forEach(([a,c],m)=>{
+   let hot=m===u||m===b;s+='<circle cx="'+a+'" cy="'+c+'" r="10.5" fill="'+(hot?tone:'#e0e9e7')+'"/><text text-anchor="middle" y="'+(c+4)+'" x="'+a+'" font-weight="650" font-size="12" fill="'+(hot?'white':'#415b67')+'">'+(first+m)+'</text>';
+  });first+=A.length;
+ }
+ by('drawing').innerHTML=s;
+ by('formula').textContent=labels.join(' ∧ ');by('which').textContent=(part+1)+' / '+3**j+' terms';
+}
+function show(){
+ let [n,k,j,x]=params();let A=counts(n,k,j,x);let odd=A.find(t=>t[0]===3);
+ by('mult').textContent=fmt(2**j*(odd?3:1))+' ×';
+ by('total').textContent='Pair choices · '+fmt(match(n,k))+'. Number of factors · '+fmt(A.reduce((v,t)=>v+t[1],0n))+'.';
+ by('rules').textContent='The formula needs at least '+(2*k+j+2)+' labels. Current count · '+n+'.';
+ let m=A.reduce((m,v)=>v[1]>m?v[1]:m,0n);
+ by('bars').innerHTML=A.map(([d,v])=>'<div class="row"><b>ℤ/'+d+'</b><span class="under '+(d===3?'odd':'')+'"><i style="width:'+Number(v*10000n/m)/100+'%"></i></span><strong>'+fmt(v)+'</strong></div>').join('');
+ by('binom').textContent=fmt(n-1)+' choose '+k+' gives '+fmt(A[0][1])+' choices';
+ by('odd').textContent=(k!==j?'An ordinary edge remains, so there are no factors of order 3. Allowing the doubled sums leaves the counts unchanged.':x?'The doubled sums remove the factors of order 3.':'Every factor is a triangle, with no doubled sums allowed. Factors of order 3 appear and the least multiple triples.');
+ by('method').textContent='Triangles · '+j+' and ordinary edges · '+(k-j)+'. The sum expands into '+(3**j)+' products.';
+ by('sign').textContent='Choose 1 bold edge in each diagram. Interchanging two pairs reverses the sign of the product.';
+ const s=presets.findIndex(p=>p.every((a,i)=>a===params()[i]));
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',s===i));
+ let N=notes[s]||['General lattice calculation','These parameters illustrate the formula. To realize the same motions in a box would require a separate geometric proof.'];
+ by('heading').textContent=N[0];by('caption').textContent=N[1];draw(k,j)
+}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>set(...presets[+b.dataset.i]);
+for(let k of ['n','k','j','extra'])by(k).onchange=()=>set(...params());
+for(let [name,h]of [['back',-1],['next',1]])by(name).onclick=()=>{
+ let [n,k,j]=params();part=(part+h+3**j)%3**j;draw(k,j)
+};
+set(...presets[2]);
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="triangles.pdf">D5 · Paper (PDF)</a><a style="color:#135868" href="../../CONTENTS.md">Contents</a><a style="color:#135868" href="../../figures.html#D5">English guide</a></div></html>

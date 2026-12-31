@@ -1,0 +1,7 @@
+* -text
+*.pdf binary
+*.png binary
+*.xz binary
+*.zip binary
+*.lean linguist-language=Lean
+first-report/compact/* linguist-generated=true

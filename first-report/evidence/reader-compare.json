@@ -1,0 +1,39 @@
+{
+  "method": "Compare types and reachable definitions at each target. Ignore binder names and implicitness, proof terms and opaque bodies. Use names in the first pass. In the second pass address project-generated match_N and _proof_N auxiliaries by kind, universe parameters, type and definition when present.",
+  "targets": 473,
+  "lean": {
+    "githash": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "version": "4.37.0-rc1"
+  },
+  "compact_sha256": "03450fff84ff21962f55dd4159f3455b6a7a77b71ea3f3c2e30b3d28f840fae2",
+  "split_sha256": "f4a5ecabff1afb32c4ab9fdb477038637b02fe415f46dff341a6827496bf085b",
+  "named": {
+    "changed_target_types": [],
+    "changed_reference_count": 91,
+    "changed_reference_examples": [
+      "[\"FourByFour\",\"Fence\",\"cutBack\",\"_f\"]",
+      "[\"FourByFour\",\"Fence\",\"cutBack\",\"match_1\"]",
+      "[\"FourByFour\",\"Fence\",\"indices\",\"_f\"]",
+      "[\"FourByFour\",\"Fence\",\"indices\",\"match_1\"]",
+      "[\"FourByFour\",\"Fence\",\"prune\"]",
+      "[\"FourByFour\",\"Schedule\",\"atStart\",\"_f\"]"
+    ],
+    "compact_auxiliaries": 0,
+    "split_auxiliaries": 0,
+    "compact_symbols": 8438,
+    "split_symbols": 8474,
+    "compact_interface": "313771c21f8862904d3b3ab8a2ad73af129ac7bc72b535272df74a6e066e9ffc",
+    "split_interface": "3fddf91462c7c5544505a5ff6344b6b51001721abeeafefb51ec1bbd6e9616e6"
+  },
+  "normalized": {
+    "changed_target_types": [],
+    "changed_reference_count": 0,
+    "changed_reference_examples": [],
+    "compact_auxiliaries": 368,
+    "split_auxiliaries": 404,
+    "compact_symbols": 8070,
+    "split_symbols": 8070,
+    "compact_interface": "41a05d7ef1f949f155eef165b7cfa8f54b614bc3a05ad7331b8aff38ef58781c",
+    "split_interface": "41a05d7ef1f949f155eef165b7cfa8f54b614bc3a05ad7331b8aff38ef58781c"
+  }
+}

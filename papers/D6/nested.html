@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ja"><head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9・10・11枚で何が変わるか | Hikaru Nakashima</title>
+<style>
+:root{--bg:#f6f5ef;--paper:#fff;--ink:#15304a;--muted:#476176;--green:#006857;--light:#e1f1ec;--border:#d1dedc;--deep:#125249;--rust:#933f19;--tan:#ffe1b5}
+*{box-sizing:border-box}body{font-family:system-ui,"Yu Gothic","Noto Sans JP",sans-serif;color:var(--ink);line-height:1.7;background:var(--bg);margin:0;font-size:14px;font-variant-numeric:tabular-nums}
+main{max-width:1070px;margin:auto;padding:20px 26px 32px}header,footer{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;color:var(--muted);border-bottom:1px solid var(--border);font-size:12px;font-weight:650;padding:6px 0 14px;letter-spacing:.035em}
+header strong,a{color:var(--green)}h1{font-size:clamp(25px,3.2vw,36px);line-height:1.4;margin:23px 0 8px;letter-spacing:.02em}h2{font-size:19px;margin:0 0 7px;line-height:1.4}h3{font-size:16px;margin:15px 0 5px}p{margin:4px 0 13px}.lead{max-width:900px}.cards{display:grid;gap:13px;grid-template-columns:1fr 1fr 1fr;margin-top:17px}.card,section{background:white;border:1px solid var(--border);border-radius:16px;padding:18px 21px;min-width:0}.card b{font-size:18px;color:var(--green)}.card p{margin:6px 0 0;font-size:13px}.card.focus{border-top:3px solid var(--green);padding-top:16px}
+section{margin-top:15px}.row{display:grid;grid-template-columns:minmax(275px,1fr) minmax(310px,1.1fr);gap:28px;align-items:start}.boardarea{padding:9px 14px 12px;background:#f1f5f4;border-radius:13px;border:1px solid #dfe8e6;min-width:0}
+#picture{display:block;max-width:425px;width:100%;margin:0 auto}svg text{font-family:system-ui,"Yu Gothic",sans-serif;dominant-baseline:central;font-weight:650}
+.tool{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}button,select{border:1px solid #b4c8cc;min-height:38px;cursor:pointer;font-family:inherit;font-size:14px;line-height:1.4;color:var(--ink);font-weight:610;padding:7px 13px;background:white;border-radius:9px}button[aria-pressed=true],#play{background:var(--green);border-color:var(--green);color:white}button:hover{border-color:var(--green)}:focus-visible{outline:3px solid #df8b24;outline-offset:2px}button:disabled{opacity:.45;cursor:default}input[type=range]{accent-color:var(--green);width:100%;height:24px;cursor:pointer;display:block;margin:6px 0}
+.note{color:var(--muted);font-size:12px;line-height:1.75}.steps{display:flex;gap:5px;flex-wrap:wrap;margin:14px 0}.steps button{flex:1;white-space:nowrap}
+.swatch{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+#prog{border-left:3px solid var(--green);padding:6px 11px 7px;background:var(--light);font-weight:650;color:var(--deep);margin:12px 0}
+#reading{font-weight:620;font-size:13px}.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;color:var(--muted);font-size:12px}
+.focusbox{border-radius:10px;padding:13px 15px;background:var(--light);margin:12px 0}.focusbox p{margin:4px 0 0}
+.star{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:start}.fields{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.fields label{font-size:13px;font-weight:600;color:var(--muted)}.fields select{margin-left:6px;min-width:60px}
+#counts{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin:10px 0}
+#counts div{padding:10px 12px;border:1px solid var(--border);border-radius:10px}
+#counts strong{display:block;font-size:22px;line-height:1.4;color:var(--green)}.calc{font-size:16px;font-weight:650;line-height:1.6;letter-spacing:.02em;margin:13px 0;color:var(--green)}
+code{font-family:ui-monospace,monospace;color:var(--green)}footer{border-top:1px solid var(--border);border-bottom:0;margin-top:20px;padding:13px 0}.hscroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}td,th{padding:6px;border-bottom:1px solid var(--border);text-align:right}th{color:var(--muted);font-size:12px}th:first-child,td:first-child{text-align:left}
+details{padding:7px 0}summary{cursor:pointer;font-weight:630;color:var(--green)}
+@media(max-width:760px){main{padding:12px 12px 26px}.row,.star{display:block}.cards{display:flex;flex-direction:column;gap:7px}.card,.card.focus{padding:10px 12px}.card p{margin:2px 0 0}.card b{font-size:16px}.boardarea{padding:5px 9px 10px;margin-bottom:15px}section{padding:15px 12px}.tool{gap:4px}.steps button,button{font-size:13px;padding:7px 9px}.steps{gap:4px}.fields select{padding:5px 6px;margin-left:4px;min-width:51px}.fields{gap:7px}.note,.legend{font-size:12px}.star>div+div{margin-top:16px}}
+</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style></head>
+<body>
+<details lang="en" class="hs-help"><summary>English · Using this figure</summary><a class="hs-read-en" href="nested-en.html" hreflang="en" style="display:block;width:fit-content;padding:.6em 0;color:#085355;font-size:1.06em;font-weight:600;text-underline-offset:.17em">Open the interactive figure in English →</a><strong>From nine to eleven squares</strong><p>Select Outer circuit, Inner pair or Inner six. Drag the slider to examine the motion. The eleven-square calculation gives an intermediate bound. D14 improves it to 36.</p><dl><div><dt lang="ja">再生</dt><dd>Play</dd></div><div><dt lang="ja">外側を一周</dt><dd>Outer circuit</dd></div><div><dt lang="ja">内側の2枚 / 内側の6枚</dt><dd>Inner motion with 2 or 6 tiles</dd></div><div><dt lang="ja">最初に戻す / 最終配置</dt><dd>Start / final position</dd></div><div><dt lang="ja">目印</dt><dd>Marker</dd></div></dl></details>
+<main>
+<header><strong>HARD SQUARES　/　9・10・11</strong><span>Hikaru Nakashima　・　図解付録</span></header>
+<h1>1枚増えると、何が難しくなるか</h1>
+<p class="lead">駒の中心からほかの3枚を見る角度を同時に記録します。3つの独立な動きを組み合わせたときの整数の記録を、4×4の箱に収めたまま、どこまで作れるでしょうか。5点が一直線に並ばない点配置の記録と比べます。</p>
+<div class="cards">
+<div class="card"><b>9枚まで</b><p>比較先の整数の記録をすべて作れます。10枚の運動から1枚を取り除くのが鍵です。</p></div>
+<div class="card focus"><b>10枚</b><p>全体を2倍すれば必ず作れます。元の倍率で作れない記録があるかは、10個の偶奇の問題に絞れました。</p></div>
+<div class="card"><b>11枚</b><p>5種類の証拠を得ました。ここでは144倍で十分です。D14で36倍に改善され、最小値は未確定です。</p></div>
+</div>
+<section class="row"><div class="boardarea">
+<svg id="picture" viewBox="0 0 404 404" role="img" aria-label="正方形の運動を示す盤面"></svg>
+<div class="legend" id="legend"></div>
+<input id="time" type="range" step=".005" value="0" min="0" max="52" aria-label="手順を進める">
+<div class="tool"><div class="tool"><button id="play">再生</button><button id="prev">1つ戻る</button><button id="next">1つ進む</button></div><span id="reading"></span></div>
+</div>
+<div>
+<h2>10枚で使う3つの動き</h2>
+<p>各ボタンは別々の円周パラメータを表します。3つの手順を続けて実行する動画ではありません。</p>
+<div class="steps" id="modes"><button>外側を一周</button><button>内側の2枚</button><button>内側の6枚</button></div>
+<div id="prog"></div><p id="explain"></p><div class="focusbox"><strong id="clockTitle"></strong><p id="clockText"></p></div>
+<div class="tool"><button id="reset">最初に戻す</button><button id="finish">最終配置</button></div>
+<p class="note" id="comment"></p>
+</div>
+</section>
+<section>
+<h2>11枚の証拠を1つ作る</h2>
+<p>中心となる2枚と、目印の1枚を選びます。指定した形の角度記録を144倍すると、3種類のサイクルの番号を付け替えて整数で足し引きしたもので表せます。ここでは実際の係数163項を使用します。</p>
+<div class="star"><div>
+<div class="fields"><label>1枚目<select id="a"></select></label><label>2枚目<select id="b"></select></label><label>目印<select id="k"></select></label></div>
+<div id="counts"><div>照合した成分<strong id="matched"></strong></div><div>ゼロでない成分<strong id="nonzero"></strong></div></div>
+<div id="target"></div>
+<div class="calc">395 × 5,040 − 1,990,656 = 144</div>
+<p class="note">全1,320成分を検査します。163は動かす手数ではなく、整数係数がゼロでない項の個数です。盤面のサイクル自体の検証は同梱のPythonプログラムで行います。</p>
+</div><div><div class="hscroll"><table><thead><tr><th>中心</th><th>葉を小さい順に3枚</th><th>値</th></tr></thead><tbody id="tlist"></tbody></table></div>
+<details><summary>五つの証拠がどう効くのか</summary>
+<p>最初の3種類で、どの記録にも144倍で足りることを示します。4つ目は、276成分のうち230成分で48倍に下げます。5つ目でさらに45成分を加え、275成分で48倍、1成分だけが144倍となりました。</p>
+<p>ここで数えたのは、確認した構成で作れる角度記録の範囲です。研究対象の空間では、ほかの作り方で倍率がさらに小さくなる可能性があります。</p></details>
+</div></div></section>
+<footer><span>2026年12月31日　・　図解付録</span><a href="nested.pdf">英語の証明を開く</a></footer>
+</main>
+<script>
+const scenes=[[[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,3],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,2],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,1],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[1,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,3],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,2],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[2,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[1,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,3],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[3,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[2,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[1,3]],[[1,0],[2,1],[3,0],[3,1],[1,2],[2,2],[0,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[0,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[1,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[2,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[0,1],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[0,0],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[1,0],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[0,2],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[0,1],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[0,0],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,3]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,2]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,1]],[[1,1],[2,2],[3,1],[3,2],[1,3],[2,3],[3,0],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,0],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,1],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,2],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[2,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,0],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,1],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[1,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[2,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,0],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[0,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[1,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[2,0]],[[0,1],[1,2],[2,1],[2,2],[0,3],[1,3],[3,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[3,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[2,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[1,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[3,2],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[3,3],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[2,3],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[3,1],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[3,2],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[3,3],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,0]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,1]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,2]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2],[0,3],[1,3],[2,3],[3,3]]],[[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2]],[[1,0],[1,1],[2,0],[2,1],[0,2],[1,2]],[[1,0],[0,1],[2,0],[2,1],[0,2],[1,2]],[[1,1],[0,1],[2,0],[2,1],[0,2],[1,2]],[[1,1],[0,0],[2,0],[2,1],[0,2],[1,2]],[[0,1],[0,0],[2,0],[2,1],[0,2],[1,2]],[[0,1],[1,0],[2,0],[2,1],[0,2],[1,2]],[[0,0],[1,0],[2,0],[2,1],[0,2],[1,2]],[[0,0],[1,1],[2,0],[2,1],[0,2],[1,2]]],[[[0,0],[2,0],[0,1],[2,1],[0,2],[1,2]],[[1,0],[2,0],[0,1],[2,1],[0,2],[1,2]],[[1,0],[2,0],[0,0],[2,1],[0,2],[1,2]],[[1,0],[2,0],[0,0],[2,2],[0,2],[1,2]],[[1,0],[2,1],[0,0],[2,2],[0,2],[1,2]],[[2,0],[2,1],[0,0],[2,2],[0,2],[1,2]],[[2,0],[2,1],[0,0],[2,2],[0,1],[1,2]],[[2,0],[2,1],[0,0],[2,2],[0,1],[0,2]],[[2,0],[2,1],[0,0],[1,2],[0,1],[0,2]],[[2,0],[2,1],[1,0],[1,2],[0,1],[0,2]],[[2,0],[2,1],[1,0],[1,2],[0,0],[0,2]],[[2,0],[2,2],[1,0],[1,2],[0,0],[0,2]],[[2,1],[2,2],[1,0],[1,2],[0,0],[0,2]],[[2,1],[2,2],[2,0],[1,2],[0,0],[0,2]],[[2,1],[2,2],[2,0],[1,2],[0,0],[0,1]],[[2,1],[2,2],[2,0],[0,2],[0,0],[0,1]],[[2,1],[1,2],[2,0],[0,2],[0,0],[0,1]],[[2,1],[1,2],[2,0],[0,2],[1,0],[0,1]],[[2,1],[1,2],[2,0],[0,2],[1,0],[0,0]],[[2,2],[1,2],[2,0],[0,2],[1,0],[0,0]],[[2,2],[1,2],[2,1],[0,2],[1,0],[0,0]],[[2,2],[1,2],[2,1],[0,2],[2,0],[0,0]],[[2,2],[1,2],[2,1],[0,1],[2,0],[0,0]],[[2,2],[0,2],[2,1],[0,1],[2,0],[0,0]],[[1,2],[0,2],[2,1],[0,1],[2,0],[0,0]],[[1,2],[0,2],[2,1],[0,1],[2,0],[1,0]],[[1,2],[0,2],[2,1],[0,0],[2,0],[1,0]],[[1,2],[0,2],[2,2],[0,0],[2,0],[1,0]],[[1,2],[0,2],[2,2],[0,0],[2,1],[1,0]],[[1,2],[0,2],[2,2],[0,0],[2,1],[2,0]],[[1,2],[0,1],[2,2],[0,0],[2,1],[2,0]],[[0,2],[0,1],[2,2],[0,0],[2,1],[2,0]],[[0,2],[0,1],[1,2],[0,0],[2,1],[2,0]],[[0,2],[0,1],[1,2],[1,0],[2,1],[2,0]],[[0,2],[0,0],[1,2],[1,0],[2,1],[2,0]],[[0,2],[0,0],[1,2],[1,0],[2,2],[2,0]],[[0,2],[0,0],[1,2],[1,0],[2,2],[2,1]],[[0,2],[0,0],[1,2],[2,0],[2,2],[2,1]],[[0,1],[0,0],[1,2],[2,0],[2,2],[2,1]],[[0,1],[0,0],[0,2],[2,0],[2,2],[2,1]],[[0,1],[0,0],[0,2],[2,0],[1,2],[2,1]],[[0,1],[1,0],[0,2],[2,0],[1,2],[2,1]],[[0,0],[1,0],[0,2],[2,0],[1,2],[2,1]],[[0,0],[1,0],[0,2],[2,0],[1,2],[2,2]],[[0,0],[1,0],[0,2],[2,1],[1,2],[2,2]],[[0,0],[2,0],[0,2],[2,1],[1,2],[2,2]],[[0,0],[2,0],[0,1],[2,1],[1,2],[2,2]],[[0,0],[2,0],[0,1],[2,1],[0,2],[2,2]],[[0,0],[2,0],[0,1],[2,1],[0,2],[1,2]]]],recipe=[["small",-1975,0,1,2],["small",395,0,1,3],["small",395,0,1,4],["small",395,0,1,5],["small",395,0,1,6],["small",395,0,1,7],["small",395,0,1,8],["small",395,0,1,9],["small",395,0,1,10],["small",395,0,2,3],["small",395,0,2,4],["small",395,0,2,5],["small",395,0,2,6],["small",395,0,2,7],["small",395,0,2,8],["small",395,0,2,9],["small",395,0,2,10],["difference",-72,0,1,2,3,4,5],["sum",4,0,1,2,3,4,5],["difference",-72,0,1,2,3,4,6],["sum",4,0,1,2,3,4,6],["difference",-72,0,1,2,3,4,7],["sum",4,0,1,2,3,4,7],["difference",36,0,1,2,3,5,6],["sum",-2,0,1,2,3,5,6],["difference",36,0,1,2,3,5,7],["sum",-2,0,1,2,3,5,7],["difference",36,0,1,2,3,6,7],["sum",-2,0,1,2,3,6,7],["difference",36,0,1,2,4,5,6],["sum",-2,0,1,2,4,5,6],["difference",36,0,1,2,4,5,7],["sum",-2,0,1,2,4,5,7],["difference",36,0,1,2,4,6,7],["sum",-2,0,1,2,4,6,7],["difference",-288,0,1,2,5,6,7],["sum",16,0,1,2,5,6,7],["difference",108,0,1,3,5,6,7],["sum",-6,0,1,3,5,6,7],["difference",108,0,1,4,5,6,7],["sum",-6,0,1,4,5,6,7],["difference",108,0,2,3,5,6,7],["sum",-6,0,2,3,5,6,7],["difference",108,0,2,4,5,6,7],["sum",-6,0,2,4,5,6,7],["difference",-216,0,3,4,5,6,7],["sum",12,0,3,4,5,6,7],["difference",-54,1,0,2,3,5,6],["sum",3,1,0,2,3,5,6],["difference",-54,1,0,2,3,5,7],["sum",3,1,0,2,3,5,7],["difference",-54,1,0,2,3,6,7],["sum",3,1,0,2,3,6,7],["difference",-54,1,0,2,4,5,6],["sum",3,1,0,2,4,5,6],["difference",-54,1,0,2,4,5,7],["sum",3,1,0,2,4,5,7],["difference",-54,1,0,2,4,6,7],["sum",3,1,0,2,4,6,7],["difference",108,1,0,2,5,6,7],["sum",-6,1,0,2,5,6,7],["difference",54,1,0,3,4,5,6],["sum",-3,1,0,3,4,5,6],["difference",54,1,0,3,4,5,7],["sum",-3,1,0,3,4,5,7],["difference",54,1,0,3,4,6,7],["sum",-3,1,0,3,4,6,7],["difference",54,1,2,3,4,5,6],["sum",-3,1,2,3,4,5,6],["difference",54,1,2,3,4,5,7],["sum",-3,1,2,3,4,5,7],["difference",54,1,2,3,4,6,7],["sum",-3,1,2,3,4,6,7],["difference",-108,1,3,4,5,6,7],["sum",6,1,3,4,5,6,7],["difference",-54,2,0,1,3,5,6],["sum",3,2,0,1,3,5,6],["difference",-54,2,0,1,3,5,7],["sum",3,2,0,1,3,5,7],["difference",-54,2,0,1,3,6,7],["sum",3,2,0,1,3,6,7],["difference",-54,2,0,1,4,5,6],["sum",3,2,0,1,4,5,6],["difference",-54,2,0,1,4,5,7],["sum",3,2,0,1,4,5,7],["difference",-54,2,0,1,4,6,7],["sum",3,2,0,1,4,6,7],["difference",108,2,0,1,5,6,7],["sum",-6,2,0,1,5,6,7],["difference",54,2,0,3,4,5,6],["sum",-3,2,0,3,4,5,6],["difference",54,2,0,3,4,5,7],["sum",-3,2,0,3,4,5,7],["difference",54,2,0,3,4,6,7],["sum",-3,2,0,3,4,6,7],["difference",54,2,1,3,4,5,6],["sum",-3,2,1,3,4,5,6],["difference",54,2,1,3,4,5,7],["sum",-3,2,1,3,4,5,7],["difference",54,2,1,3,4,6,7],["sum",-3,2,1,3,4,6,7],["difference",-108,2,3,4,5,6,7],["sum",6,2,3,4,5,6,7],["difference",-54,3,0,1,4,5,6],["sum",3,3,0,1,4,5,6],["difference",-54,3,0,1,4,5,7],["sum",3,3,0,1,4,5,7],["difference",-54,3,0,1,4,6,7],["sum",3,3,0,1,4,6,7],["difference",162,3,0,1,5,6,7],["sum",-9,3,0,1,5,6,7],["difference",-54,3,0,2,4,5,6],["sum",3,3,0,2,4,5,6],["difference",-54,3,0,2,4,5,7],["sum",3,3,0,2,4,5,7],["difference",-54,3,0,2,4,6,7],["sum",3,3,0,2,4,6,7],["difference",162,3,0,2,5,6,7],["sum",-9,3,0,2,5,6,7],["difference",-108,3,0,4,5,6,7],["sum",6,3,0,4,5,6,7],["difference",108,3,1,2,4,5,6],["sum",-6,3,1,2,4,5,6],["difference",108,3,1,2,4,5,7],["sum",-6,3,1,2,4,5,7],["difference",108,3,1,2,4,6,7],["sum",-6,3,1,2,4,6,7],["difference",-324,3,1,2,5,6,7],["sum",18,3,1,2,5,6,7],["difference",54,3,1,4,5,6,7],["sum",-3,3,1,4,5,6,7],["difference",54,3,2,4,5,6,7],["sum",-3,3,2,4,5,6,7],["difference",-54,4,0,1,3,5,6],["sum",3,4,0,1,3,5,6],["difference",-54,4,0,1,3,5,7],["sum",3,4,0,1,3,5,7],["difference",-54,4,0,1,3,6,7],["sum",3,4,0,1,3,6,7],["difference",162,4,0,1,5,6,7],["sum",-9,4,0,1,5,6,7],["difference",-54,4,0,2,3,5,6],["sum",3,4,0,2,3,5,6],["difference",-54,4,0,2,3,5,7],["sum",3,4,0,2,3,5,7],["difference",-54,4,0,2,3,6,7],["sum",3,4,0,2,3,6,7],["difference",162,4,0,2,5,6,7],["sum",-9,4,0,2,5,6,7],["difference",-108,4,0,3,5,6,7],["sum",6,4,0,3,5,6,7],["difference",108,4,1,2,3,5,6],["sum",-6,4,1,2,3,5,6],["difference",108,4,1,2,3,5,7],["sum",-6,4,1,2,3,5,7],["difference",108,4,1,2,3,6,7],["sum",-6,4,1,2,3,6,7],["difference",-324,4,1,2,5,6,7],["sum",18,4,1,2,5,6,7],["difference",54,4,1,3,5,6,7],["sum",-3,4,1,3,5,6,7],["difference",54,4,2,3,5,6,7],["sum",-3,4,2,3,5,6,7]];
+const $=s=>document.getElementById(s),ns='http://www.w3.org/2000/svg',svg=$('picture');
+let step=0,mode=0,length=52,playing=false,last,frame=0,tiles=[],patch;
+const ink='#15304a',green='#006857',soft='#cfe6df',gold='#ffda98';
+function draw(parent,name,o){
+ const p=document.createElementNS(ns,name);
+ Object.entries(o).forEach(([k,v])=>p.setAttribute(k,v));parent.appendChild(p);return p
+}
+const blurbs=[
+ ['3×3の枠は向きを変えません。まず右に1マス平行移動し、外の4枚を上の列から左の列に移します。これを異なる向きで4回繰り返します。',
+  '外側の4枚も最後は元の位置へ',
+  '外の駒を含むどのペアも、相手のまわりを1回まわります。枠の中のペアは一緒に平行移動するので、互いにまわりません。',
+  '枠の内側は6枚がどこにいても動かせるように、3×3全体を確保します。枠が移動中は外側に4枚までしか置けません。'],
+ ['2枚を2×2の対角に置き、一歩ずつ交互に進めます。ほかの4枚は外に置いたままです。',
+  '0番と1番のペアだけが一周','2枚が元に戻るまで8手です。この運動は3×3の枠の中だけで完結します。',
+  '外の4枚は省略しています。この8手は12・13枚の第一報で扱った8手とは別の動きです。'],
+ ['6枚を3×3の外周に置き、空きマスに順番に移します。一周を終えると、すべての番号が元の位置に戻ります。',
+  '内側の15ペアすべてが一周','外周を進む順序が入れ替わらず、どの2枚を選んでも相互の巻き数が1になります。',
+  '開始配置は内側の2枚の例と異なります。証明では経路を使って同じ基点へ移しています。']
+];
+function setMode(q){
+ stop();mode=q;step=0;let s=scenes[mode],n=mode?3:4;length=s.length-1;$('time').max=length;
+ [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+ $('explain').textContent=blurbs[mode][0];$('clockTitle').textContent=blurbs[mode][1];$('clockText').textContent=blurbs[mode][2];
+ $('comment').textContent=blurbs[mode][3];
+ let L=[[green,mode===1?'動かす2枚':mode===2?'外周の6枚':'内側の6枚']];
+ if(!mode)L.push([gold,'外側の4枚']);if(mode===1)L.push([soft,'静止した4枚']);
+ $('legend').innerHTML=L.map(([c,a])=>'<span><i class="swatch" style="background:'+c+'"></i>'+a+'</span>').join('');
+ svg.replaceChildren();draw(svg,'rect',{x:6,y:6,width:392,height:392,rx:10,fill:ink});
+ let area=384/n;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)draw(svg,'rect',{x:10+x*area+1,y:10+y*area+1,width:area-2,height:area-2,rx:5,fill:'#e1eaf0'});
+ if(!mode)patch=draw(svg,'rect',{width:area*3-4,height:area*3-4,fill:'#c8e3dd',stroke:green,'stroke-width':3,rx:7});
+ tiles=[];
+ for(let j=0;j<s[0].length;j++){
+   let l=draw(svg,'g',{});tiles.push(l);let color=!mode&&j>5?gold:mode===1&&j>1?soft:green;
+   draw(l,'rect',{x:3,y:3,width:area-6,height:area-6,fill:color,rx:7,stroke:color===soft?'#89b4a9':color,'stroke-width':1});
+   let tt=draw(l,'text',{x:area/2,y:area/2,'text-anchor':'middle','font-size':area*.31,fill:color===green?'#fff':ink});tt.textContent=j
+ }
+ display()
+}
+function display(){
+ let S=scenes[mode],j=Math.min(length-1,Math.floor(step)),f=step-j,n=mode?3:4,d=384/n;
+ for(let a=0;a<tiles.length;a++){
+   let p=S[j][a],q=S[j+1][a];
+   const x=10+(p[0]+(q[0]-p[0])*f)*d,y=10+(n-1-p[1]-(q[1]-p[1])*f)*d;
+   tiles[a].setAttribute('transform','translate('+x+' '+y+')');
+   if(!mode&&!a){patch.setAttribute('x',x+2);patch.setAttribute('y',y-2*d+2)}
+ }
+ $('time').value=step;$('prev').disabled=step===0;$('next').disabled=step===length;
+ $('reading').textContent=Math.floor(step)+' / '+length;
+ if(step===length){$('prog').textContent='一周完了　すべての駒が出発点に戻りました。';return}
+ let a=S[j].findIndex((v,h)=>v[0]!==S[j+1][h][0]||v[1]!==S[j+1][h][1]);
+ let u=S[j][a],v=S[j+1][a],dir=v[0]>u[0]?'右':v[0]<u[0]?'左':v[1]>u[1]?'上':'下';
+ $('prog').textContent=(mode?'第'+(j+1)+'手　':'第'+(1+Math.floor(j/13))+'区間　')+(!mode&&j%13===0?'枠を':a+'番を')+dir+'へ'
+}
+function stop(){playing=false;cancelAnimationFrame(frame);$('play').textContent='再生'}
+function tick(t){if(!playing)return;step=Math.min(length,step+Math.min(t-last,60)/(mode===1?645:!mode&&Math.floor(step)%13===0?680:344));last=t;display();if(step===length)stop();else frame=requestAnimationFrame(tick)}
+$('play').onclick=()=>{if(playing){stop();return}if(step===length)step=0;playing=true;$('play').textContent='一時停止';last=performance.now();frame=requestAnimationFrame(tick)};
+function seek(t){stop();step=Math.max(0,Math.min(length,t));display()}
+$('prev').onclick=()=>seek(Math.ceil(step)-1);$('next').onclick=()=>seek(Math.floor(step)+1);$('time').oninput=e=>seek(+e.target.value);
+$('reset').onclick=()=>seek(0);$('finish').onclick=()=>seek(length);
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>setMode(i));setMode(0);
+const fields=['a','b','k'];let active=[1,2,0];
+function flagchange(){
+ let i=fields.indexOf(this.id),v=+this.value,j=active.indexOf(v);
+ if(j!==-1)active[j]=active[i];active[i]=v;fields.forEach((f,k)=>$(f).value=active[k]);calc()
+}
+for(let f of fields){for(let i=0;i<11;i++)$(f).add(new Option(i,i));$(f).value=active[fields.indexOf(f)];$(f).onchange=flagchange}
+function calc(){
+ let [a,b,k]=active,N=Array.from({length:11},(_,x)=>x),rel=[k,a,b,...N.filter(i=>!active.includes(i))];
+ let coeffs=recipe.map(([name,t,y,...Z])=>{
+   let j=rel[y],W=Z.map(v=>rel[v]),C=N.map(i=>i===j?0:W.includes(i)?1:2);
+   return [t,C,name==='small'?[0,0,720]:name==='difference'?[0,13824,-13824]:[0,-248832,-248832]]
+ });
+ const sign=(x,y,z)=>x===y||x===z||y===z?0:(x>y)^(y>z)^(x>z)?-1:1;
+ const m=N.map(i=>i===k?0:i===a||i===b?1:2);
+ let report='',tested=0,nnz=0;
+ for(let i of N)for(let x=0;x<=8;x++)for(let y=x+1;y<=9;y++)for(let z=y+1;z<11;z++){
+   if(i===x||i===y||i===z)continue;
+   let h=m[i]===1?144*sign(m[x],m[y],m[z]):0,w=0;
+   for(let [t,C,H]of coeffs)w+=t*H[C[i]]*sign(C[x],C[y],C[z]);
+   if(h!==w)throw Error('inconsistent star');
+   tested++;if(w){if(nnz<8)report+='<tr><td>'+i+'</td><td>'+[x,y,z].join('、')+'</td><td>'+(w>0?'+':'')+w+'</td></tr>';nnz++}
+ }
+ $('matched').textContent=tested.toLocaleString('ja-JP')+' / 1,320';$('nonzero').textContent=nnz;
+ $('target').textContent='中心が '+a+' 番か '+b+' 番で、葉にもう片方と目印の '+k+' 番が入るときだけ値が残ります。表は最初の8件です。';
+ $('tlist').innerHTML=report;
+}
+calc()
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="nested.pdf">D6 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#D6">English guide</a></div></body></html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ja"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>倍率4を見つけるには｜4点の角度と対称性</title>
+<style>
+:root{--ink:#112f40;--muted:#46606b;--teal:#006957;--mint:#e4f3ed;--edge:#c6d7d7;--stone:#f6f6f1;--rust:#9c3e16;--rose:#fff1de}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.72 system-ui,"Yu Gothic",sans-serif;background:var(--stone)}main,header{width:min(calc(100% - 38px),1050px);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--edge);padding:15px 0;margin-bottom:36px}header span,.k{font-size:.72rem;color:var(--teal);font-weight:750;letter-spacing:.14em;text-transform:uppercase}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(1.9rem,4.3vw,3.4rem);letter-spacing:-.035em;line-height:1.22;margin:.22em 0 .41em}
+p{max-width:53em}a{color:var(--teal);font-weight:bold;text-underline-offset:.2em}section{background:white;border:1px solid var(--edge);margin:24px 0;border-radius:14px;padding:clamp(16px,3vw,32px)}.lead{font-size:1.04em}.muted,small{color:var(--muted);font-size:.88rem}.buttons{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0}button,input,textarea,select{font:inherit;min-width:0;max-width:100%;border:1px solid var(--edge);background:#fff;color:inherit;border-radius:7px;padding:8px 13px}
+button{cursor:pointer;font-size:.9rem;font-weight:bold;line-height:1.5}button:hover{background:var(--mint)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #e1933e;outline-offset:3px}
+button[aria-pressed=true],button.main{background:var(--teal);border-color:var(--teal);color:white}h2{font-size:clamp(1.2rem,3.1vw,1.64rem);letter-spacing:-.02em;line-height:1.4;margin:.18em 0 .38em}
+.call{background:var(--mint);color:var(--teal);border-radius:10px;padding:15px 20px;display:flex;gap:17px;align-items:center;margin:16px 0}
+.call strong{font:700 2.8rem/1.1 Georgia,serif;min-width:2.6ch;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.call[data-m="4"]{background:var(--rose);color:var(--rust)}
+#pairs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.pair{font-size:.86rem;text-align:center;border:1px solid var(--edge);border-radius:9px;padding:10px 2px;background:#fff}
+.fixed{background:var(--rose);border-color:#e6ba91}.bits{font:600 1rem/1.3 ui-monospace,monospace;letter-spacing:.08em}
+.pair svg{display:block;width:100%;max-width:93px;margin:5px auto}text{font:bold 12px system-ui;fill:white}
+.pair span{color:var(--muted);font-size:12px}.fixed span{color:var(--rust);font-weight:700}
+#twists{display:flex;gap:6px;min-height:58px;align-items:center;flex-wrap:wrap}#twists button{font-family:ui-monospace,monospace}
+.row{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:12px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.field{font-family:ui-monospace,monospace;width:100%;display:block}
+#lab{display:flex;gap:4px;flex-wrap:wrap;align-items:center;margin:13px 0}
+#lab span{width:9px;height:18px;border-radius:2px;background:var(--teal)}
+#lab>div{display:flex;max-width:100%;flex-wrap:wrap;gap:2px;margin-right:5px}
+#lab .odd span{background:var(--rust)}
+table{width:100%;border-collapse:collapse;font-size:.88em}th,td{text-align:left;border-bottom:1px solid var(--edge);padding:8px 5px}th{color:var(--muted)}
+.results{max-height:19em;overflow:auto}
+code{background:#f2f5f5;border-radius:3px;padding:1px 5px}
+footer{padding:0 0 32px;font-size:.81rem;color:var(--muted)}
+#blurb{min-height:3.4em}
+.k.short{margin-top:18px}label{font-weight:600;font-size:.91rem}.err{color:var(--rust)}
+@media(max-width:780px){.grid{grid-template-columns:1fr;gap:10px}#pairs{grid-template-columns:repeat(4,minmax(0,1fr))}.pair{padding:7px 1px}.call{padding:12px 14px;gap:12px}.call strong{font-size:2.2rem}header{margin-bottom:24px}}
+@media(max-width:460px){body{font-size:15px}#pairs{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}header{gap:5px}header span{letter-spacing:.06em}header a{white-space:nowrap}main,header{width:calc(100% - 22px)}.call{align-items:flex-start;flex-direction:column;gap:5px}section{padding:13px}table{font-size:.8rem}.buttons{gap:6px}button{padding:7px 10px}}
+</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style>
+<details lang="en" class="hs-help"><summary>English · Using this figure</summary><a class="hs-read-en" href="star-en.html" hreflang="en" style="display:block;width:fit-content;padding:.6em 0;color:#085355;font-size:1.06em;font-weight:600;text-underline-offset:.17em">Open the interactive figure in English →</a><strong>Equivariant lifting of four-point angular data</strong><p>Enter colour-class sizes separated by spaces, for example 3 3 2. Compare the angular data that a relabelling-equivariant rule can reconstruct. In the second part, enter one permutation per line and select Calculate.</p><dl><div><dt lang="ja">各色の個数を空白区切りで入力</dt><dd>Colour multiplicities separated by spaces</dd></div><div><dt lang="ja">置換を1行ずつ入力</dt><dd>One permutation per line</dd></div><div><dt lang="ja">計算する</dt><dd>Calculate</dd></div><div><dt lang="ja">倍率</dt><dd>Multiplier</dd></div></dl></details>
+
+<header><span>Hikaru Nakashima &nbsp;/&nbsp; 31 Dec 2026</span><a href="star.pdf">英文論文 ↗</a></header>
+<main>
+<div class="k">Angular classes　/　Preprint</div>
+<h1>倍率4を見つけるには</h1>
+<p class="lead">5点が一直線に並ばない平面の点配置を考えます。一つの点から別の3点を見た三つの方向の情報を「星形」と呼びます。許された星形のデータから元の三次の角度情報を線形に補い、番号を入れ替えても同じ規則を使うには、データを何倍すれば整数で足りるでしょうか。</p>
+<section>
+<div class="k">01　/　14 points</div><h2>三つの操作をそろえて初めて見える差</h2>
+<p>14点を7組に分けます。操作 A は左の桁、B は中央の桁、C は右の桁が 1 の組だけ、左右を交換します。対称性として使う操作を選んでください。</p>
+<div class="buttons" id="choose"></div>
+<div class="call" id="output" aria-live="polite"></div>
+<div id="pairs"></div>
+<div class="k short">選んだ操作の組み合わせ</div>
+<div id="twists"></div>
+<p class="muted" id="blurb"></p>
+<details><summary>任意の二つの組み合わせでも足りない理由</summary>
+<p>各操作を3桁のベクトルとみなし、桁ごとの和を2で割った余りで合成します。独立な操作が二つ以下なら、それらすべてとの内積が偶数であるゼロ以外のベクトルが必ずあります。対応する一組の両方が固定されるので倍率は高々2です。三つそろうと固定される点はなく、異なる二組を独立に交換できます。</p>
+<p>同じ作り方で d ≥ 3 個の操作が必要な最小点数は 2(2ᵈ−1) です。d が 3, 4, 5 なら 14, 30, 62 点になります。論文の定理8でこの下限を証明します。</p></details>
+</section>
+<section><div class="k">02　/　Colour classes</div><h2>同じ色の番号だけ自由に動かす</h2>
+<div class="grid"><div>
+<label for="sizes">各色の個数を空白区切りで入力</label>
+<input id="sizes" value="3 3 2" inputmode="text" class="field" maxlength="350">
+<div class="buttons" id="presets"></div>
+<p class="muted">合計4〜80点。図では奇数の組を茶色で示します。</p></div>
+<div><div id="lab"></div><div class="call" id="yc" aria-live="polite"></div></div></div></section>
+<section><div class="k">03　/　Any permutation group</div><h2>任意の入れ替え規則で確かめる</h2>
+<p>4〜12点に対し、操作後の番号を1から順に入力します。各行が一つの操作です。すべての組み合わせを生成する置換群について、論文の定理1で最小倍率を計算します。</p>
+<div class="grid"><div>
+<div class="buttons" id="ex"></div>
+<label for="perm">置換を1行ずつ入力</label><textarea class="field" rows="4" id="perm" maxlength="520" spellcheck="false"></textarea>
+<button class="main" id="run">計算する</button>
+<div id="pc" class="call" aria-live="polite"></div>
+<p class="muted">同じ操作で移り合うペアの分け方は一つにまとめ、必要倍率が大きい順に表示します。すべてローカルで計算します。</p>
+</div><div>
+<div id="reason" style="margin:13px 0"></div>
+<div class="results"><table><thead><tr><th>2組のペア</th><th>軌道の長さ</th><th>倍率</th></tr></thead><tbody id="rows"></tbody></table></div>
+</div></div></section>
+<footer>三次ホモロジーから平面の点配置への像での整数復元を扱います。正方形の最短操作回数や、12枚を箱に入れたときの整数像の指数は別の量です。</footer>
+</main>
+<script>
+const get=s=>document.getElementById(s),range=n=>Array.from({length:n},(_,i)=>i);
+const btn=(el,t,fn)=>{let b=document.createElement('button');b.textContent=t;b.onclick=fn;get(el).appendChild(b);return b};
+function result(el,m,msg){
+ const t=get(el);t.dataset.m=m;t.innerHTML='<strong>×'+m+'</strong><span>'+msg+'</span>';
+}
+let use=7,cur=4;
+function bits(m){return m.toString(2).padStart(3,'0')}
+function parity(m){return (m>>2 ^ m>>1 ^ m)&1}
+function render(){
+ for(let k=0;k<3;k++)get('choose').children[k].setAttribute('aria-pressed',!!(use&(4>>k)));
+ if((cur&use)!==cur)cur=use;
+ const num=use===7?4:use===0?1:2;
+ const comb=range(8).filter(j=>(j&use)===j);get('twists').replaceChildren();
+ for(let j of comb){let b=btn('twists',bits(j),()=>{cur=j;render();get('twists').children[comb.indexOf(j)].focus()});b.setAttribute('aria-pressed',j===cur);b.setAttribute('aria-label','操作 '+bits(j))}
+ let cnt=0,s='',moved=[];
+ for(let i=1;i<8;i++){
+  let fixed=!(i&use),swap=!!parity(i&cur),a=2*i-1,b=2*i;
+  if(swap)moved.push(i);if(fixed)cnt++;
+  let tint=fixed?'#914219':'#006957';
+  s+='<div class="pair '+(fixed?'fixed':'')+'"><div class="bits">'+bits(i)+'</div><svg role="img" aria-label="'+(swap?'入替 ':'維持 ')+(swap?b:a)+'、'+(swap?a:b)+'" viewBox="0 0 90 41"><circle cx="21" cy="21" r="14" fill="'+(swap?'#17364b':tint)+'"/><circle cx="69" cy="21" r="14" fill="'+(swap?tint:'#17364b')+'"/><text x="21" y="25" text-anchor="middle">'+(swap?b:a)+'</text><text x="69" y="25" text-anchor="middle">'+(swap?a:b)+'</text>'+(swap?'<path d="M36 16H53l-5 -4M54 26H37l5 4" stroke="#9c3e16" fill="none" stroke-width="2"/>':'')+'</svg><span>'+(fixed?'常に固定':swap?'今回交換':'今回は維持')+'</span></div>'
+ }
+ get('pairs').innerHTML=s;result('output',num,num===4?'どの組も動かせます。別の組を互いに独立に交換でき、4倍が必要です。':num===1?'すべての点を固定するので、元のデータのままで復元できます。':cnt+'組が常に固定されます。少なくとも一つ交換できるので、最小倍率は2です。');
+ get('blurb').textContent='いま表示している操作 '+bits(cur)+' は'+moved.length+'組を交換します。上の倍率は、選んだ操作をすべて許したときの値です。';
+}
+function fail(el,s){let t=get(el);t.dataset.m='';t.replaceChildren();let p=document.createElement('span');p.className='err';p.textContent=s;t.appendChild(p)}
+function young(){
+ let l=get('lab'),s=get('sizes').value.trim(),q=s.split(/[\s,、]+/).map(Number);l.replaceChildren();
+ if(!/^[0-9\s,、]+$/.test(s)||q.some(x=>!Number.isInteger(x)||x<1)||q.reduce((a,b)=>a+b,0)<4||q.reduce((a,b)=>a+b,0)>80)return fail('yc','正の整数で合計4〜80点を指定してください。');
+ for(let a of q){let d=document.createElement('div');if(a%2)d.className='odd';d.innerHTML='<span></span>'.repeat(a);l.appendChild(d)}
+ let o=q.filter(x=>x%2).length;
+ result('yc',Math.max(...q)===1?1:o>=2?2:4,'全 '+q.reduce((a,b)=>a+b,0)+' 点。奇数の組は '+o+' 個です。');
+}
+
+const key=a=>a.join(','),compose=(g,h)=>h.map(x=>g[x]),inv=g=>{let z=[];g.forEach((u,i)=>z[u]=i);return z};
+const pt=(x,y)=>x<y?[x,y]:[y,x],pairing=(a,b)=>a[0]<b[0]?a.concat(b):b.concat(a);
+const move=(g,a)=>pt(g[a[0]],g[a[1]]),act=(g,x)=>pairing(move(g,x),move(g,x.slice(2)));
+function stab(n,G,x,op){
+ let e=range(n),I=key(e),todo=[x],rep=new Map([[key(x),e]]),S=new Map();
+ for(let v of todo){
+  let f=rep.get(key(v));
+  for(let g of G){
+   let w=op(g,v),k=key(w),u=compose(g,f);
+   if(!rep.has(k)){todo.push(w);rep.set(k,u)}
+   else{let a=compose(inv(rep.get(k)),u),t=key(a);if(t!==I)S.set(t,a)}
+  }
+ }
+ return [todo,[...S.values()]]
+}
+function test(n,K,r){
+ const [a,b,c,d]=r;
+ let [,L]=stab(n,K,[a,b],move),flip=new Set(L.map(g=>Number(g[a]===b)+2*Number(g[c]===d)));flip.delete(0);
+ if(!flip.size)return [1,'両方のペアを個別に保つ操作は、4点を一つずつ固定します。'];
+ const swap=K.find(g=>g[a]===c||g[a]===d);
+ let cy=swap&&swap[swap[a]]===b;
+ if(flip.size<2&&!cy)return [2,'内部交換を含みますが、二組の独立交換も4点の巡回作用もありません。'];
+ const outsiders=range(n).filter(i=>!r.includes(i));
+ let seen=new Set();
+ for(let i of outsiders)for(let j of outsiders)if(i!==j&&!seen.has(i*n+j)){
+   let q=[[i,j]];seen.add(i*n+j);
+   for(let [x,y] of q)for(let g of L){let a=g[x],b=g[y],h=a*n+b;if(!seen.has(h)){seen.add(h);q.push([a,b])}}
+   if(q.length%2)return [2,'外側の順序つき対 ('+(i+1)+', '+(j+1)+') の軌道の長さが '+q.length+' で、奇数です。']
+ }
+ return [4,(flip.size>=2?'二組が独立に交換可能です。':'4点の巡回群が作用します。')+'外側に奇数長の順序つき対の軌道はありません。']
+}
+function all(n,G){
+ let seen=new Set(),rows=[];
+ for(let a=0;a<n;a++)for(let b=a+1;b<n;b++)for(let c=a+1;c<n;c++)if(c!==b)for(let d=c+1;d<n;d++)if(d!==b){
+  let r=[a,b,c,d];if(seen.has(key(r)))continue;
+  let [o,K]=stab(n,G,r,act);o.forEach(x=>seen.add(key(x)));
+  let [m,s]=test(n,K,r);rows.push({r,m,s,size:o.length});
+ }
+ rows.sort((a,b)=>b.m-a.m||b.size-a.size);return rows
+}
+const label=r=>(r[0]+1)+'・'+(r[1]+1)+' ｜ '+(r[2]+1)+'・'+(r[3]+1);
+function evaluate(){
+ const lines=get('perm').value.trim().split(/\n/).map(s=>s.trim()).filter(Boolean);
+ let G=lines.map(s=>s.split(/[,\s、]+/).map(x=>Number(x)-1)),n=G[0]?.length||0;
+ get('rows').replaceChildren();get('reason').replaceChildren();
+ if(!n||n<4||n>12||G.length>12||lines.some(l=>!/^[0-9\s、,]+$/.test(l))||G.some(g=>g.length!==n||new Set(g).size!==n||g.some(v=>v<0||v>=n||!Number.isInteger(v))))return fail('pc','4〜12点、12行まで。各行で1から同じ点数までをちょうど一度ずつ使ってください。');
+ let rows=all(n,G);
+ result('pc',rows[0].m,n+' 点、ペアの分け方は合計 '+rows.reduce((s,r)=>s+r.size,0)+' 通りで、'+rows.length+' 軌道に分かれます。');
+ get('rows').innerHTML=rows.map(({r,m,size})=>'<tr><td>'+label(r)+'</td><td>'+size+'</td><td>×'+m+'</td></tr>').join('');
+ get('reason').textContent='先頭の '+label(rows[0].r)+' を見ると、'+rows[0].s;
+}
+for(let i=0;i<3;i++)btn('choose',['A　100','B　010','C　001'][i],()=>{use^=4>>i;cur=use;render()});
+btn('choose','初期状態',()=>{use=7;cur=4;render()});
+for(let v of ['1 1 1 1','3 3 2','4 2 2','12 1 1'])btn('presets',v.replaceAll(' ',' + '),()=>{get('sizes').value=v;young()});
+const examples=[['3点の巡回','2 3 1 4'],['同時交換','2 1 4 3'],['独立交換','2 1 3 4\n1 2 4 3'],['4点の巡回','2 3 4 1'],['2点を固定','2 3 4 1 5 6']];
+function example(i){get('perm').value=examples[i][1];evaluate()}
+examples.forEach(([v],i)=>btn('ex',v,()=>example(i)));get('run').onclick=evaluate;
+get('perm').oninput=()=>{get('rows').replaceChildren();get('reason').replaceChildren();fail('pc','入力後に「計算する」を押してください。')};
+get('sizes').oninput=young;render();young();example(2);
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="star.pdf">G3 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#G3">English guide</a></div></html>

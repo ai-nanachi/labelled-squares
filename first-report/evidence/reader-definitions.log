@@ -1,0 +1,41 @@
+Scope definitions compact 4 modules plus entry point. 9 theorems.
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Checked OpenSquares 12.83
+
+Checked PrizeQuestions 5.89
+
+Checked Touching 11.08
+'OpenSquares.wall_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.same_question12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.same_question13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked Conventions 7.06
+'FourByFourQuestion.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.labels_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.no_target_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked CheckQuestions 5.12
+LEAN PASS seconds 42.08
+Exporting 9 theorems.
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 8868708ba97597cc9ce453de915e2fac05c46a663e606c79469a4b988d61215d bytes 92460456
+declaration records {'meta': 1, 'inductive': 682, 'def': 5352, 'thm': 12058, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 9
+OpenSquares.wall_test
+OpenSquares.pair_test
+OpenSquares.fits_iff
+OpenSquares.fits_eq
+OpenSquares.same_question12
+OpenSquares.same_question13
+FourByFourQuestion.labels_matter
+FourByFourQuestion.diagonal
+FourByFourQuestion.no_target_wall
+checked 18098 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 87.56

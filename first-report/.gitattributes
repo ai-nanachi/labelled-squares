@@ -1,0 +1,8 @@
+# File hashes in SHA256SUMS refer to the stored bytes.
+* -text
+*.pdf binary
+*.png binary
+*.xz binary
+*.lean linguist-language=Lean
+compact/* linguist-generated=true
+evidence/* linguist-generated=true

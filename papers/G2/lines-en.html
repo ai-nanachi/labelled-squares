@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Collinearity and the image of the centre map · G2</title>
+<style>
+*{box-sizing:border-box} :root{--ink:#132f42;--d:#3d5868;--g:#006956;--light:#e1eee8;--line:#d5e0df;--burn:#9a431f;--paper:#fff;--muted:#516e7a}
+body{margin:0;background:#f2f5f3;color:var(--ink);font:15px/1.68 "Yu Gothic UI","Hiragino Kaku Gothic ProN",sans-serif;font-feature-settings:"palt" 1}main{max-width:1170px;margin:auto;padding:24px 34px 40px}
+header,.spread,.nums,.opts,.nav,.presets,.controls,.key{display:flex;align-items:center;flex-wrap:wrap}header,.spread{justify-content:space-between}header{font:600 11px/1.5 Arial,sans-serif;letter-spacing:.14em;color:var(--d);border-bottom:1px solid #b7c7c5;padding-bottom:14px}header a{letter-spacing:.04em;color:var(--g)}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,3.1vw,38px);line-height:1.45;font-weight:720;letter-spacing:.015em;margin:23px 0 6px} h2{font-size:19px;font-weight:700;line-height:1.45} .intro{color:var(--d);max-width:780px}.nav{gap:11px;margin:22px 0 12px;justify-content:space-between}.opts{gap:14px}.opts label{display:flex;gap:6px;align-items:center;font-weight:600}
+button,select{appearance:auto;font:inherit;color:inherit;border:1px solid #b9cac8;border-radius:7px;padding:6px 10px;background:white;cursor:pointer;font-weight:600;max-width:100%}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #b36711;outline-offset:2px}button:hover,select:hover{border-color:var(--g)}button:disabled{opacity:.48;cursor:default}.presets{gap:6px}.presets button{font-size:13px;font-weight:500;padding:6px 10px}select{min-height:37px;font-variant-numeric:tabular-nums}input{accent-color:var(--g)}
+.status{margin:12px 0 19px;background:var(--light);border-left:4px solid var(--g);padding:10px 16px;border-radius:0 5px 5px 0;font-size:14px}.status.warn{background:#fff0df;border-color:var(--burn)}
+.layout{display:grid;grid-template-columns:minmax(290px,1fr) minmax(0,1.33fr);gap:17px;align-items:start}.card{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden;padding:20px 22px;min-width:0}.kicker{font:700 10.5px/1.5 Arial,sans-serif;color:var(--g);letter-spacing:.15em;margin-bottom:6px}
+#frame{position:relative;margin:5px auto;max-width:370px}svg{display:block;width:100%;height:auto}.controls{gap:8px;margin-top:10px}.controls button{font-size:14px;line-height:21px}.primary{background:var(--g);color:white;border-color:var(--g);min-width:75px}.controls input{flex:1;min-width:60px;width:96px}#label{font-variant-numeric:tabular-nums;color:var(--d);font-size:13px;text-align:right;min-width:48px}#parts{width:100%;margin:8px 0 0;font-size:14px;background:#fbfcfb}
+.small,details{font-size:13px;color:var(--d);line-height:1.7}.small{margin-top:10px}strong{color:var(--g)}.warn strong{color:var(--burn)}.line{height:1px;background:var(--line);margin:15px 0}
+#focus{margin-top:10px;font-weight:600}#instructions{min-height:67px}.table{max-height:425px;overflow:auto;margin-top:8px;scrollbar-width:thin}table{border-collapse:separate;border-spacing:0;width:100%;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;font-size:14px}
+th,td{text-align:right;padding:7px 8px;white-space:nowrap;border-bottom:1px solid #e6ecec}th{font-size:12px;color:var(--d);background:#f5f8f8;position:sticky;top:0;z-index:1}td:first-child,th:first-child{text-align:center}td:first-child button{font-size:13px;min-width:31px;background:#f1f5f5;border:0;padding:2px 6px}tr.hot{background:#e4f0eb}tr.hot td:first-child button{color:white;background:var(--g)}tr.hot td.col{color:var(--g)}.col{font-weight:700}tbody tr{cursor:pointer}tbody tr:hover{background:#eff7f3}#value{font-size:clamp(20px,2.15vw,28px);font-variant-numeric:tabular-nums;font-weight:710;line-height:1.35;overflow-wrap:anywhere;color:var(--g)}.stage{padding:13px 0 5px}.stage .small{margin:0 0 4px}#decomp{font:14px/1.7 ui-monospace,monospace;overflow-wrap:anywhere;padding:8px 0 4px}.below{margin-top:18px}summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--ink)}details p{margin:10px 0 0}footer{border-top:1px solid var(--line);margin:20px 0 0;padding:12px 0;color:var(--d);font-size:12px}.tag{font-size:12px;background:#f0f4f3;color:var(--d);padding:3px 8px;border-radius:5px}#fit{font-size:12px} .status p{display:inline}.nums{gap:8px}.bar{margin:8px 0 9px;height:7px;border-radius:8px;background:#e0e8eb;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}#frame svg text{font-family:Arial,sans-serif;font-weight:700;dominant-baseline:middle;text-anchor:middle}
+@media(max-width:830px){.layout{grid-template-columns:minmax(0,1fr)}main{padding:16px 18px 24px}.card{padding:18px}#instructions{min-height:0}.nav{margin-top:18px}.intro{font-size:14px}.opts{gap:11px}}
+@media(max-width:500px){main{padding:13px 10px 20px}.card{padding:15px 13px}header{font-size:10px}h2{font-size:17px}.opts label{font-size:14px}.opts{gap:9px}select{padding:5px 4px}.presets button{padding:5px 8px}.status{padding:9px 11px}#frame{max-width:300px}th,td{font-size:12px;padding:7px 6px}.controls{gap:6px}.tag{padding:1px 5px}.stage .small{font-size:12px}}
+</style><style>
+.edition-switch{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;width:100%;padding:10px max(14px,calc((100% - 70rem) / 2));font:500 14px/1.45 system-ui,sans-serif;letter-spacing:0;color:#19424b;background:#ecf4f3;border-bottom:1px solid #c6d9d8}
+.edition-switch span{font-weight:650;margin-right:auto}
+.edition-switch a{display:inline-block;color:#07545b;text-underline-offset:.2em;font-weight:600}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{text-wrap:balance;letter-spacing:-.021em;line-height:1.16;overflow-wrap:break-word}
+html[lang=en] button{letter-spacing:normal;line-height:1.25;overflow-wrap:break-word;white-space:normal}
+html[lang=en] p{letter-spacing:normal}
+html[lang=en] strong,html[lang=en] dd,html[lang=en] div,html[lang=en] header,html[lang=en] span{overflow-wrap:break-word}
+@media(max-width:570px){html[lang=en] h1{font-size:clamp(1.62rem,7.4vw,2.5rem)}
+html[lang=en] h2{font-size:1.15rem}html[lang=en] select{min-width:0;max-width:100%}
+html[lang=en] .edition-switch{gap:5px 14px;font-size:13px}}
+@media print{.edition-switch{display:none}}
+</style><style id="reader-targets">input[type=range]{min-height:30px}#rows button{min-width:29px;min-height:29px;padding-block:3px} #rows td{vertical-align:middle}</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style></head>
+<body><div class="edition-switch"><span>G2 · Interactive figure</span><a href="../../index.html#appendix">All figures</a><a href="lines.html" lang="ja" hreflang="ja">日本語</a></div>
+
+<main>
+<header><span>HIKARU NAKASHIMA &nbsp; / &nbsp; GEOMETRY</span><a href="lines.pdf">Read the paper ↗</a></header>
+<h1>Collinearity and the image of the centre map</h1>
+<p class="intro">Move labelled unit squares, allowing contact but no overlap. How many independent homology classes remain distinguishable if we remove the walls and let the centres move as points?</p>
+<div class="nav">
+<div class="opts"><label>Height <select id="h"></select></label><label>Width <select id="w"></select></label><label>Tiles <select id="n"></select></label></div>
+<div class="presets"><button data-p="5,5,7">7 in a 5 × 5 box</button><button data-p="4,4,12">12 in a 4 × 4 box</button><button data-p="4,4,13">13 tiles</button><button data-p="2,4,6">Counterexample</button></div>
+</div>
+<div id="state" class="status" role="status"></div>
+<div class="layout">
+<section class="card"><div class="kicker">01 &nbsp; / &nbsp; MOTION</div>
+<div class="spread"><h2 id="move">Constructing a circuit</h2><span class="tag" id="fit"></span></div>
+<select id="parts" aria-label="Block sizes"></select>
+<div id="frame"></div>
+<div class="controls">
+<button id="play" class="primary">Play</button><button id="back" aria-label="Back">‹</button><button id="next" aria-label="Next">›</button>
+<input type="range" min="0" max="24" step=".02" value="0" id="seek" aria-label="Position along the circuit"><span id="label"></span></div>
+<div id="focus"></div>
+<p id="instructions" class="small"></p>
+</section>
+<section class="card">
+<div class="kicker">02 &nbsp; / &nbsp; RANKS</div><div class="spread"><h2 id="tabtitle">Rank of the image by degree</h2><span class="tag" id="regime"></span></div>
+<p class="small" id="tablehint">Select a degree to see the contributions below.</p>
+<div class="table"><table><thead><tr><th>Degree</th><th>Free points</th><th id="what">Image</th><th>Gap</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="stage"><div class="small" id="why"></div><div id="value"></div><div class="bar"><i id="portion"></i></div><div id="decomp"></div><p class="small" id="how"></p></div>
+</section></div>
+<div class="card below">
+<details><summary>What the numbers measure</summary>
+<p>For free points, the rank in degree j is the coefficient of zʲ in (1+z)(1+2z)…(1+(n−1)z). The height of the board bounds the number of centres on a vertical line. Its width bounds the number on any line. We use both conditions.</p>
+<p>Partition the labels into blocks, with sizes a₁, a₂, … in decreasing order. Let Sᵢ be the sum of the i largest sizes. A block of size s supplies (s−1)! independent motions. Multiply the product of these counts by the number of label partitions of that type. Count it toward the independent contributions if S₁ fits the height and S₂ fits the width.</p>
+<p>For k at least 3, if Sₖ₋₁ fits the height but Sₖ exceeds the width, shift the degree up by k−2. Alternate signs to remove overcounts due to circuits. The paper gives the formula and proof.</p>
+<p>The calculation uses collinearity restrictions on points. Within the theorem’s range it gives the rank of the image from the board. Outside that range it gives an upper bound. With 6 squares in a 2 × 4 box in degree 3 the bound is 15, yet the image has rank 0. The boards with 12 and 13 squares have additional restrictions.</p>
+</details></div>
+<footer>Interactive figure · 31 December 2026 · This calculation runs entirely offline.</footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-US');
+const range=(a,b)=>Array.from({length:Math.max(0,b-a+1)},(_,i)=>i+a);
+const pick=(id,ts,where,fn=String)=>{$(id).replaceChildren(...ts.map(i=>new Option(fn(i),String(i))));$(id).value=String(where)};
+const factorial=[1n];for(let i=1;i<=25;i++)factorial.push(factorial[i-1]*BigInt(i));
+function* partition(n,m=n){if(!n){yield [];return;}for(let i=Math.min(n,m);i>=1;i--)for(let p of partition(n-i,i))yield [i,...p]}
+const sum=x=>x.reduce((a,b)=>a+b,0);
+function calculate(h,w,n){
+ const free=new Array(n).fill(0n),g=free.slice(),extra=free.slice(),records=Array.from({length:n},()=>[]),moves=[],shelves=[];
+ for(const t of partition(n)){
+   let den=1n,freq={};
+   for(let s of t){freq[s]=(freq[s]||0)+1;den*=BigInt(s*freq[s])}
+   let b=factorial[n]/den,j=n-t.length;
+   free[j]+=b;
+   if(t[0]<=h&&sum(t.slice(0,2))<=w){g[j]+=b;shelves.push(t)}
+   let count=0;
+   for(let k=1;k<=t.length;k++){
+     if(count>h)break;
+     count+=t[k-1];
+     if(count>w){
+       if(k>=3){let at=j+k-2, v=k%2?b:-b;extra[at]+=v;records[at].push({type:t,v,k});
+          if(k===3&&n-t[0]<=h)moves.push(t);}
+       break;
+     }
+   }
+ }
+ return {h,w,n,free,g,extra,records,moves,shelves,ok:n<=Math.max(w,h+Math.floor(w/3)+1),total:g.map((c,i)=>c+extra[i])};
+}
+function route(t,h){
+ let s=t.map((v,i)=>i?[h-sum(t.slice(1,i+1)),h-v,v]:[0,0,v]),states=[s];
+ function put(i,x,y){if(s[i][0]===x&&s[i][1]===y)return;s=s.slice();s[i]=[x,y,t[i]];states.push(s)}
+ for(let i=1;i<t.length;i++){put(i,h-t[i],h-t[i]);put(i,h-t[i],sum(t.slice(1,i)))}
+ put(0,0,h-t[0]);
+ let all=states.slice();
+ for(let j=1;j<=3;j++){
+    states=states.map(row=>row.map(([x,y,a])=>[y,h-a-x,a]));
+    all.push(...states.slice(1))
+ }
+ return all;
+}
+function boxroom(t,h,w){
+ if(sum(t)<=w)return t.map((s,i)=>[sum(t.slice(0,i)),0,s]);
+ if(t[0]>=sum(t)-h)return t.map((s,i)=>i?[t[0],sum(t.slice(1,i)),s]:[0,0,s]);
+ let l=0;while(l<t.length&&sum(t.slice(0,l+1))<=w)l++;
+ return t.map((s,i)=>i<l?[sum(t.slice(0,i)),0,s]:[sum(t.slice(l,i)),t[0],s]);
+}
+let cur,opts,states,degree,pos=0,playing=false,last=0,raf=0;
+function selectRank(j){
+ degree=j;
+ document.querySelectorAll('#rows tr').forEach((v,i)=>{v.classList.toggle('hot',i===j);v.querySelector('button').setAttribute('aria-pressed',String(i===j))});
+ $('why').textContent='Degree '+j+' '+(cur.ok?'Rank retained for points':'Upper bound from collinearity');
+ $('value').textContent=(cur.ok?'Rank ':'Bound ')+fmt(cur.total[j]); $('value').style.color=cur.ok?'var(--g)':'var(--burn)';
+ $('portion').style.width=(100*Number(cur.total[j])/Number(cur.free[j]))+'%';
+ $('decomp').textContent=(cur.ok?'Contributions to the rank ':'Contributions to the bound ')+fmt(cur.g[j])+' ＋ '+fmt(cur.extra[j])+' ＝ '+fmt(cur.total[j]);
+ let r=cur.records[j], counts={};
+ r.forEach(t=>counts[t.k]=(counts[t.k]||0n)+t.v);
+ let parts=Object.keys(counts).map(k=>(counts[k]<0?'−':'＋')+fmt(counts[k]<0n?-counts[k]:counts[k])).join(' ');
+ $('how').textContent='The left term counts independent blocks. The right term is the extra circuit contribution. '+(parts?'Circuit terms · '+parts+'. ':'');
+}
+function change(h,w,n){
+ stop(); w=Math.max(w,h);n=Math.min(n,w*h,22);
+ pick('h',range(2,12),h);pick('w',range(h,16),w);pick('n',range(2,Math.min(w*h,22)),n);
+ cur=calculate(h,w,n);
+ let ok=cur.ok;
+ $('what').textContent=ok?'Image':'Bound';
+ $('regime').textContent=ok?'Within the theorem':'Upper bound only';
+ $('state').className=ok?'status':'status warn';
+ let cap=Math.max(w,h+Math.floor(w/3)+1);
+ $('state').innerHTML=ok?'<strong>The exact rank is known for this board.</strong> The theorem covers at most '+cap+' tiles.':'<strong>This is an upper bound.</strong> The general theorem covers up to '+cap+' tiles.'+(h===2&&w===4&&n===6?' In degree 3 the bound is 15, but the board has only two vacancies and the actual rank is 0.':' The actual rank may be smaller.');
+ $('rows').innerHTML=cur.free.map((v,j)=>'<tr><td><button type="button" title="Degree '+j+'">'+j+'</button></td><td>'+fmt(v)+'</td><td class="col">'+fmt(cur.total[j])+'</td><td>'+fmt(v-cur.total[j])+'</td></tr>').join('');
+ [...$('rows').children].forEach((v,i)=>v.addEventListener('click',()=>selectRank(i)));
+ selectRank(Math.min(n-1,h===2&&n>=4?3:Math.max(1,h-1)));
+ $('tablehint').textContent=(ok?'The gap counts classes that occur only for free points.':'The gap is a lower bound on the number of classes lost relative to free points.')+' Choose a degree to see its contributions.';
+ let moves=cur.moves;
+ if(moves.length){opts=moves;let ix=moves.findIndex(t=>t.join(',')==='3,2,1,1');pick('parts',range(0,moves.length-1),Math.max(0,ix),i=>moves[i].join(' ＋ '))}
+ else if(ok){opts=cur.shelves;pick('parts',range(0,opts.length-1),0,i=>opts[i].join(' ＋ '))}
+ else{opts=[];pick('parts',[-1],-1,()=>'No circuit to show')}
+ $('parts').disabled=opts.length<=1;
+ updatePose();
+}
+function updatePose(){
+ stop();pos=0;let h=cur.h,w=cur.w;
+ let t=opts[Number($('parts').value)];
+ states=t?(cur.moves.length?route(t,h):[boxroom(t,h,w)]):[[]];
+ let move=states.length>1;
+ $('move').textContent=move?'One circuit of the blocks':t?'Moving inside each room':'Range of the theorem';
+ $('fit').textContent=move?(states.length-1)+' moves':t?'Independent rooms':'Board only';
+ $('instructions').textContent=move?'The coloured rooms translate without rotating. Each number gives the tiles in one room. At the end every room is back at its start and each pair of rooms has wound once clockwise.':t?'Each coloured room holds the indicated number of independently moving tiles. This type needs no global circuit.':'The construction is not guaranteed for this many tiles. Try another example to see the motion used in the proof.';
+ for(let q of ['play','back','next','seek'])$(q).disabled=!move;
+ $('seek').max=String(Math.max(1,states.length-1));draw(0);
+}
+function draw(a){
+ const W=cur.w,H=cur.h,R=321/W,L=states.length-1;
+ pos=Math.max(0,Math.min(a,L));$('seek').value=String(pos);
+ let f=Math.floor(pos),g=Math.min(L,f+1),t=pos-f;
+ let grid='<rect width="'+(W*R)+'" height="'+(H*R)+'" fill="#f8faf9" stroke="#b3c4c1" stroke-width="1.5"/>';
+ for(let i=1;i<W;i++)grid+='<path d="M '+i*R+' 0 v '+H*R+'" stroke="#d9e6e2"/>';
+ for(let i=1;i<H;i++)grid+='<path d="M 0 '+i*R+' h '+W*R+'" stroke="#d9e6e2"/>';
+ const hues=[['#c5e8d9','#006956'],['#d4e4f3','#265476'],['#f7dfc8','#984414'],['#f1e9bb','#71630d'],['#e4dff2','#674499']];
+ states[f].forEach(([u,v,s],i)=>{
+   let [x,y]=states[g][i],px=(u*(1-t)+x*t)*R,py=(H-s-v*(1-t)-y*t)*R,b=s*R;
+   let [bg,c]=hues[i%5];
+   grid+='<rect x="'+(px+1.6)+'" y="'+(py+1.6)+'" width="'+(b-3.2)+'" height="'+(b-3.2)+'" rx="3" stroke="'+c+'" stroke-width="1.2" fill="'+bg+'"/><text x="'+(px+b/2)+'" y="'+(py+b/2+1)+'" font-size="'+Math.min(24,R*.54)+'" fill="'+c+'">'+s+'</text>';
+   grid+='<circle cx="'+(px+Math.min(9,b/4))+'" cy="'+(py+Math.min(9,b/4))+'" r="'+Math.min(2.45,(R-5)/10)+'" fill="'+c+'"/>'
+ });
+ $('frame').innerHTML='<svg viewBox="-4 -4 329 '+(8+H*R)+'" role="img" aria-label="Width '+W+' · height '+H+' · board and moving rooms">'+grid+'</svg>';
+ $('label').textContent=L?Math.floor(pos)+' / '+L:'';
+ $('focus').textContent=L?pos===L?'Circuit complete. All rooms are back at the start.':pos===0?'Initial position':(Math.floor(pos*4/L)+1)+' · quarter-turn':cur.n+' tiles · vacant sites '+(cur.w*cur.h-cur.n);
+}
+function stop(){playing=false;cancelAnimationFrame(raf);$('play').textContent='Play';last=0}
+function tick(now){
+ if(!playing)return;
+ if(last)draw(pos+Math.min(70,now-last)/570);
+ last=now;
+ if(pos>=states.length-1){stop();return}
+ raf=requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{if(playing){stop();return}if(pos>=states.length-1)draw(0);playing=true;$('play').textContent='Pause';raf=requestAnimationFrame(tick)};
+$('seek').oninput=()=>{stop();draw(Number($('seek').value))};
+$('back').onclick=()=>{stop();draw(Math.ceil(pos)-1)};
+$('next').onclick=()=>{stop();draw(Math.floor(pos)+1)};
+$('parts').onchange=updatePose;
+for(let i of ['h','w','n'])$(i).onchange=()=>change(+$('h').value,+$('w').value,+$('n').value);
+for(let b of document.querySelectorAll('[data-p]'))b.onclick=()=>change(...b.dataset.p.split(',').map(Number));
+change(5,5,7);
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="lines.pdf">G2 · Paper (PDF)</a><a style="color:#135868" href="../../CONTENTS.md">Contents</a><a style="color:#135868" href="../../figures.html#G2">English guide</a></div></body></html>

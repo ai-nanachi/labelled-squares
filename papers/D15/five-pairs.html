@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>5組のペアと1枚 | Hikaru Nakashima</title>
+<style>
+:root{--ink:#133744;--muted:#3d5c66;--ocean:#006257;--ochre:#a6401d;--wash:#e8f3ed;--paper:#f8f7f1;--border:#bbd2cf}
+*{box-sizing:border-box}body{margin:0;font:16px/1.62 system-ui,"Yu Gothic UI",Meiryo,sans-serif;background:var(--paper);color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:20px clamp(14px,4vw,36px) 36px}p,h1,h2,h3{margin:0}
+a{color:var(--ocean);text-underline-offset:3px}header,footer,.line,.buttons,nav{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--border);padding-bottom:12px;font-size:14px;font-weight:650}header b,.cap{font:bold 13px/1.4 system-ui,sans-serif;color:var(--ocean);letter-spacing:.08em}
+h1{font-size:clamp(27px,4.6vw,40px);margin:27px auto 7px;line-height:1.35;text-wrap:balance}h1:lang(en){font-family:Georgia,serif}
+.intro{max-width:960px;color:var(--muted);font-size:16px;line-height:1.8}
+section{background:white;border:1px solid var(--border);border-radius:12px;padding:clamp(15px,2vw,27px);min-width:0}
+section p,.small{font-size:15px;color:var(--muted)}.panels{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin-top:23px}
+h2{font-size:21px;line-height:1.45;margin:7px 0 9px}
+select,button,input{font:600 15px/1.4 system-ui,sans-serif;color:var(--ink);accent-color:var(--ocean)}
+select,button{border:1px solid #8aadaa;background:#fff;border-radius:6px;padding:7px 13px;min-height:40px;cursor:pointer;max-width:100%}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--ochre);outline-offset:4px}
+button:hover{background:var(--wash)}.line{margin:19px 0 11px;gap:8px}.line label{font-weight:650}
+input[type="range"]{width:100%;height:30px;margin:5px 0;display:block;cursor:pointer}
+#packs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;align-items:start;margin:20px 0 15px}
+.duo,.single{padding:10px 3px;background:var(--wash);border:1px solid #cce1d8;display:flex;align-items:center;gap:9px;flex-direction:column;border-radius:30px}
+.tile{display:flex;align-items:center;justify-content:center;background:var(--ocean);color:white;font-weight:720;font-size:clamp(16px,2vw,23px);width:min(100%,49px);aspect-ratio:1;border-radius:50%}
+.single{flex-direction:row;padding:4px 15px 4px 4px;gap:10px;background:#fbe9dc;border-color:#ebcdbd;display:inline-flex}
+.single .tile{width:40px;background:var(--ochre);font-size:19px}.single strong{font-size:15px;color:#8e3616}
+#ordinal{font-weight:710;color:var(--ocean)}.buttons{justify-content:flex-start;gap:8px;margin:12px 0 17px}.buttons button{font-size:14px;padding:6px 10px}
+#nxt,#go{background:var(--ocean);color:white;border-color:var(--ocean)}#nxt:hover,#go:hover{background:#004438}
+.result{background:var(--wash);border-radius:7px;padding:13px 17px;margin:16px 0}.result.bad{background:#f9ebe2}
+.result b,.result span{display:block}.result b{font-size:clamp(19px,2vw,24px);line-height:1.4;margin:4px 0;color:var(--ocean)}
+.result.bad b{color:#893710}.result span{color:var(--muted);font-size:14px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:15px 0}
+.cols div{background:#eff4f2;border-radius:7px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:11px 3px}
+.cols strong{font-size:26px}.cols span{font-size:14px}
+.line output{font-size:20px;font-weight:730;color:var(--ocean)}
+.end{margin-top:17px}.end .cols{max-width:780px}.end h2{margin-top:0}
+footer{margin-top:25px;border-top:1px solid var(--border);font-size:14px;color:var(--muted);padding-top:13px}
+@media(max-width:815px){.panels{grid-template-columns:1fr}#packs{max-width:450px}.tile{font-size:21px}}
+@media(max-width:435px){.cols{grid-template-columns:1fr}.tile{font-size:16px}#packs{gap:4px}.duo{padding:6px 3px;border-radius:24px}.line{gap:6px}section p{font-size:14px}}
+</style></head><body>
+<main>
+<header><b>HARD SQUARES　/　D15</b><nav><a href="five-pairs.pdf">PDF ↗</a><button id="lang">English</button></nav></header>
+<h1 data-en="Five pairs and one distinguished tile">5組のペアと1枚</h1>
+<p class="intro" data-en="In degree three we know that 36 times every comparison class can be realised by eleven squares. Could 12 be enough? Try the first symmetry quotient that could prove it by direct transfer.">11枚の正方形の三次ホモロジーについて、比較対象の各類を36倍すれば実現できると分かりました。12倍でも足りるでしょうか。名前を一部忘れた空間から直接持ち上げる方法で、その可能性が初めて残る場合を試せます。</p>
+<div class="panels">
+<section>
+<div class="cap" data-en="01　/　COUNT THE LABELLINGS">01　/　ラベル付けを数える</div>
+<h2 data-en="Which names are paired?">どの名前がペアになる？</h2>
+<p data-en="Choose one singleton and pair up the other ten names. Neither the order of the five pairs nor the order within a pair matters.">0から10のうち1枚を選び、残り10枚を2枚ずつ組にします。ペアの並び順と、ペアの中の順序は区別しません。</p>
+<div class="line"><label for="single" data-en="Singleton">単独の番号</label><select id="single"></select></div>
+<div id="packs" role="list"></div>
+<div class="line"><div class="single"><span class="tile" id="chosen">10</span><strong data-en="Singleton">単独</strong></div><output id="ordinal" for="pair"></output></div>
+<label class="small" for="pair" data-en="Pairing for this singleton">この1枚を除いた組み合わせ</label>
+<input type="range" min="1" max="945" step="1" value="1" id="pair">
+<div class="buttons"><button id="prev" data-en="Previous">前へ</button><button id="nxt" data-en="Next">次へ</button><button id="last" data-en="Last pairing">最後の組</button><button id="reset" data-en="Reset">最初に戻す</button></div>
+<div class="result"><b>11 × 945 = 10,395</b><span data-en="Always pair the least unused name first. There are 9, 7, 5, 3 and 1 choices in turn.">残った中で最も小さい番号から相手を選ぶと、順に9、7、5、3、1通りです。</span></div>
+<p data-en="Exchanging partners changes the labelling. Swapping the order of the five pairs gives the same labelling. Each stands for 5! × 2⁵ = 3,840 ordered lists.">相手を変えると別の組み合わせになります。各組み合わせは、順序まで指定した5! × 2⁵ = 3,840通りを代表します。</p>
+</section>
+<section>
+<div class="cap" data-en="02　/　TEST A READING">02　/　測定値を確かめる</div>
+<h2 data-en="When does one number suffice?">一つの値で判定できる条件は？</h2>
+<p data-en="Use a centre in the first pair. Take the three direction classes to the singleton, the centre’s partner and a member of a different pair, in that order. Evaluating their cup product on the transfer gives a multiple t of 48.">最初の組の1枚から、単独の駒、ペアの相手、別の組の1枚へ向かう三つの方向を取ります。この順に方向のコホモロジー類を掛け、持ち上げたサイクルの和で評価すると、整数 t は48の倍数になります。</p>
+<div class="line"><label for="c" data-en="Hypothetical reading">測定値を仮定</label><output id="read" for="c"></output></div>
+<input type="range" min="-16" max="32" value="16" id="c">
+<div class="buttons"><button id="go" data-en="Example in A">広い空間の例</button><button id="miss" data-en="Try 144">144を試す</button><button id="one" data-en="Try 48">48を試す</button></div>
+<div class="cols"><div><span data-en="Remainder of t mod 144">t を144で割った余り</span><strong id="res"></strong></div><div><span data-en="5(t/3) mod 3">5(t/3) を3で割った余り</span><strong id="ell"></strong></div></div>
+<div class="result" id="result" role="status"><b id="head"></b><span id="what"></span></div>
+<p id="example"></p>
+<p style="margin-top:13px" data-en="The sliders are independent. A pairing specifies how names are grouped. It cannot supply a geometric cycle with a desired reading.">二つの操作は独立です。ペアを選ぶだけで、希望した測定値を持つ運動が作れるわけではありません。</p>
+</section></div>
+<section class="end"><h2 data-en="What remains open?">何がまだ分からない？</h2>
+<p data-en="Every cheaper group fails the test even in the larger point space A. This particular quotient works in A. It remains to find a qualifying integral cycle with actual squares, or to exclude it. Excluding this quotient alone would leave other methods open.">10,395通りより少ないラベル付けの直接転送を組み合わせても、広い点配置空間でも12倍に届きません。5組と1枚なら点配置では届きます。正方形でも条件を満たす整数サイクルを構成できるかは未決です。この組分けが失敗しても、ほかの方法は残ります。</p></section>
+<footer><span>Hikaru Nakashima　/　2026</span><a href="five-pairs.pdf" data-en="Proof and limits · PDF ↗">証明と適用範囲 · PDF ↗</a></footer>
+</main>
+<script>
+'use strict';
+const by=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i);
+let en=false;
+const tx=(j,e)=>en?e:j;
+const choices=Array.from(document.querySelectorAll('[data-en]'));
+for(const el of choices)el.dataset.ja=el.textContent;
+for(const j of range(11)){const o=document.createElement('option');o.value=j;o.textContent=j;by('single').append(o)}
+const mod=(a,n)=>(a%n+n)%n;
+function matching(s,r){
+ const pool=range(11).filter(x=>x!==s),out=[];
+ for(const m of [105,15,3,1,1]){
+    const a=pool.shift(),index=Math.floor(r/m);r%=m;
+    const b=pool.splice(index,1)[0];out.push([a,b]);
+ }
+ return out;
+}
+function show(){
+ const s=Number(by('single').value),n=Number(by('pair').value);
+ by('chosen').textContent=s;
+ by('ordinal').textContent=n+' / 945';
+ const packs=by('packs');packs.replaceChildren();
+ for(const pals of matching(s,n-1)){
+   const c=document.createElement('div');c.className='duo';c.setAttribute('role','listitem');
+   c.setAttribute('aria-label',tx('ペア ','Pair ')+pals.join(', '));
+   for(const k of pals){const t=document.createElement('span');t.className='tile';t.textContent=k;c.append(t)}
+   packs.append(c);
+ }
+ const a=Number(by('c').value),t=48*a,e=mod(80*a,3);
+ by('read').textContent='t = 48 × '+(a<0?'('+a+')':a)+' = '+t;
+ by('res').textContent=mod(t,144);by('ell').textContent=e;
+ by('head').textContent=e?tx('条件を満たす値です','This value passes'):tx('この値では届きません','This value misses');
+ by('what').textContent=e?tx('この値を正方形で実現できれば、12倍で十分です。','If an actual square cycle gives this reading, 12 suffices.'):tx('144の倍数なので、求めている位数3の成分を作れません。','A multiple of 144 contributes zero to the target line of order three.');
+ by('result').className=e?'result':'result bad';
+ by('example').textContent=t===768?tx('768は、どの5点も一直線上にない点配置空間での実例です。3,840個の置換で5個の同型の項を作ると、各項は768回現れます。','The value 768 is realised by points with no five collinear. The 3,840 permutations give five flag terms, each counted 768 times.'):tx('スライダーで指定した仮の値です。この値の実現は別の問題です。','The slider sets a hypothetical value. Realising it is a separate question.');
+}
+function language(){
+ document.documentElement.lang=en?'en':'ja';
+ document.title=tx('5組のペアと1枚','Five pairs and one distinguished tile')+' | Hikaru Nakashima';
+ by('lang').textContent=en?'日本語':'English';
+ for(const el of choices)el.textContent=en?el.dataset.en:el.dataset.ja;
+ show();
+}
+function start(){by('single').value='10';by('pair').value='1';show()}
+by('lang').onclick=()=>{en=!en;language()};
+by('single').onchange=by('pair').oninput=by('c').oninput=show;
+by('reset').onclick=start;
+by('prev').onclick=()=>{by('pair').value=1+mod(Number(by('pair').value)-2,945);show()};
+by('nxt').onclick=()=>{by('pair').value=1+mod(Number(by('pair').value),945);show()};
+by('last').onclick=()=>{by('pair').value=945;show()};
+for(const [id,v] of [['go',16],['miss',3],['one',1]])by(id).onclick=()=>{by('c').value=v;show()};
+start();language();
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="five-pairs.pdf">D15 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#D15">English guide</a></div></body></html>

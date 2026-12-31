@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ja">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三角形とペアの整数計算 | Hikaru Nakashima</title>
+<style>
+:root{--text:#132f42;--muted:#4c6572;--main:#006b60;--tint:#d7ede5;--line:#c7d8d5;--brick:#a33708;--ivory:#faf9f3}
+*{box-sizing:border-box}body{margin:0;background:var(--ivory);color:var(--text);font:16px/1.73 "Yu Gothic UI","Meiryo",system-ui,sans-serif}main{margin:auto;width:min(1050px,94%);padding:18px 10px 48px}.mast{font-weight:650;display:flex;gap:10px;align-items:center;justify-content:space-between;color:var(--main);font-size:13px;padding:6px 0 14px;border-bottom:2px solid var(--main);flex-wrap:wrap}a{color:var(--main);text-decoration-thickness:1px;text-underline-offset:4px}h1{font-size:clamp(25px,4.5vw,42px);letter-spacing:-.04em;line-height:1.36;margin:.7em 0 .23em}h2{font-size:19px;line-height:1.45;margin:0 0 9px}p{margin:.3em 0 .8em}small,.note,footer{color:var(--muted);font-size:14px}.intro{max-width:52em}button,select,input{font:inherit;accent-color:var(--main);cursor:pointer}button,select{color:var(--text);background:white;border:1px solid #93aca9;border-radius:6px;line-height:1.4;min-height:42px;padding:8px 13px}button[aria-pressed=true]{border-color:var(--main);background:var(--main);color:white}button:hover,select:hover{box-shadow:0 0 0 2px #167a6528}button:focus-visible,select:focus-visible{outline:3px solid #b04d1d;outline-offset:3px}.scenes{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0 16px}.slab{border:1px solid var(--line);background:white;border-radius:12px;overflow:hidden;min-width:0}.controls{display:flex;gap:12px 20px;flex-wrap:wrap;padding:15px 22px;align-items:center;background:#f0f5f3;border-bottom:1px solid var(--line)}.controls label{display:flex;gap:9px;align-items:center;font-weight:600}.controls input{width:19px;height:19px;margin:0;flex-shrink:0}.controls label:last-child{font-size:14px;line-height:1.5;font-weight:500}.result{display:grid;grid-template-columns:1fr 1.17fr;align-items:start;padding:24px 22px;gap:24px}.result>section{min-width:0}.lead{font-size:clamp(26px,3.9vw,38px);font-variant-numeric:tabular-nums;font-weight:650;color:var(--main);line-height:1.3;overflow-wrap:anywhere}.eyebrow{color:var(--muted);font-weight:600;font-size:14px}.badge{color:var(--brick);font-weight:600}#drawing{display:block;width:100%;max-height:170px;background:#fafbf9;border-radius:8px;margin:12px 0}.stepButtons{display:flex;gap:12px;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}.stepButtons button{min-height:38px;padding:4px 14px}#formula{font-family:Georgia,serif;text-align:center;font-size:18px;overflow-wrap:anywhere;margin:5px 0 12px}.bars{display:grid;gap:10px;margin:16px 0 12px}.row{display:grid;grid-template-columns:58px 1fr minmax(86px,auto);align-items:center;column-gap:8px;font-feature-settings:"tnum";font-weight:600}.row b{font-size:18px}.row strong{text-align:right;overflow-wrap:anywhere}.under{height:13px;background:#f0f3f2;border-radius:8px;overflow:hidden}.under i{display:block;background:var(--main);height:100%;border-radius:7px;min-width:2px}.under.odd i{background:var(--brick)}.callout{background:var(--tint);padding:18px 24px;border-top:1px solid var(--line)}.callout p{margin:0}.red{color:var(--brick)}.scope{font-size:14px;margin-bottom:0}.below{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:25px 0}.below article{border-top:1px solid var(--line);padding-top:17px}.below p{font-size:15px}.op{font-family:Georgia,"Yu Gothic",serif;color:#005b53;background:#eff3ec;padding:10px 12px;margin:11px 0;overflow-wrap:anywhere}details{border:1px solid var(--line);padding:14px 18px;border-radius:8px;margin-top:10px}summary{cursor:pointer;font-weight:650}footer{margin-top:25px;border-top:1px solid var(--line);padding-top:15px}
+@media(max-width:780px){.result,.below{grid-template-columns:1fr}.controls,.result,.callout{padding:15px}.controls{gap:12px}.result{gap:18px}.scenes button{flex:auto}.row{grid-template-columns:49px 1fr minmax(83px,auto)}}
+@media(max-width:430px){body{font-size:15px}main{width:100%;padding:12px}.result,.controls,.callout{padding:13px}.controls{font-size:14px}.controls label{gap:5px}.controls select{min-height:39px;padding:6px}.scenes button{padding:8px 7px;font-size:14px}.row{grid-template-columns:45px 1fr auto}.row strong{max-width:155px;font-size:14px}.stepButtons{gap:9px}.lead{font-size:24px}}
+</style><style id="reader-targets">#extra{min-height:24px;min-width:24px;vertical-align:middle}</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style>
+<details lang="en" class="hs-help"><summary>English · Using this figure</summary><a class="hs-read-en" href="triangles-en.html" hreflang="en" style="display:block;width:fit-content;padding:.6em 0;color:#085355;font-size:1.06em;font-weight:600;text-underline-offset:.17em">Open the interactive figure in English →</a><strong>Disjoint triangles in an oriented matching lattice</strong><p>Choose a preset or adjust Labels, Pairs and Triangles. Toggle the extra doubled sums. Watch how the powers of two in the lattice calculation change.</p><dl><div><dt lang="ja">ラベル数</dt><dd>Number of labels</dd></div><div><dt lang="ja">組数</dt><dd>Number of pairs</dd></div><div><dt lang="ja">三角形</dt><dd>Triangles</dd></div><div><dt lang="ja">三角形を一つ減らした和の2倍も使う</dt><dd>Allow doubled sums with one fewer triangle</dd></div><div><dt lang="ja">前 / 次</dt><dd>Previous / next</dd></div></dl></details>
+
+<main>
+ <header class="mast"><span>Hikaru Nakashima　／　整数係数の比較</span><a href="triangles.pdf">証明を読む ↗</a></header>
+ <h1>何倍すれば、動きが作れる？</h1>
+ <p class="intro">平面の点なら、二つずつ組にして自由に回せます。大きな駒では、三つの点から選べるペアの回転を一まとめにして作ることがあります。そのとき指定した回転の積は、整数係数のホモロジーで何倍すれば作れるでしょうか。</p>
+ <nav class="scenes" aria-label="計算例">
+  <button data-i="0">12枚 · 二組の回転</button>
+  <button data-i="1">12枚 · 三組の回転</button>
+  <button data-i="2">13枚 · 三組の回転</button>
+  <button data-i="3">11枚 · 一枚取り除く</button>
+  <button data-i="4">14個 · 代数の例</button>
+ </nav>
+ <div class="slab">
+  <div class="controls">
+   <label>ラベル数 <select id="n" aria-label="ラベル数"></select></label>
+   <label>組数 <select id="k" aria-label="組数"></select></label>
+   <label>三角形 <select id="j" aria-label="三角形の数"></select></label>
+   <label><input id="extra" type="checkbox">三角形を一つ減らした和の2倍も使う</label>
+  </div>
+  <div class="result">
+   <section>
+    <h2>作れる和を分解する</h2>
+    <p id="method" class="note"></p>
+    <svg viewBox="0 0 410 145" role="img" aria-label="濃い線が選んだ辺です" id="drawing"></svg>
+    <div id="formula"></div>
+    <div class="stepButtons"><button id="back">← 前</button><span id="which"></span><button id="next">次 →</button></div>
+    <p class="scope" id="sign"></p>
+   </section>
+   <section aria-live="polite">
+    <div class="eyebrow">一組ずつ指定した積の最小倍率</div><div id="mult" class="lead"></div>
+    <div class="bars" id="bars"></div>
+    <p id="total" class="note"></p>
+    <p id="rules" class="scope"></p>
+   </section>
+  </div>
+  <div class="callout"><h2 id="heading"></h2><p id="caption"></p></div>
+ </div>
+ <div class="below">
+  <article><h2>棒の読み方</h2><p>たとえば「ℤ/4　165」は、整数での差を分類すると、4回足せばゼロに戻る独立な成分が165個あるという意味です。棒の長さは個数に比例します。小さい棒は2ピクセルを下限にしました。</p>
+  <p>ここで調べているのは、選んだ組の座標での像とその飽和の差です。箱の中の配置空間自体に、同じねじれがあるとは限りません。</p></article>
+  <article><h2>最も高い2の累乗の個数</h2>
+   <p>三角形を二つ使えば4、三つ使えば8です。個数は、ラベルを一つ除き、残りから組の数だけ選ぶ組合せで決まります。</p>
+   <div class="op" id="binom"></div>
+   <p id="odd"></p>
+  </article>
+ </div>
+ <details><summary>一般の式と使える範囲</summary>
+  <p>各ペアの中は順序を付けず、ペア同士を入れ替えると符号を反転します。n 個のラベルで k 組を作り、そのうち j 組を三角形の3辺の和に置き換えます。この画面は 1 ≤ j ≤ min(k, 4)、n ≥ 2k+j+2 の範囲に限りました。</p>
+  <p>f<sub>a</sub>(n) を n−1 個から a 個選ぶ組合せの数とします。P は関数 f を次の関数に移します。</p>
+  <div class="op">Pf(n) = n(n−1) f(n−2)/2 − n f(n−1) + f(n)</div>
+  <p>2<sup>j</sup> から順に、各位数の個数は f<sub>k</sub>、Pf<sub>k−1</sub>、(P²−1)f<sub>k−2</sub>/2、(P³−3P+2)f<sub>k−3</sub>/6 を先頭から j 個取ります。計算には整数だけを使います。</p>
+ </details>
+ <footer>2026年12月31日　図解付録<br><a href="triangles.pdf">一般式と証明のPDF</a></footer>
+</main>
+<script>
+const by = x=>document.getElementById(x);
+const presets=[[12,2,2,true],[12,3,2,false],[13,3,3,true],[11,3,1,false],[14,4,4,false]];
+const notes=[
+ ['12枚で二組と全体の回転を組み合わせたとき','二組の回転に盤面全体の回転を挟む成分です。4マス空きで作れる動きに、位数2が485個、位数4が55個残ります。'],
+ ['12枚で三組を独立に回すとき','三組を同時に指定した一つの積に対する答えは4倍です。二組の回転の分も合わせると、12枚の第3次で位数2が2,376個、位数4が220個になります。'],
+ ['13枚で三組を独立に回すとき','三組を指定した積は8倍で初めて作れます。実際の盤面では、一つのペアの2倍と残り二つの三角形を組み合わせることもでき、位数3の差は残りません。'],
+ ['12枚の動きから一枚を忘れるとき','12枚の結果を11枚に移すと、三組の成分に位数2が120個残ります。二組の成分の45個と合わせて165個です。11枚で新たに作れる動きは含めていません。'],
+ ['14ラベルで式を試す','これは一般の整数格子の例です。実際に14枚の正方形を入れたときの計算とは別です。三角形を四つ使った積だけの場合、位数3の成分も現れます。']
+];
+const fmt=n=>n.toLocaleString('ja-JP');
+function choose(n,a){if(a<0||n<a)return 0n;let x=1n;for(let t=1;t<=a;t++)x=x*BigInt(n+1-t)/BigInt(t);return x}
+function match(n,a){let x=1n;for(let t=1;t<=a;t++)x=x*choose(n-2*(t-1),2)/BigInt(t);return x}
+function op(n,a,t){if(!t)return choose(n-1,a);return choose(n,2)*op(n-2,a,t-1)-BigInt(n)*op(n-1,a,t-1)+op(n,a,t-1)}
+function counts(n,k,j,extra){
+ let row=[];
+ for(let i=0;i<j;i++){
+   let u=t=>op(n,k-i,t);
+   let x=i<2?u(i):i===2?(u(2)-u(0))/2n:(u(3)-3n*u(1)+2n*u(0))/6n;
+   row.push([2**(j-i),x]);
+ }
+ if(!extra&&k===j){let x=0n;for(let t=0;t<k;t++)x=match(n,t)-x;row.push([3,x])}
+ return row
+}
+let part=0;
+function sync(select,low,high,y){
+ let e=by(select);e.replaceChildren();for(let i=low;i<=high;i++)e.add(new Option(i,i));
+ e.value=Math.max(low,Math.min(high,y));
+}
+function set(n,k,j,extra){
+ sync('n',5,30,n);sync('k',1,Math.min(7,Math.floor((n-3)/2)),k);
+ k=Number(by('k').value);sync('j',1,Math.min(4,k,n-2*k-2),j);
+ by('extra').checked=extra;part=0;show();
+}
+function params(){return ['n','k','j'].map(k=>Number(by(k).value)).concat(by('extra').checked)}
+function draw(k,j){
+ const col=['#006b60','#ad420f','#25558a','#775591'];let s='',labels=[],v=part,first=1;
+ for(let i=0;i<k;i++){
+  let x=205+(i-(k-1)/2)*(k>4?56:90),w=k>4?16:23;
+  let A=i<j?[[x-w,94],[x,49],[x+w,94]]:[[x-w,72],[x+w,72]];
+  let tone=i<j?col[i]:'#152e43',choice=i<j?v%3:0;v=Math.floor(v/3);
+  let connectors=i<j?[[0,1],[0,2],[1,2]]:[[0,1]];
+  let [u,b]=connectors[choice];labels.push('('+[first+u,first+b].join(',')+')');
+  connectors.forEach(([h,l],i)=>{
+   let q=A[h],r=A[l];s+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+r[0]+'" y2="'+r[1]+'" stroke="'+(i===choice?tone:'#c3cbc9')+'" stroke-width="'+(i===choice?5:1.8)+'"/>';
+  });
+  A.forEach(([a,c],m)=>{
+   let hot=m===u||m===b;s+='<circle cx="'+a+'" cy="'+c+'" r="10.5" fill="'+(hot?tone:'#e0e9e7')+'"/><text text-anchor="middle" y="'+(c+4)+'" x="'+a+'" font-weight="650" font-size="12" fill="'+(hot?'white':'#415b67')+'">'+(first+m)+'</text>';
+  });first+=A.length;
+ }
+ by('drawing').innerHTML=s;
+ by('formula').textContent=labels.join(' ∧ ');by('which').textContent=(part+1)+' / '+3**j+' 項';
+}
+function show(){
+ let [n,k,j,x]=params();let A=counts(n,k,j,x);let odd=A.find(t=>t[0]===3);
+ by('mult').textContent=fmt(2**j*(odd?3:1))+' 倍';
+ by('total').textContent='ペアの選び方は '+fmt(match(n,k))+' 通り。差を表す成分は '+fmt(A.reduce((v,t)=>v+t[1],0n))+' 個です。';
+ by('rules').textContent='式の適用が保証されるのはラベル '+(2*k+j+2)+' 個以上。現在は '+n+' 個です。';
+ let m=A.reduce((m,v)=>v[1]>m?v[1]:m,0n);
+ by('bars').innerHTML=A.map(([d,v])=>'<div class="row"><b>ℤ/'+d+'</b><span class="under '+(d===3?'odd':'')+'"><i style="width:'+Number(v*10000n/m)/100+'%"></i></span><strong>'+fmt(v)+'</strong></div>').join('');
+ by('binom').textContent=fmt(n-1)+' 個から '+k+' 個を選ぶと '+fmt(A[0][1])+' 通り';
+ by('odd').textContent=(k!==j?'通常の辺が残るため、位数3の成分はありません。追加の2倍を許しても個数は変わりません。':x?'追加の2倍を許しているため、位数3の成分はありません。':'全て三角形で、追加の2倍を許していないため、位数3も現れ、最小倍率はさらに3倍です。');
+ by('method').textContent='三角形 '+j+' 個と普通の辺 '+(k-j)+' 本。この和は '+(3**j)+' 個の積に展開できます。';
+ by('sign').textContent='各図の濃い線を1本ずつ選びます。組の順番を二つ入れ替えると、積の符号が逆になります。';
+ const s=presets.findIndex(p=>p.every((a,i)=>a===params()[i]));
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',s===i));
+ let N=notes[s]||['一般の整数格子での計算','この設定は式を試すためのものです。実際の箱で同じ動きが作れるかどうかには、別の幾何学的な証明が必要です。'];
+ by('heading').textContent=N[0];by('caption').textContent=N[1];draw(k,j)
+}
+for(let b of document.querySelectorAll('nav button'))b.onclick=()=>set(...presets[+b.dataset.i]);
+for(let k of ['n','k','j','extra'])by(k).onchange=()=>set(...params());
+for(let [name,h]of [['back',-1],['next',1]])by(name).onclick=()=>{
+ let [n,k,j]=params();part=(part+h+3**j)%3**j;draw(k,j)
+};
+set(...presets[2]);
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="triangles.pdf">D5 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#D5">English guide</a></div></html>

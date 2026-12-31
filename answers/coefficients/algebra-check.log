@@ -1,0 +1,25 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BinaryPart 03d5b2eeb7c34a1a24911e2cac5290c127048fbd07ff02731b7b2b7e8ccd4131
+Named conclusions 5 modules 1
+'BinaryPart.in_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.Representatives.absorb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.rank_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinaryPart.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked BinaryPart
+LEAN PASS 6.45
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 a4e9a7ad17dacc999515635c2e441fc9f1e258ea0e9708f6c011303f63e872c6 bytes 80442881
+declaration records {'meta': 1, 'inductive': 521, 'def': 4439, 'thm': 10554, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 5
+BinaryPart.in_image
+BinaryPart.representatives
+BinaryPart.Representatives.absorb_iff
+BinaryPart.rank_absorb
+BinaryPart.criterion
+checked 15520 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 34.33

@@ -1,0 +1,264 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Hikaru Nakashima">
+<meta name="description" content="原問題とLean · 12 and 13 labelled squares in a 4 × 4 box.">
+<title>原問題とLean · Hikaru Nakashima</title><style>
+*{box-sizing:border-box}
+:root{--paper:#fcfbf8;--navy:#172e3e;--ink:#223742;--sea:#006356;--muted:#496371;--line:#d2dad8;--pad:#f0f5f2;--rust:#934223}
+html{color:var(--ink);background:var(--paper);font-family:system-ui,sans-serif;font-size:16px;scroll-padding-top:18px}
+html:lang(ja){font-family:"Noto Sans JP","Yu Gothic",system-ui,sans-serif}
+body{margin:0}
+.wrap{width:min(1120px,90%);margin:auto}
+a{color:var(--sea);text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{color:var(--rust)}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #d88537;outline-offset:4px}
+h1,h2,h3,.by{font-family:Georgia,"Noto Serif JP","Yu Mincho",serif;line-height:1.25;color:var(--navy)}
+h1{font-size:clamp(1.7rem,4.6vw,3.45rem);margin:.25em 0 .35em;font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(1.45rem,3.4vw,2.25rem);margin:.4em 0 .6em;font-weight:600}
+h3{font-size:1.3rem;margin:1.4em 0 .5em}
+p{line-height:1.75;margin:.6em 0}
+.lead{font-size:1.12rem;max-width:78ch}
+.kicker,.mini,.top,.bottom,figcaption{font-size:.82rem;line-height:1.63}
+.kicker{font-weight:700;color:var(--sea);letter-spacing:.085em}
+.top,.bottom,figcaption,.line{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.top,.bottom{padding:1.1rem 0;color:var(--muted)}
+.top{border-bottom:1px solid var(--line)}
+.top nav,.links{display:flex;gap:.9rem;flex-wrap:wrap}
+.bottom{border-top:1px solid var(--line);margin-top:1.5rem}
+.opening{padding:clamp(1.3rem,4vw,3.6rem) 0 1rem}
+.contents{display:flex;flex-wrap:wrap;gap:.9rem 1.9rem;padding:12px 0;margin:12px 0}
+.contents a,.links a,.top a{white-space:nowrap}
+.sheet{margin:1.75rem 0 3.2rem;padding-top:1.15rem;border-top:2px solid var(--navy);break-inside:auto}
+.sheet p{max-width:85ch}
+.number{font-variant-numeric:tabular-nums;letter-spacing:0;color:var(--sea);margin-right:.75rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(260px,1fr);gap:2rem;align-items:start;margin:1.1rem 0}
+figure{padding:0;min-width:0;border-left:3px solid var(--sea);background:var(--pad);margin:1rem 0}
+.grid>figure{margin:0}
+figcaption{font-weight:650;border-bottom:1px solid var(--line);padding:.55rem 1rem}
+figcaption span{font-family:Consolas,monospace;font-size:.78rem;font-weight:400;color:var(--muted)}
+code,pre{font-family:Consolas,"Cambria Math","DejaVu Sans Mono",monospace}
+code{color:#173644}
+pre{font-size:.885rem;line-height:1.5;padding:.85rem .65rem .85rem 0;white-space:pre-wrap;overflow-wrap:anywhere;margin:0;tab-size:2;text-align:left;font-variant-ligatures:none}
+.ln{display:inline-block;width:100%;vertical-align:top;position:relative;padding-inline-start:3em;min-height:1.5em}
+.ln::before{content:attr(data-i);display:inline-block;position:absolute;inset-inline-start:0;width:2.25em;text-align:right;color:#5b7175;user-select:none;font-size:.9em}
+.ln b{font-weight:600;color:#005f56}
+.ln.mark{background:#fce8bc;box-shadow:0 0 0 1px #fce8bc}
+.notes{list-style:none;margin:0;padding:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button.term{display:block;text-align:left;background:none;border:0;border-left:2px solid var(--line);font-size:.97rem;line-height:1.68;padding:.24rem .6rem .45rem 1rem;margin:0 0 .95rem;width:100%}
+button.term span{display:block;font-weight:650;color:var(--navy);margin-bottom:.17rem}
+button.term:hover,.term[aria-pressed=true]{border-color:#b85a27;background:#fff3d6}
+.mini{color:var(--muted);max-width:none!important}
+.formula{font-family:Cambria,"Cambria Math","Noto Serif JP",serif;font-size:1.32rem;line-height:1.75;color:#173c50}
+table{width:100%;border-collapse:collapse;line-height:1.52;margin:1rem 0;text-align:left}
+td,th{padding:.62rem .7rem .62rem 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--navy);font-weight:650}
+tbody th{white-space:nowrap}td:last-child{padding-right:0}
+.result{max-width:850px}
+.decision{font-weight:650;color:var(--sea)}
+.hands{display:grid;grid-template-columns:minmax(190px,286px) 1fr;gap:1.75rem;align-items:center;background:#f1f4f4;padding:1.25rem;margin:1.3rem 0}
+svg{display:block;width:100%;height:auto}
+.reading{font-size:1.1rem;line-height:1.6}
+.reason{min-height:3em;color:var(--muted)}
+.examples{display:flex;flex-wrap:wrap;gap:.5rem}
+.examples button{padding:.46rem .65rem;border:1px solid #97aaa9;background:white;border-radius:4px;line-height:1.45;font-weight:520;font-size:.92rem}
+.examples button.selected{background:var(--sea);color:white}
+input[type=range]{accent-color:var(--sea);width:100%;cursor:pointer}
+label{display:grid;grid-template-columns:1.2rem 1fr 3rem;align-items:center;gap:1rem;margin:.4rem 0}
+output{font-variant-numeric:tabular-nums}
+.hint{background:#f6f3ec;padding:1rem 1.2rem;margin:1.25rem 0}
+.hint p{margin:0}
+.printonly{display:none}
+@media(max-width:960px){
+ .grid{grid-template-columns:1fr;gap:1.25rem}
+ .notes{display:grid;grid-template-columns:1fr 1fr;column-gap:1.3rem}
+ .grid>figure{margin:0}
+ .ln{width:100%}
+}
+@media(max-width:620px){
+ .wrap{width:91%}
+ .top{gap:.4rem}.top nav{gap:.75rem}
+ .contents{gap:.35rem 1rem;font-size:.88rem}
+ .sheet{margin:1.35rem 0 2.6rem}
+ .hands{grid-template-columns:1fr;gap:.76rem;padding:1rem}
+ .hands svg{max-width:227px;margin:auto}
+ .notes{display:block}
+ .notes .term{padding-left:.75rem;font-size:.94rem}
+ .formula{font-size:1.08rem}
+ h1{font-size:1.82rem}
+ h2{font-size:1.45rem}
+ h3{font-size:1.19rem}
+ pre{font-size:.79rem;line-height:1.57}
+ .lead{font-size:1.02rem}
+ td,th{font-size:.9rem}
+ .result td:nth-child(4),.result th:nth-child(4){display:none}
+ .line{display:block}
+ .links{gap:.4rem .85rem}
+}
+@page{size:A4;margin:17mm 18mm 15mm}
+@media print{
+ html{background:white;font-size:10.5pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .wrap{width:100%}
+ a{color:inherit;text-decoration:none}
+ .noprint,.opening,.top,.bottom,.contents,.hands{display:none!important}
+ .printonly{display:block}
+ .paperCases{display:flex;justify-content:space-between;margin-top:10pt;font-size:9pt;text-align:center}
+ .paperCases>div{flex:1}
+ .paperCases svg{height:75pt;width:auto;margin:0 auto}
+ .paperCases small{font-family:Consolas,monospace;color:var(--muted)}
+ .sheet{border-top:1.3pt solid var(--navy);margin:0;padding-top:0;break-before:page}
+ .sheet:first-of-type{break-before:auto}
+ .printhead{display:flex;justify-content:space-between;font-size:8pt;letter-spacing:.045em;border-bottom:1px solid var(--line);padding:5pt 0;color:var(--muted)}
+ .grid{display:block;margin:.5rem 0}
+ .notes{display:block;margin:.35rem 0}
+ .notes button.term{display:block;font-size:10pt;line-height:1.55;border:0;margin:.28rem 0;padding:0}
+ .notes button.term span{display:inline;margin:.1rem .45rem .1rem 0}
+ .sheet h2{font-size:19pt;margin:12pt 0 8pt}
+ .sheet h3{font-size:12pt;margin:10pt 0 5pt}
+ .sheet p{line-height:1.6;max-width:none}
+ table{margin:.7rem 0}
+ td,th{padding:.34rem .55rem .34rem 0;font-size:10pt}
+ .result td:nth-child(4),.result th:nth-child(4){display:table-cell}
+ figure{margin:8pt 0;border-left:2pt solid var(--sea)}
+ figcaption{padding:4pt 8pt;font-size:8.4pt}
+ pre{font-size:9.4pt;line-height:1.34;padding:6pt 0}
+ .ln{min-height:1.34em}
+ .ln.mark{background:none;box-shadow:none}
+ .formula{font-size:13pt}
+ .mini{font-size:8.9pt}
+ .hint{margin:8pt 0;padding:.65rem .9rem}
+ .links{display:none}
+}
+</style></head>
+<body><div class="wrap">
+<header class="top"><span>HIKARU NAKASHIMA &nbsp; / &nbsp; HARD SQUARES</span>
+<nav><a href="../paper/squares.pdf">本論</a>
+<a href="../supplement/fixed.pdf">補遺</a>
+<a href="index.html" hreflang="en">English</a></nav></header>
+<main>
+<div class="opening"><div class="kicker">4×4の箱と番号付き正方形</div>
+<h1>Leanで何を証明したか</h1>
+<p class="lead">証明を読む前に、まず定理の意味を確かめます。出題スライドの図形、中心座標の式、Leanの型を照らし合わせます。</p>
+<p class="mini">各解説を選ぶと、対応するソース行を示します。抜粋は同梱のLeanファイルから取得しました。</p>
+<nav class="contents"><a href="#physical">01　図形</a><a href="#coordinates">02　座標</a><a href="#answer">03　結論</a><a href="#length">04　手数</a></nav></div><section class="sheet" id="physical"><div class="printonly"><div class="printhead"><span>HIKARU NAKASHIMA · HARD SQUARES</span><span>原問題とLean · 1 / 4</span></div></div>
+        <h2><span class="number">01</span>箱に入ること、重ならないこと</h2><p>N. Wawrykowの出題スライドでは、<a href="https://websites.umich.edu/jchw/SummerSchool2026/SummerSchoolSlides/SummerSchoolSlides-Wawrykow.pdf#page=10">10頁</a>に空間の定義、<a href="https://websites.umich.edu/jchw/SummerSchool2026/SummerSchoolSlides/SummerSchoolSlides-Wawrykow.pdf#page=60">60頁</a>に12枚と13枚の問いがあります。箱は閉じた [0, 4]²、駒は各軸に平行な一辺1の開正方形です。中心は格子点に限りません。</p><div class="grid"><figure data-source="OpenSquares" data-start="17" data-end="30"><figcaption><a href="OpenSquares.lean#L17-L30">OpenSquares.lean · 17–30</a><span title="SHA-256 eda8bc47f3bcadc73f0b0ac2670da5fccd8184c61470696e082934cd2e8528f0">eda8bc47f3bc</span></figcaption><pre><code><span class="ln" data-i="17" data-r="1"><b>def</b> box : Set ℂ := {p | 0 <b>≤</b> p.re <b>∧</b> p.re <b>≤</b> 4 <b>∧</b> 0 <b>≤</b> p.im <b>∧</b> p.im <b>≤</b> 4}</span>
+<span class="ln" data-i="18" data-r="1"></span>
+<span class="ln" data-i="19" data-r="1"><b>def</b> tile (z : ℂ) : Set ℂ :=</span>
+<span class="ln" data-i="20" data-r="1">  {p | |p.re - z.re| &lt; 1/2 <b>∧</b> |p.im - z.im| &lt; 1/2}</span>
+<span class="ln" data-i="21" data-r="0"></span>
+<span class="ln" data-i="22" data-r="2"><b>def</b> Fits {n : ℕ} (z : Fin n <b>→</b> ℂ) : <b>Prop</b> :=</span>
+<span class="ln" data-i="23" data-r="2">  (<b>∀</b> i, tile (z i) <b>⊆</b> box) <b>∧</b></span>
+<span class="ln" data-i="24" data-r="2">  <b>∀</b> i j, i <b>≠</b> j <b>→</b> <b>Disjoint</b> (tile (z i)) (tile (z j))</span>
+<span class="ln" data-i="25" data-r="0"></span>
+<span class="ln" data-i="26" data-r="3"><b>def</b> Asked (n : ℕ) (A : Type) [AddCommGroup A] : <b>Prop</b> :=</span>
+<span class="ln" data-i="27" data-r="3">  <b>let</b> S := {z : Fin n <b>→</b> ℂ // Fits z}</span>
+<span class="ln" data-i="28" data-r="3">  <b>let</b> P := {z : Fin n <b>→</b> ℂ // Function.<b>Injective</b> z}</span>
+<span class="ln" data-i="29" data-r="4">  <b>let</b> H := (singularHomologyFunctor AddCommGrpCat 1).obj (AddCommGrpCat.of A)</span>
+<span class="ln" data-i="30" data-r="4">  <b>Nonempty</b> (H.obj (TopCat.of S) <b>≃+</b> H.obj (TopCat.of P))</span></code></pre></figure><ol class="notes"><li><button class="term" type="button" data-select="1" aria-pressed="false"><span>17–20　壁と辺</span> 箱には等号があり、駒の内部は厳密不等号です。壁や隣の駒の境界に触れられます。</button></li><li><button class="term" type="button" data-select="2" aria-pressed="false"><span>22–24　配置の条件</span> すべての駒が箱の部分集合で、異なる2枚は共通点をもちません。</button></li><li><button class="term" type="button" data-select="3" aria-pressed="false"><span>26–28　番号を保つ</span> Fin n → ℂ は番号ごとの中心の組です。行き先 P で求めるのは、中心同士が異なることだけです。</button></li><li><button class="term" type="button" data-select="4" aria-pressed="false"><span>29–30　何の同型か</span> 各部分空間の一次特異ホモロジーに、加法群の同型が存在するかを問います。</button></li></ol></div><h3>2枚で境界を試す</h3><p>横と縦の差がともに 3/4 なら、中心のユークリッド距離は1より大きくても内部が重なります。横の差がちょうど1なら、縦の差が0でも接触は許されます。</p><div class="hands noprint">
+<div><svg viewBox="-25 -24 250 251" aria-label="正方形2枚の配置" role="img">
+<rect x="0" y="0" width="200" height="200" fill="white" stroke="#263e50" stroke-width="2"/>
+<rect x="25" y="25" width="150" height="150" fill="none" stroke="#6c8986" stroke-dasharray="3,4"/>
+<rect x="0" y="150" width="50" height="50" fill="#c5e8df" stroke="#006356" stroke-width="1.5"/>
+<g id="moving" transform="translate(75 175)">
+<rect x="-25" y="-25" width="50" height="50" stroke-width="1.5" stroke="#984414" fill="#e69b52" fill-opacity=".6"/>
+<circle r="3.4" fill="#813400"/><text x="7" y="-6" fill="#6c3107" font-size="12">B</text></g>
+<circle cx="25" cy="175" r="3.4" fill="#00594f"/><text x="8" y="170" font-size="12" fill="#00594f">A</text>
+<g fill="#415868" font-family="Georgia,serif" font-size="12"><text x="-9" y="214">0</text><text x="196" y="214">4</text><text x="-13" y="6">4</text><text x="98" y="217">x</text><text x="-14" y="103">y</text></g></svg>
+<p class="mini">破線は中心が動ける範囲。Aの中心は (0.5, 0.5) に固定します。</p></div>
+<div><div class="examples"><button type="button" data-x="1.5" data-y="0.5" aria-pressed="false">辺で接触</button><button type="button" data-x="1.5" data-y="1.5" aria-pressed="false">角で接触</button><button type="button" data-x="1.25" data-y="1.25" aria-pressed="false">斜めに重なる</button><button type="button" data-x="3.75" data-y="2" aria-pressed="false">壁の外</button><button type="button" data-x="0.5" data-y="0.5" aria-pressed="false">中心が一致</button></div><label for="pos-x">x<input type="range" min="0" max="4" step=".25" value="1.5" id="pos-x"><output for="pos-x" id="show-x">1.5</output></label><label for="pos-y">y<input type="range" min="0" max="4" step=".25" value="0.5" id="pos-y"><output for="pos-y" id="show-y">0.5</output></label>
+<div aria-live="polite"><div class="reading" id="truth"></div><div class="reason" id="reason"></div></div>
+<noscript>対角例では両軸の差が3/4なので、2枚は重なります。</noscript>
+</div></div><div class="paperCases printonly"><div><svg viewBox="0 0 106 108" height="88" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 4 V97 H104" fill="none" stroke="#425467" stroke-width="1.35"/>
+        <rect x="15" y="57" width="40" height="40" fill="#c5e8df" stroke="#006356"/>
+        <rect x="55.0" y="57.0" width="40" height="40" fill="#e8a254" fill-opacity=".63" stroke="#984414"/>
+        <circle cx="35" cy="77" r="2" fill="#004e40"/><circle cx="75.0" cy="77.0" r="2" fill="#652906"/>
+        <text x="23" y="72" fill="#004e40" font-size="10">A</text><text x="80.0" y="73.0" fill="#652906" font-size="10">B</text></svg>
+        <div>辺で接触　許容</div><small>B = (1.5, 0.5)</small></div><div><svg viewBox="0 0 106 108" height="88" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 4 V97 H104" fill="none" stroke="#425467" stroke-width="1.35"/>
+        <rect x="15" y="57" width="40" height="40" fill="#c5e8df" stroke="#006356"/>
+        <rect x="55.0" y="17.0" width="40" height="40" fill="#e8a254" fill-opacity=".63" stroke="#984414"/>
+        <circle cx="35" cy="77" r="2" fill="#004e40"/><circle cx="75.0" cy="37.0" r="2" fill="#652906"/>
+        <text x="23" y="72" fill="#004e40" font-size="10">A</text><text x="80.0" y="33.0" fill="#652906" font-size="10">B</text></svg>
+        <div>角で接触　許容</div><small>B = (1.5, 1.5)</small></div><div><svg viewBox="0 0 106 108" height="88" xmlns="http://www.w3.org/2000/svg">
+        <path d="M15 4 V97 H104" fill="none" stroke="#425467" stroke-width="1.35"/>
+        <rect x="15" y="57" width="40" height="40" fill="#c5e8df" stroke="#006356"/>
+        <rect x="45.0" y="27.0" width="40" height="40" fill="#e8a254" fill-opacity=".63" stroke="#984414"/>
+        <circle cx="35" cy="77" r="2" fill="#004e40"/><circle cx="65.0" cy="47.0" r="2" fill="#652906"/>
+        <text x="23" y="72" fill="#004e40" font-size="10">A</text><text x="70.0" y="43.0" fill="#652906" font-size="10">B</text></svg>
+        <div>内部が重なる　不可</div><small>B = (1.25, 1.25)</small></div></div><p class="mini printonly">いずれも A = (0.5, 0.5) です。図は箱の左下を拡大しています。</p><p class="mini">この例では配置の条件を試します。次頁からは12枚と13枚について、定理の型を読みます。</p></section><section class="sheet" id="coordinates"><div class="printonly"><div class="printhead"><span>HIKARU NAKASHIMA · HARD SQUARES</span><span>原問題とLean · 2 / 4</span></div></div>
+        <h2><span class="number">02</span>中心座標で同じ問いを読む</h2><p>図形で書いた条件を、中心の実部と虚部に関する不等式に直します。下の定義では距離を、複素数の差を取ってから軸ごとに読みます。</p><div class="grid"><figure data-source="Readback" data-start="15" data-end="26"><figcaption><a href="Readback.lean#L15-L26">Readback.lean · 15–26</a><span title="SHA-256 2607bd0c400d869aab356d10bc1bfbd535bb3bcea702291390c6c9a4cdea5c30">2607bd0c400d</span></figcaption><pre><code><span class="ln" data-i="15" data-r="1"><b>def</b> Asked (n : ℕ) (A : Type) [AddCommGroup A] : <b>Prop</b> :=</span>
+<span class="ln" data-i="16" data-r="1">  <b>let</b> S := {z : Fin n <b>→</b> ℂ //</span>
+<span class="ln" data-i="17" data-r="2">    (<b>∀</b> i, 1/2 <b>≤</b> (z i).re <b>∧</b> (z i).re <b>≤</b> 4 - 1/2 <b>∧</b></span>
+<span class="ln" data-i="18" data-r="2">          1/2 <b>≤</b> (z i).im <b>∧</b> (z i).im <b>≤</b> 4 - 1/2) <b>∧</b></span>
+<span class="ln" data-i="19" data-r="3">    <b>∀</b> i j, i <b>≠</b> j <b>→</b></span>
+<span class="ln" data-i="20" data-r="3">      1 <b>≤</b> max |(z i - z j).re| |(z i - z j).im|}</span>
+<span class="ln" data-i="21" data-r="4">  <b>let</b> P := {z : Fin n <b>→</b> ℂ // Function.<b>Injective</b> z}</span>
+<span class="ln" data-i="22" data-r="4">  <b>let</b> H := (singularHomologyFunctor AddCommGrpCat 1).obj (AddCommGrpCat.of A)</span>
+<span class="ln" data-i="23" data-r="4">  <b>Nonempty</b> (H.obj (TopCat.of S) <b>≃+</b> H.obj (TopCat.of P))</span>
+<span class="ln" data-i="24" data-r="0"></span>
+<span class="ln" data-i="25" data-r="5"><b>theorem</b> integers : Asked 12 ℤ <b>∧</b> <b>¬</b> Asked 13 ℤ :=</span>
+<span class="ln" data-i="26" data-r="5">  FourByFourQuestion.integer_answers</span></code></pre></figure><ol class="notes"><li><button class="term" type="button" data-select="1" aria-pressed="false"><span>15–16　量化</span> n は枚数、A は係数群。部分空間 S はその n 個の中心の組から作ります。</button></li><li><button class="term" type="button" data-select="2" aria-pressed="false"><span>17–18　壁から半辺</span> 各中心の両座標が 1/2 以上 7/2 以下。0 や 4 は箱の壁の座標です。</button></li><li><button class="term" type="button" data-select="3" aria-pressed="false"><span>19–20　少なくとも一軸</span> 最大値が1以上なら、一方の軸だけで分離しても十分です。等号は許されます。</button></li><li><button class="term" type="button" data-select="4" aria-pressed="false"><span>21–23　空間と次数</span> TopCat.of は各部分空間の位相を使います。1 はホモロジーの次数です。</button></li><li><button class="term" type="button" data-select="5" aria-pressed="false"><span>25–26　整数での答え</span> ∧ は「かつ」、¬ は否定。右の問い全体を否定しているので、13枚ではどの加法群同型も存在しません。</button></li></ol></div><h3>なぜ同じ問いになるのか</h3><p>壁の条件は <a href="Touching.lean#L13">wall_test</a>、2枚の条件は <a href="Touching.lean#L53">pair_test</a> で双方向に証明します。両方の軸で差が1未満なら、中点がどちらの開正方形にも入ります。逆に、共通点があれば三角不等式から両軸の差は1未満です。</p><p>旧来の証明は各正方形の両座標が最小の頂点を使います。(1/2, 1/2) の平行移動が <a href="Coordinates.lean#L85">translate</a> で、移動した後の中心写像が一致することを <a href="Coordinates.lean#L118">sameMap</a> が示します。</p><p class="mini">OpenSquares.lean と PrizeQuestions.lean の読み込み先は Mathlib だけです。どちらも分類定理から独立に確認できます。</p></section><section class="sheet" id="answer"><div class="printonly"><div class="printhead"><span>HIKARU NAKASHIMA · HARD SQUARES</span><span>原問題とLean · 3 / 4</span></div></div>
+        <h2><span class="number">03</span>何が同型で、何が消えるか</h2><p>元の問いは係数を明記していません。整数を基本にし、有理数と2元体でも同じ式を検査しました。</p><figure data-source="GeometricAnswers" data-start="14" data-end="24"><figcaption><a href="GeometricAnswers.lean#L14-L24">GeometricAnswers.lean · 14–24</a><span title="SHA-256 1905e00ecfff54231ac44c808a32ef8b15398e6f8d6d3d98e447efc04c50e813">1905e00ecfff</span></figcaption><pre><code><span class="ln" data-i="14" data-r="0"><b>theorem</b> integers : Asked 12 ℤ <b>∧</b> <b>¬</b> Asked 13 ℤ := by</span>
+<span class="ln" data-i="15" data-r="0">  rw [same_question12, same_question13]</span>
+<span class="ln" data-i="16" data-r="0">  exact FourByFourQuestion.integer_answers</span>
+<span class="ln" data-i="17" data-r="0"></span>
+<span class="ln" data-i="18" data-r="0"><b>theorem</b> rationals : Asked 12 ℚ <b>∧</b> Asked 13 ℚ := by</span>
+<span class="ln" data-i="19" data-r="0">  rw [same_question12, same_question13]</span>
+<span class="ln" data-i="20" data-r="0">  exact FourByFourQuestion.rational_answers</span>
+<span class="ln" data-i="21" data-r="0"></span>
+<span class="ln" data-i="22" data-r="0"><b>theorem</b> binary : Asked 12 (ZMod 2) <b>∧</b> <b>¬</b> Asked 13 (ZMod 2) := by</span>
+<span class="ln" data-i="23" data-r="0">  rw [same_question12, same_question13]</span>
+<span class="ln" data-i="24" data-r="0">  exact FourByFourQuestion.mod_two_answers</span></code></pre></figure><table class="result"><thead><tr><th>係数</th><th>12枚</th><th>13枚</th><th>13枚の中心写像の核</th></tr></thead><tbody><tr><th>ℤ</th><td>同型</td><td>非同型</td><td>ℤ/2</td></tr><tr><th>ℚ</th><td>同型</td><td>同型</td><td>0</td></tr><tr><th>𝔽₂</th><td>同型</td><td>非同型</td><td>𝔽₂</td></tr></tbody></table><h3>ある同型の存在と、指定した写像の性質</h3><p>群が同型でも、選んだ準同型が同型とは限りません。たとえば整数から整数への2倍写像は全射ではありません。本論の定理1は、中心をそのまま点とみなす写像が実際に何をするかまで決定します。</p><div class="formula">12 &nbsp; ℤ⁶⁶ → ℤ⁶⁶ &nbsp; v ↦ v<br>13 &nbsp; ℤ⁷⁸ ⊕ ℤ/2 → ℤ⁷⁸ &nbsp; (v, ε) ↦ v</div><p>座標と写像を一緒に見るには <a href="Answers.lean#L68">integer_coordinates</a>、任意の係数群 A では <a href="Answers.lean#L23">inclusion_maps</a> を参照してください。13枚の核は A/2A です。2倍写像が全射なら消えます。</p><h3>反例のどこまでを手で確かめられるか</h3><p>本論5–6頁で、各駒が来た道を戻る8手のループを考えます。点のままなら縮められますが、正方形の一次ホモロジーでは符号が −1 です。巻き数の写像は全射なので、整数係数の2群が非同型だと分かります。核がちょうど位数2であるという上界には、さらに9枚の帯の計算を使います。</p><p class="links"><a href="../docs/index.html">8手を動かす</a><a href="../paper/squares.pdf#page=6">本論6頁</a></p></section><section class="sheet" id="length"><div class="printonly"><div class="printhead"><span>HIKARU NAKASHIMA · HARD SQUARES</span><span>原問題とLean · 4 / 4</span></div></div>
+        <h2><span class="number">04</span>最短手数はどう数えるか</h2><p>手数を数えるときに初めて格子を使います。1手は1枚の駒を上下左右の隣の空きへ1マス動かすことです。初期盤面はラベル順に並べた13個の位置です。各手は移動元と移動先を指定します。</p><figure data-source="PrescribedStart" data-start="26" data-end="37"><figcaption><a href="PrescribedStart.lean#L26-L37">PrescribedStart.lean · 26–37</a><span title="SHA-256 c6f60d603c8e7016d579bcdc621de461bbca2bd114fb77346d243e976fa4977c">c6f60d603c8e</span></figcaption><pre><code><span class="ln" data-i="26" data-r="0"><b>def</b> OneStep (a b : ℕ) : <b>Prop</b> :=</span>
+<span class="ln" data-i="27" data-r="0">  a &lt; 16 <b>∧</b> b &lt; 16 <b>∧</b></span>
+<span class="ln" data-i="28" data-r="0">  ((a/4 = b/4 <b>∧</b> (a+1 = b ∨ b+1 = a)) ∨ a+4 = b ∨ b+4 = a)</span>
+<span class="ln" data-i="29" data-r="0"></span>
+<span class="ln" data-i="30" data-r="0"><b>def</b> CanSlide (s : Position) (a b : ℕ) : <b>Prop</b> :=</span>
+<span class="ln" data-i="31" data-r="0">  OneStep a b <b>∧</b> a ∈ s <b>∧</b> b ∉ s</span>
+<span class="ln" data-i="32" data-r="0"></span>
+<span class="ln" data-i="33" data-r="0">/-- All other labels stay in place. An empty word leaves the board as is. -/</span>
+<span class="ln" data-i="34" data-r="0"><b>def</b> Run (s : Position) : List (ℕ × ℕ) <b>→</b> Position <b>→</b> <b>Prop</b></span>
+<span class="ln" data-i="35" data-r="0">  | [], t =&gt; s = t</span>
+<span class="ln" data-i="36" data-r="0">  | (a,b) :: w, t =&gt;</span>
+<span class="ln" data-i="37" data-r="0">    CanSlide s a b <b>∧</b> Run (s.map (fun x =&gt; if x = a then b else x)) w t</span></code></pre></figure><figure data-source="PrescribedStart" data-start="144" data-end="146"><figcaption><a href="PrescribedStart.lean#L144-L146">PrescribedStart.lean · 144–146</a><span title="SHA-256 c6f60d603c8e7016d579bcdc621de461bbca2bd114fb77346d243e976fa4977c">c6f60d603c8e</span></figcaption><pre><code><span class="ln" data-i="144" data-r="0"><b>theorem</b> every_start (s : Position) (size : s.length = 13) (distinct : s.Nodup)</span>
+<span class="ln" data-i="145" data-r="0">    (inside : <b>∀</b> a ∈ s, a &lt; 16) :</span>
+<span class="ln" data-i="146" data-r="0">    IsLeast {k | Attainable (origin s size distinct inside) k} (minimum (holes s)) := by</span></code></pre></figure><p><a href="PrescribedStart.lean#L72">Attainable</a> は全ラベルが戻り、正方形での類が非零、点での像が零となる長さだけを集めます。IsLeast は上界を達成する手順の存在と、もっと短い手順がないことの両方を含みます。</p><table><thead><tr><th>最短手数</th><th>8</th><th>10</th><th>12</th><th>14</th><th>16</th><th>18</th></tr></thead><tbody><tr><th>空きの組</th><td>40</td><td>144</td><td>216</td><td>116</td><td>40</td><td>4</td></tr></tbody></table><p>十字形に3個の空きを集める最小手数を d とすると、通常は 8 + 2d 手です。16配置だけは2手節約できます。d の計算で別の補正が要る4配置と区別します。最長の18手は三隅が空いた4配置だけです。</p><p><a href="StraightGap.lean#L112">shortest_and_clear</a> は同じ最短手順を直線で戻す途中の中心間距離も扱います。最大ノルムで少なくとも 1/3 です。これは特定の手順に対する保証です。</p><h3>自分で再検証するには</h3><p class="mini">同梱の questions/README.ja.md に実行手順があります。定義のみ、13枚の反例、二つの問い、全定理の順で範囲を選べます。Leanは書かれた型の証明を検査します。出題文との一致は、上記の定義を人が照合してください。</p><p class="links"><a href="../supplement/fixed.pdf">補遺</a><a href="README.ja.md">検証手順</a></p></section></main><footer class="bottom"><span>Hikaru Nakashima · 2026</span><span>数学的解説と自作図 · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></span>
+    <a href="#physical">先頭へ</a></footer></div><script>
+const ja=document.documentElement.lang==='ja';
+const say=(j,e)=>ja?j:e;
+const item=id=>document.getElementById(id);
+const x=item('pos-x'),y=item('pos-y');
+function update(){
+ const a=+x.value,b=+y.value;
+ const norm=Math.max(Math.abs(a-.5),Math.abs(b-.5));
+ const inside=.5<=a&&a<=3.5&&.5<=b&&b<=3.5;
+ const ok=inside&&norm>=1;
+ item('moving').setAttribute('transform','translate('+(a*50)+' '+(200-b*50)+')');
+ item('show-x').textContent=a.toFixed(2); item('show-y').textContent=b.toFixed(2);
+ item('truth').textContent=say('正方形の配置 '+(ok?'○':'×')+'　点の配置 '+(norm>0?'○':'×'),
+    'Squares '+(ok?'allowed':'excluded')+' · Points '+(norm>0?'allowed':'excluded'));
+ const w=!inside?say('Bの一部が箱から出ます。','B extends past a wall.'):
+  norm===0?say('中心が同じなので、点としても許されません。','The centres coincide. Neither space allows this placement.'):
+  norm<1?say('両軸の差が1未満で、正方形の内部が重なります。','Both gaps are less than one. The interiors intersect.'):
+  norm===1?say('境界だけで触れています。開正方形同士は交わりません。','Only the boundaries touch. The open squares are disjoint.'):
+    say('正方形の間に隙間があります。','The squares have a positive gap.');
+ item('reason').textContent='max(|Δx|, |Δy|) = '+norm.toFixed(2)+'   '+w;
+ for(const b0 of document.querySelectorAll('[data-x]')){
+   const on=a===+b0.dataset.x&&b===+b0.dataset.y;
+   b0.classList.toggle('selected',on);b0.setAttribute('aria-pressed',String(on));
+ }
+}
+for(const b of document.querySelectorAll('[data-x]'))b.onclick=()=>{x.value=b.dataset.x;y.value=b.dataset.y;update()};
+x.oninput=y.oninput=update;update();
+for(const b of document.querySelectorAll('.term'))b.addEventListener('click',()=>{
+ const box=b.closest('.grid'),on=b.getAttribute('aria-pressed')!=='true';
+ box.querySelectorAll('.term').forEach(u=>u.setAttribute('aria-pressed',String(on&&u===b)));
+ box.querySelectorAll('.ln').forEach(n=>n.classList.toggle('mark',on&&n.dataset.r===b.dataset.select));
+ if(on){
+   const at=box.querySelector('.ln.mark');
+   if(at&&at.getBoundingClientRect().top<0)at.scrollIntoView({block:'center'});
+ }
+});
+</script></body></html>

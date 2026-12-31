@@ -1,0 +1,1585 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=29mm,headheight=15pt,headsep=10mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,graphicx,fancyhdr,booktabs}
+\usepackage{microtype}
+\definecolor{ink}{HTML}{171F2C}
+\definecolor{teal}{HTML}{184D68}
+\definecolor{slate}{HTML}{40484E}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdfauthor={Hikaru Nakashima},pdftitle={Integral first homology of twelve and thirteen labelled squares in a four by four box},pdfsubject={Discrete configuration spaces and winding numbers}}
+
+\hypersetup{bookmarksopen=true,bookmarksopenlevel=1,bookmarksnumbered=true,pdfdisplaydoctitle=true}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Hikaru Nakashima}
+\fancyhead[R]{\footnotesize\itshape First homology of labelled squares}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem*{corollary}{Corollary}
+\newtheorem*{criterion}{Pair stabilizer criterion}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\SF}{\mathrm{SF}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pr}{\mathop{\rm pr}\nolimits}
+
+\newcommand{\newsec}[1]{\section{#1}}
+\newcommand{\sub}[1]{\subsection{#1}}
+\newcommand{\tagline}[1]{\par\smallskip\noindent{\small #1}\par}
+% Use the underscore glyph in the OT1 typewriter font.
+\newcommand{\fid}[1]{{\small\ttfamily\def\_{\char95\relax}#1}}
+\newcommand{\img}[2]{\begin{figure}[!htb]\centering
+  \includegraphics[width=#2\linewidth]{#1.pdf}%
+  \csname caption#1\endcsname\label{fig:#1}\end{figure}}
+\setlength{\parindent}{1.4em}
+\setlength{\parskip}{0pt plus .35pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\abovedisplayskip}{8pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 1pt minus 2pt}
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\raggedbottom
+\newcommand{\byline}{%
+ \par\medskip{\large Hikaru Nakashima\par}%
+ \IfFileExists{contact.tex}{\input{contact.tex}\par}{}%
+ \smallskip{\small 31 December 2026 \enspace $\cdot$ \enspace Revision 1.5\par}}
+
+\newcommand{\captionboards}{\caption{Two base configurations. Numbers identify sites, including vacant ones (white). With thirteen tiles, the vacancies at $4,5,6$ permit the loop of Figure~\ref{fig:cross}.}}
+\newcommand{\captioncross}{\caption{The loop $v$. Each panel precedes two unit slides through site $5$. The grey tiles stay fixed. Each moving tile retraces its path, but the two return trips occur in the same order as the outward trips.}}
+\newcommand{\captionsnake}{\caption{Reading ranks along a snake. A descent carries one tile past exactly the tiles in the intervening interval. The rank of the moving tile changes from $p$ to $q$.}}
+\newcommand{\captionglue}{\caption{Overlapping strips for thirteen tiles. Here numbers denote occupied ranks. The ranks common to the strips are $5,\ldots,9$.}}
+\newcommand{\captionhexagons}{\caption{The six vertices of a chordless hexagon in a coordinate cube. Either missing vertex, if legal, gives a filling by three coordinate squares.}}
+\newcommand{\captiontour}{\caption{A circuit for a single vacancy. The induced cycle acts on all thirteen labels. Following it by the exchange $A$ fixes one label and cycles the other twelve.}}
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Integral first homology of twelve and thirteen\\[3pt]
+labelled squares in a four by four box\par}
+\byline
+\end{center}
+\begin{abstract}
+We determine the map on integral first homology induced by taking the
+centres of labelled unit squares in a four by four box. For twelve
+squares the pairwise winding numbers give an isomorphism. For thirteen
+the kernel is cyclic of order two. We exhibit its generator by moving
+just two squares through a common site and detect it by a Clifford
+algebra character. The negative answer for thirteen and the positive
+answer for twelve have short proofs by hand. To identify the entire
+kernel for thirteen we use a finite calculation on a smaller rectangle.
+We also classify the shortest representatives in the unit-slide metric.
+\end{abstract}
+
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+Can a loop of disjoint squares be nontrivial in first homology even
+though their centres trace a trivial braid? With thirteen squares the
+answer is yes, even when each moving square retraces its own path.
+Removing one square changes the answer.
+
+Let $X_n=\SF_n(R_{4,4})$ be the space of $n$ labelled, axis-parallel
+open unit squares in $[0,4]^2$. In terms of centres it is the subspace
+\[
+ X_n=\{z\in ([\tfrac12,\tfrac72]^2)^n:
+             \|z_i-z_j\|_\infty\ge 1\ \text{for }i\ne j\}.
+\]
+The weak inequality permits boundary contact. We keep all labels and
+write $\iota_n:X_n\hookrightarrow F_n(\C)$ for the inclusion into the
+space of ordered, pairwise distinct points in the plane. Neither space
+has a grid condition. Write $\Omega_n$ for the set of unordered pairs
+of labels. The windings of $z_i-z_j$ identify
+$H_1(F_n(\C);\Z)$ with $\Z^{\Omega_n}$. Indeed, the standard pure
+braid generators give a basis after abelianization~\cite[Lemma 2.5]{braid},
+and each winds once on its own pair and zero times on the others.
+Set $W=(\iota_n)_*$ in these coordinates. The inclusion itself misses,
+for example, every point configuration containing the origin.
+
+\begin{theorem}\label{main}
+There are isomorphisms under which the integral maps $W$ are
+\[
+\begin{array}{c@{\quad}r@{\quad}c@{\quad}l}
+ n& H_1(X_n;\Z) &\longrightarrow&H_1(F_n(\C);\Z)\\[2pt]
+ 12&\Z^{66}&\xrightarrow{\ \mathrm{id}\ }&\Z^{66}\\
+ 13&\Z^{78}\oplus\Z/2&\xrightarrow{\ \pr_1\ }&\Z^{78}.
+\end{array}
+\]
+Relabelling permutes the pair coordinates and acts trivially on
+$\Z/2$.
+\end{theorem}
+
+Slide 10 of Wawrykow's lecture~\cite{talk} defines the space.
+Slide 60 proposes two isomorphisms without specifying coefficients.
+Over $\Z$ we prove the proposed isomorphism for twelve squares and
+disprove it for thirteen, even for the abstract groups.
+For an abelian coefficient group $A$ the two induced maps are onto with
+kernels $0$ and $A/2A$, respectively (Appendix~\ref{coefficients}).
+In particular both maps are isomorphisms over $\mathbb Q$, whereas
+over $\F_2$ the source dimensions are $66$ and $79$.
+
+\subsection*{Context and proof strategy}
+Gonz\'alez, Kahle and Wawrykow~\cite[Theorem 1.5]{gkw} give the
+ordered isomorphism on this board when at least six sites are vacant.
+Here there are four or three vacancies. After forgetting labels, the
+theorem of Pham, Wawrykow and Zweiback~\cite[Theorem 1.5]{pwz}
+already applies in both cases. The difference is visible in a
+commutator. It vanishes in the abelianization of the full group but
+survives in the abelianization of the pure subgroup.
+
+We first construct a sign on pure loops with three vacancies. The
+vacancies may permute even when the labels return. Their even
+permutations form a cyclic group of order three, and lifting their
+motion makes it possible to retain a sign after cubing. In
+Sections~\ref{paths}--\ref{witness} this gives the negative answer
+for thirteen independently of any order bound.
+
+For the upper bounds, choose a local exchange $t$ of two tiles and
+kill its square in the unlabelled fundamental group. The permutation
+map survives. For twelve tiles we prove that the quotient is the
+symmetric group (Sections~\ref{ranks}--\ref{twelve}). For thirteen
+it has a central kernel of order two over the symmetric group
+(Sections~\ref{nine}--\ref{full}). In either case a second step is
+essential. A conjugate of $t^2$ must define the same homology class
+for every choice of transport to a given pair. We prove this by
+lifting the stabilizer of the pair \emph{before} imposing $t^2=1$.
+
+Section~\ref{shortwords} proves the claims about length stated in
+Section~\ref{witness}. Section~\ref{alternate} gives a second
+representative and explicit winding generators. Appendix~\ref{cert}
+explains the two finite checks needed for thirteen tiles.
+Readers comparing the theorem with the Lean formalization can begin
+with Appendix~\ref{audit}. Appendices~\ref{direct} and~\ref{sweep} give
+a route through singular chains that does not require a presentation
+of the pure braid group.
+
+\newsec{Paths, labels and exchanges}\label{paths}
+
+We use a grid only to compute the topology. The grid vertices are
+half-integral centres, numbered $4y+x$ with $(0,0)$ at the upper
+left of the drawing, $x$ increasing to the right and $y$ downwards.
+Thus positive winding appears clockwise on the page when the
+coordinates are read as $x+iy$.
+We call a square at a grid site a \emph{tile}. The equivariant
+retraction of Alpert et al.~\cite[Theorem 3.5]{abk}, as stated in
+\cite[Proposition 2.6]{gkw}, lets us use the discrete configuration
+complex on this grid. Here is a direct verification of the equivalence for our board.
+It also fixes the meaning of the grid used throughout.
+
+Use the corners with both coordinates minimal, subtracting $(1/2,1/2)$ from each centre. The coordinates lie in $[0,3]$. The carrier of a point is the product of the smallest closed grid intervals containing its two coordinates. At an integer the interval is a singleton. Let $D_n$ be the subspace of configurations with pairwise disjoint carriers. It is contained in $X_n$.
+
+Put $c(s)=\min(1,\max(0,s))$ and
+\[
+                 f(x)=c(5x-3)+c(5x-7)+c(5x-11).
+\]
+This nondecreasing function fixes the integers from zero to three. For $x+1\le y$ there is a $k\in\{0,1,2\}$ with $f(x)\le k$ and $k+1\le f(y)$. Use $k=0$ for $x\le3/5$, $k=1$ for $3/5<x\le7/5$ and $k=2$ otherwise. The linear interpolation between $x$ and $f(x)$ therefore preserves every directed unit separation. It keeps each coordinate in every closed grid interval containing it initially.
+
+Applying the interpolation simultaneously to all coordinates gives a map $X_n\to D_n$ at time one. Its composites with inclusion in both orders are homotopic to the identity by the same interpolation. Thus inclusion is a homotopy equivalence. The time-one map need not fix every point of $D_n$.
+
+The carrier of a tuple is the product of the carriers of its
+individual centres, in the translated coordinates. On $D_n$ it is a
+product of pairwise disjoint closed cells of the grid. All its faces
+have the same disjointness property. This describes the discrete
+cubical complex without assuming that a continuous motion was made
+of slides. Appendix~\ref{direct} supplies the comparison on singular
+chains.
+
+Only the two-skeleton is needed. A vertex records the positions of
+the tiles. An edge slides a single tile to a vacant neighbour.
+There are two types of two-cell. Slides on disjoint edges form a
+commuting square. A tile with three vacant corners of a unit face
+can travel round its boundary and fill a disc. This list is
+exhaustive because the dimensions of the pairwise disjoint closed
+cells carrying the tiles add up to two.
+
+Let $G$ be the fundamental group of the unlabelled complex at an
+occupied subset. Concatenate paths from left to right. Lifting a loop
+permutes the labels, giving a right action $\pi$ on the occupied
+sites in any fixed order. Put
+\[
+                 K=\ker\pi,\qquad H=K/[K,K].
+\]
+The labelled complex covers the unlabelled one. Once $\pi$ is
+surjective and the base connected, the cover is connected and
+$H\cong H_1(X_n;\Z)$. Conjugation gives the relabelling action on
+$H$, since any two lifts of the same permutation differ by a pure
+loop. Figure~\ref{fig:boards} shows our two base configurations.
+
+\img{boards}{.96}
+
+\sub{Moving the labels}
+The unlabelled configuration graph is connected. Use a snake path through all sites and slide tiles to the beginning in order. For either $n$ the permutation action is onto. To see this, place the tiles on the first $n$ sites of the snake. For each consecutive pair, deleting its two sites leaves the remaining board connected. Indeed for a horizontal pair some intact column joins the unaffected rows, and each remaining site on its row meets another row. The vertical case is symmetric.
+
+Keeping the pair fixed, clear both other sites of an incident face. On any connected graph, subsets of equal size communicate by slides. Use a spanning tree, put the required occupancy on a leaf by bringing the nearest tile or hole to it, delete that leaf and proceed.
+
+With adjacent tiles on an otherwise vacant face, a four-slide exchange $t$ interchanges their places. In cyclic face order $a,b,c,d$, with $a,b$ occupied, use
+\[
+                  b\to c,\qquad a\to b,\qquad c\to d,\qquad d\to a.
+\]
+Retracing the approach path gives a loop acting by the prescribed adjacent transposition. A double exchange has just one nonzero winding, equal to $+1$ or $-1$. During the double exchange all other centres are outside the face, and the approach and its reverse cancel. Hence $W$ is onto. Any pair can be transported to this face, and
+reversing the traversal changes the sign of the resulting column.
+We use the drawing coordinates for the crossings in
+Appendix~\ref{ray}. Where a generator is normalized to have positive
+winding we specify the orientation.
+
+\newsec{A character when three sites are vacant}\label{chars}
+
+From now until the end of Section~\ref{witness} take $n=13$
+unless otherwise stated. The basic distinction between an exchange
+of two tiles and a pure loop is that the former forces an odd
+permutation of the three vacancies. For a pure loop the vacancy
+permutation has order dividing three. We will lift these
+permutations by orthogonal transformations of a frame indexed by
+all sixteen sites.
+
+\begin{proposition}\label{sign}
+For thirteen squares there is a conjugation-invariant character $\theta:K\to\{1,-1\}$. It is $+1$ on every squared elementary exchange and $-1$ on the commutator of any two lifts of disjoint transpositions.
+\end{proposition}
+\begin{proof}
+Work in the real Clifford algebra on the site vectors, with $e_i^2=1$ and $e_i e_j=-e_j e_i$ for distinct indices. Even products of unit vectors act by conjugation. Reversing a product gives its inverse. The kernel of the action consists of scalars $\pm1$. Indeed conjugation by $e_i$ negates each even basis monomial containing $i$ and fixes every other even monomial. For a scalar $c$ in the kernel, reversal gives $c=c^{-1}$, hence $c=\pm1$.
+
+For a slide from site $i$ to site $j$ take the lift
+\[
+  U_{ij}=\epsilon_{ij}\frac{1+e_j e_i}{\sqrt2},\qquad
+  \epsilon_{ij}=\begin{cases}
+   -1 & \text{on vertical edges in columns 1 and 3},\\
+    1 & \text{otherwise.}
+   \end{cases}
+\]
+This is a product of two unit vectors, since $1+e_j e_i=(e_i+e_j)e_i$. Write $U(\gamma)$ for the product along a path, with the first slide
+on the right. Thus $U(\alpha\beta)=U(\beta)U(\alpha)$. Conjugation takes $e_i$ to $e_j$, $e_j$ to $-e_i$ and fixes the remaining site vectors. Give a tile at $i$ the vector $e_i$ and a vacancy the vector $f_i=(-1)^{x_i+y_i}e_i$. Both vectors are transported exactly by the slide.
+
+At the end of a loop the two permutations of frame vectors have
+equal signs, since every slide acts with determinant one. On a pure loop the permutation of the three vacancies is even. The action of the lifts of pure loops is therefore cyclic of order dividing three. These products commute. Indeed, if $A$ lifts a generator of the
+cyclic image then every product is of the form $\pm A^j$. It follows that
+\[
+                 \chi(\gamma)=U(\gamma)^3\in\{1,-1\}
+\]
+is multiplicative on pure edge loops before we impose the face relations.
+
+\sub{The two kinds of square}
+Reverse slides give inverse operators. Operators belonging to disjoint edges commute since their nonconstant terms have even degree and disjoint support. On a one-tile face circuit $a,b,c,d,a$ the unsigned product is
+\[
+       (1+e_a e_d)(1+e_d e_c)(1+e_c e_b)(1+e_b e_a)/4.
+\]
+Only the constant and the product of all four bivectors contribute to its scalar term. Each contributes $1/4$. Exactly one of the two vertical sides is in an odd column, so the signed product $F$ has scalar term $-1/2$. It fixes $e_a$ by conjugation, so no even monomial containing $e_a$ occurs. The remaining three generators allow only scalar and degree-two terms. Reversal changes the signs of the latter. Hence $F+F^{-1}=-1$ and $F^3=1$. This also holds for conjugates of face circuits. Inserting such a circuit in a loop amounts to multiplying by a transported pure circuit. Thus $\chi$ descends to $K$, and conjugating by any unlabelled loop preserves it.
+
+\sub{Disjoint transpositions}
+Let $x$ induce a tile transposition. Its vacancy permutation is odd, so it also transposes two of the three vacancies. Let $a$ and $u$ be the normalized differences of the respective tile and vacancy frame vectors. Reflection perpendicular to a unit vector $v$ acts by $z\mapsto-vzv$. The two reflections give exactly the frame action of $x$, so $U(x)=\pm au$. As $a,u$ anticommute, $U(x)^2=-1$.
+
+Now take $y$ over a disjoint tile transposition and write $U(y)=\pm bv$. The vectors $a,b$ anticommute with each other and with both $u,v$. The two vacancy transpositions may agree. In that case take $v=u$. Otherwise choose signs so that $u\cdot v=-1/2$, possible because the transpositions share exactly one vacancy. Then $uv+vu=-1$, so $(vu)^3=1$ in either case. For the chronological commutator $xyx^{-1}y^{-1}$ the product is
+\[
+   (bv)^{-1}(au)^{-1}(bv)(au)=(bv)(au)(bv)(au)=-(vu)^2 .
+\]
+Its cube is $-1$.
+
+\sub{Removing the ordinary winding}
+Put $L=\sum_{\omega\in\Omega_n} W_\omega$ on pure loops. The winding of the symmetric function $\prod_{i<j}(z_i-z_j)^2$ is defined on $G$ and restricts to $2L$ on $K$. Hence $L$ vanishes on $K\cap [G,G]$. In particular the two entries
+of a commutator in $G$ with value in $K$ need not themselves lie in $K$. Define
+\[
+                      \theta(g)=\chi(g)(-1)^{L(g)} .
+\]
+On a squared elementary exchange both factors are $-1$. The commutator calculation gives the asserted value on disjoint transpositions.
+\end{proof}
+
+\sub{A local computation on a cross}\label{fourfactors}
+One useful computation fits on the five sites of a cross. Denote its
+centre by $c$ and its four distinct arms by $i,j,k,l$. Start with
+tiles on $i,j$ and vacancies at $c,k,l$. Make the passages
+$a=(i\to c\to k)$ and $b=(j\to c\to l)$, then reverse first $a$
+and then $b$. The edge signs cancel in pairs. Write $D$ and $E$
+for the unsigned lifts of the two outward passages. Thus
+\[
+     D=\tfrac12(1+e_k e_c)(1+e_c e_i),\qquad
+     E=\tfrac12(1+e_l e_c)(1+e_c e_j).
+\]
+Conjugation by $D$ sends $e_k$ to $-e_c$ and fixes $e_l,e_j$.
+Hence $D^{-1}ED$ is obtained from $E$ by replacing $e_c$ by
+$-e_k$. Multiplication now involves just four binomials,
+\[
+\begin{aligned}
+4E^{-1}D^{-1}ED
+  &=(1-e_c e_j)(1-e_l e_c)(1-e_l e_k)(1-e_k e_j)\\
+  &=2(1-e_l e_c-e_l e_k-e_c e_k).
+\end{aligned}
+\]
+Only the three vacant sites remain in the result. The three
+bivectors anticommute in pairs and have square $-1$. Thus this
+lift satisfies $U^2-U+1=0$ and $U^3=-1$. To make the sign
+$\theta$ negative we must still control the windings.
+
+\clearpage
+\newsec{An obstruction in eight slides}\label{witness}
+Take the right-hand board in Figure~\ref{fig:boards}. As before,
+a tile is named by its starting site. The three vacancies are $4,5,6$.
+Only the tiles at $1$ and $9$ will move. Use the following word $v$,
+where each arrow stands for a single slide.
+\[
+  1\to5\to6,\qquad 9\to5\to4,\qquad 6\to5\to1,\qquad 4\to5\to9 .
+\]
+\img{cross}{.98}
+
+\begin{proposition}\label{star}
+The loop $v$ has contractible image in $F_{13}(\C)$ and
+$\theta(v)=-1$. In particular its integral homology class is nonzero.
+\end{proposition}
+\begin{proof}
+The destinations are vacant at each step. Both tiles retrace their paths
+and all labels finish in their original places. Write $p_i(t)$ for the
+centre of tile $i$. A contraction of the projected loop is given by
+\[
+                 (1-s)p_i(t)+s p_i(0),\qquad 0\le s,t\le1 .
+\]
+For every pair, at least one coordinate has a strict initial order
+that is preserved weakly throughout. In fact tile $1$ stays in rows
+$0,1$ and tile $9$ in rows $1,2$. No stationary tile lies in either
+closed unit face containing one of the two paths, except possibly at
+the unused corner of that face. At such a corner, site $2$ or $8$,
+the initial column order still works. Thus the interpolation separates
+each pair for $s>0$. At $s=0$ the slides themselves separate the centres.
+
+The vacancies at $4,5,6$ finish at $6,4,5$, respectively.
+Apply Section~\ref{fourfactors} with $c=5$ and
+$(i,j,k,l)=(1,9,6,4)$. We obtain
+\[
+                 U(v)=\tfrac12(1-e_4e_5-e_4e_6-e_5e_6).
+\]
+Its cube is $-1$. All windings vanish by the contraction, hence
+$\theta(v)=\chi(v)=-1$. The character takes values in an abelian
+group, so the class of $v$ in $H$ cannot vanish.
+\end{proof}
+
+\begin{corollary}
+$H_1(X_{13};\Z)$ and $H_1(F_{13}(\C);\Z)$ are not isomorphic as groups.
+\end{corollary}
+\begin{proof}
+The inclusion gives a surjection onto $\Z^{78}$ by Section~\ref{paths}.
+If the source were also $\Z^{78}$, we would have a surjective
+endomorphism of this lattice with nonzero kernel, by
+Proposition~\ref{star}. This is impossible. Its matrix has an
+integral right inverse and therefore determinant $\pm1$.
+\end{proof}
+The argument stops short of determining the order of $[v]$ or
+ruling out further classes. It already implies that the $78$
+winding coordinates modulo two and the sign are independent.
+The upper bound in Section~\ref{full} will show that these account
+for all of $H_1(X_{13};\F_2)$.
+
+\sub{The commutator representative}
+The same class also has a representative which explains the role
+of labels. Start again with vacancies at $4,5,6$. Put
+\[
+\begin{aligned}
+ A&=(1\to5,\quad 0\to1,\quad 5\to4,\quad 4\to0),\\
+ B&=(10\to6,\quad 9\to10,\quad 6\to5,\quad 5\to9).
+\end{aligned}
+\]
+Use $w=ABA^{-1}B^{-1}$, reversing both order and directions to take an inverse. Each of $A,B$ preserves the occupied subset. The respective tile permutations $(0\ 1)$ and $(9\ 10)$ are disjoint, so $w$ is a loop even with labels restored.
+
+\begin{lemma}\label{detect}
+All 78 windings of $w$ vanish and $\theta(w)=-1$.
+\end{lemma}
+\begin{proof}
+The sign follows from Proposition~\ref{sign}. Within either moving pair, the motion is retraced. The same cancellation works between a moving tile and any stationary tile. For a pair with one tile in each exchange, the first centre always has $x+y\le 2$ and the second has $x+y\ge 2$ in grid coordinates. Equality on either face requires site 5. Both tiles cannot be there together. Their relative vector therefore stays in an open half-plane.
+\end{proof}
+
+The explicit initial configuration has tile labels $0,1,2,3,7,\ldots,15$. If, for bookkeeping, we track the three empty sites as objects moving in the opposite direction, the holes starting at $(4,5,6)$ end at $(5,6,4)$. The holes are forgotten in the configuration space.
+
+Forgetting \emph{tile labels} is different. It kills the class of $w$
+in first homology, since $w$ is then a commutator of loops.
+This explains why the ordered obstruction is compatible with the
+unordered isomorphism in~\cite{pwz}.
+
+\sub{Statements about slide length}
+The next results use the grid metric. Length counts unit slides,
+one tile at a time. A simultaneous motion is not one slide.
+A \emph{cross} consists of an interior site and its four neighbours.
+The proofs of Propositions~\ref{least} and~\ref{shapes} are in
+Section~\ref{shortwords}.
+
+\begin{proposition}\label{least}
+Every closed labelled walk of fewer than eight slides has zero
+integral homology class. Thus $v$ is a shortest representative
+of a nonzero kernel class for thirteen tiles. For either twelve or thirteen tiles,
+every unit winding column also has minimum length eight when its
+initial arrangement may be chosen separately.
+\end{proposition}
+
+\begin{proposition}\label{shapes}
+Up to board symmetries, renaming, cyclic starting time and reversal,
+the eight-slide loops with zero windings and nontrivial sign have
+exactly two types. Representatives are $v$ and the word $v'$ obtained by
+exchanging sites $4$ and $6$ in $v$.
+\end{proposition}
+
+Counting directed words with a chosen starting time and naming
+tiles by their initial sites gives $128$ words. They occur on
+$40$ of the $\binom{16}{3}=560$ vacancy triples. Section~\ref{shortwords}
+also gives the count for each type of triple.
+
+\begin{theorem}[Proved in the supplement]\label{fixed}
+Let $d$ be the fewest slides needed to put all three vacancies
+in a cross, with no prescribed final labels. From a specified
+thirteen-tile board the shortest nonzero integral kernel word has
+length $8+2d$, except for the sixteen vacancy triples that are
+images of $\{0,1,3\}$ or $\{0,3,5\}$ under board symmetries.
+There $d=3$ and the length is twelve.
+\end{theorem}
+
+The proof in~\cite{supp} uses the group calculation below, not conversely.
+Here and in~\cite{supp} the $560$ starts count vacancy triples.
+Each has $13!$ labellings with the same minimum.
+
+\newsec{Reading moves along a snake}\label{ranks}
+
+We now prove the upper bounds. The point of the following change
+of generators is to discard the locations of the spectators while
+retaining how many ranks a moving tile passes. We start in the
+unlabelled complex and remember the permutation of the ranks.
+
+Use four columns and $h=3$ or $4$ rows. Read the rows in alternating directions, starting to the right. The occupied sites have ranks $1,\ldots,n$. Moves between consecutive snake sites preserve every rank. The subgraph of these moves is connected, and its loops contract
+using just disjoint squares. Indeed, direct moves toward the beginning. The sum of the occupied site indices in snake order strictly decreases. Any two available directed moves use disjoint sites and form a diamond. Induction on that sum gives a unique directed path up to these squares to the left-packed state. Any undirected path is therefore equivalent to packing at the start and unpacking at the end.
+
+Base all edges using these paths. Horizontal moves and moves across the turn contribute the identity. A downward slide across gap $g=0,\ldots,h-2$ with offset $a=0,1,2,3$ along the upper row has endpoints at snake indices $4g+a$ and $4g+7-a$, starting at zero. Write its occupancy word as
+\[
+                         L\,1\,M\,0\,R .
+\]
+As Figure~\ref{fig:snake} illustrates, its ranks before and after are $p=1+\#_1 L$ and $q=p+\#_1 M$.
+\img{snake}{.94}
+
+\begin{lemma}\label{move}
+The based slide depends only on $(g,p,q)$ and is trivial when $p=q$.
+\end{lemma}
+\begin{proof}
+At fixed offset, permute the bits in any of the three intervals using adjacent snake steps. Each step commutes past the slide. When $M$ has at least two zeros, put one at either end. The circuit of one tile on a face then identifies this slide with the slide one column closer to the turn. The new intervals are $L0$, the middle with its outer zeros removed, and $0R$. The two ranks are unchanged. The replacement uses horizontal moves at its ends, each a snake step. Repeat until the offset is $\lfloor(6-q+p)/2\rfloor$. This is the same for every realization and the interval counts now agree. If $p=q$ this ends at the snake turn.
+\end{proof}
+
+For instance, in the top gap a descent from site $1$ to site $5$
+has $a=1$. Its intervening snake sites are $2,3,7,6$. If exactly
+two of these are occupied, commute the two vacancies to the ends
+of this interval and replace the descent by $2\to6$. Both descents
+pass two occupied sites, even though their lengths in snake order
+are different. This is an equality of \emph{based} loops, since the
+horizontal approach and return preserve rank.
+
+\clearpage
+\sub{What an order bound will give}
+Return for a moment to the full board, with its groups $K\subset G$
+and $H=K_{\mathrm{ab}}$ as in Section~\ref{paths}. The following
+observation separates the two group calculations we will need.
+
+\begin{criterion}
+Let $t$ be an elementary exchange and $N$ the normal closure of
+$t^2$ in $G$. Suppose that every permutation preserving the exchanged
+pair setwise has a lift that fixes $[t^2]$ in $H$ by conjugation.
+Then the image $M$ of $N$ in $H$ maps isomorphically onto the winding
+lattice. In particular,
+\[
+   H \cong \Z^{\Omega_n}\oplus (K/N)_{\mathrm{ab}},
+   \qquad W=\pr_1 .
+\]
+\end{criterion}
+\begin{proof}
+Since $t^2$ is pure, $N\subseteq K$. The conjugates of $t^2$
+generate $M$ and project to unit vectors, all with the same sign.
+Conjugation on $H$ factors through the permutation group. By the
+stabilizer hypothesis the class transported to an unordered pair
+is independent of the transport. Choosing the signs to give positive
+columns thus gives a surjection $\Z^{\Omega_n}\to M$ whose composite
+with $W$ is the identity. Consequently $H=M\oplus\ker W$.
+Finally $H/M\cong K/(N[K,K])\cong (K/N)_{\mathrm{ab}}$.
+\end{proof}
+This explains the order of the next steps. We first compute a
+quotient of the unlabelled group and then check the stabilizer
+condition in the unquotiented group.
+
+\newsec{Two overlapping eight-tile strips}\label{eight}
+For $r=4h-n$ vacancies, the inequalities
+\[
+p-1\le4g+a,\quad q-p\le6-2a,\quad n-q\le4h-8-4g+a
+\]
+give $8g+10-2r\le p+q\le 8g+8$. Indeed, $p\le4g+a+1$ and $q-p\le 6-2a$ give the
+upper bound. The lower bound follows from
+$q\ge4g+8-a-r$ and the same bound on $q-p$.
+For $r=3,4$ the intervals for successive gaps are disjoint,
+so the two ranks specify the gap. Denote the slide by $T_{pq}$. Its action sends rank $p$ to $q$ and shifts $p+1,\dots,q$ back by one. All other ranks are fixed.
+
+\sub{Four vacancies on four columns and three rows}
+The top-gap letters and their names are
+\[
+\begin{array}{c|cccccccccccc}
+ pq&12&23&34&13&14&15&16&17&24&25&26&35\\ \hline
+ T_{pq}&a&b&c&h&i&j&k&\ell&m&n&o&p
+\end{array}
+\]
+Here $pq$ means the pair of ranks, and $p$ on the second line is a group element. This exhausts the possibilities by the inequalities and $1\le p<q\le8$. Use primes for half-turn images. Since a half-turn reverses the snake order, the lower-gap descent at ranks $p,q$ is $(T'_{9-q,9-p})^{-1}$. A change of basepoint along the snake introduces no additional term.
+
+\sub{Twenty-six actual squares}
+In Table~\ref{tab:strip} the bits give occupied sites row by row, always from left to right. Slide the two indicated tiles down, in either order. The four endpoints are distinct. Use Lemma~\ref{move} and cancel the canonical steps. Line 17 is worked out below the table. Include the half-turn images of the table as well.
+
+\sub{The two copies in the full board}
+In the upper three rows leave the fourth row full. In the lower three leave the first row full and reflect the strip left to right, so its reading order agrees with the last twelve sites of the full snake. Its ranks are increased by four. Both copies of every equation are valid in the original group, since the extra full row stays fixed during these loops. Basing at any common board by rank-preserving paths is legitimate by the packing argument.
+
+Use $x,y$ for the first strip's two lists and $u,v$ for the second strip's lists, with subscripts for their entries. The shared ranks give
+\[
+          y_c^{-1}=u_a,\qquad y_b^{-1}=u_b,\qquad y_a^{-1}=u_c .
+\]
+
+These are exactly the descending steps $(5,6),(6,7),(7,8)$.
+
+
+
+\begin{table}[!htbp]
+\centering
+\caption{Commuting downward slides in an eight-tile strip.
+The three strings specify the occupied sites of the three rows.
+Source numbers use row order, starting at zero.}\label{tab:strip}
+\smallskip
+
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{rcc l}
+\toprule
+ & Occupied sites by rows & Sources & Consequence\\
+\midrule
+1 & \texttt{0111\ 1000\ 1111} & $1,2$ & $ha=bh$ \\
+2 & \texttt{1011\ 0100\ 1111} & $0,2$ & $ia=bi$ \\
+3 & \texttt{1111\ 0000\ 1111} & $0,1$ & $ih=mi$ \\
+4 & \texttt{1111\ 0000\ 1111} & $0,2$ & $ib=ci$ \\
+5 & \texttt{1011\ 0101\ 1110} & $0,2$ & $jh=mj$ \\
+6 & \texttt{1111\ 0100\ 1110} & $0,2$ & $jb=cj$ \\
+7 & \texttt{1111\ 0001\ 1110} & $0,2$ & $jm=pj$ \\
+8 & \texttt{1111\ 0101\ 1100} & $0,2$ & $km=pk$ \\
+9 & \texttt{1111\ 0000\ 1111} & $1,2$ & $mb=cm$ \\
+10 & \texttt{1111\ 0011\ 1100} & $0,1$ & $kj=ok$ \\
+11 & \texttt{1011\ 1101\ 1010} & $2,5$ & $mm'=m'm$ \\
+12 & \texttt{1111\ 1100\ 0011} & $2,5$ & $cc'=c'c$ \\
+13 & \texttt{1111\ 1100\ 1010} & $2,5$ & $cm'=m'c$ \\
+14 & \texttt{1111\ 1101\ 1000} & $2,5$ & $ph'=h'p$ \\
+15 & \texttt{1111\ 0110\ 0011} & $0,5$ & $k=jc'$ \\
+16 & \texttt{1111\ 0111\ 0010} & $0,5$ & $\ell =kb'$ \\
+17 & \texttt{1110\ 0110\ 1101} & $0,6$ & $n'j=io'$ \\
+18 & \texttt{1110\ 1010\ 1101} & $1,6$ & $n'm=bo'$ \\
+19 & \texttt{1111\ 0010\ 1101} & $0,6$ & $m'j=in'$ \\
+20 & \texttt{1111\ 1010\ 1001} & $1,6$ & $m'n=mn'$ \\
+21 & \texttt{1111\ 1010\ 1100} & $1,6$ & $i'n=mj'$ \\
+22 & \texttt{1111\ 0001\ 1110} & $0,7$ & $i'j=ij'$ \\
+23 & \texttt{1111\ 0011\ 1100} & $0,6$ & $h'k=ji'$ \\
+24 & \texttt{1111\ 1101\ 1000} & $2,7$ & $i'p=cj'$ \\
+25 & \texttt{0111\ 1011\ 1100} & $1,7$ & $j'j=ik'$ \\
+26 & \texttt{0111\ 1001\ 1110} & $1,7$ & $j'i=hk'$ \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{minipage}{.94\linewidth}\small
+\emph{Reading line 17.} The two sources are $0$ and $6$. Moving
+$0$ first gives the rank pairs $(1,5),(3,7)$. Moving $6$ first
+gives $(4,7),(1,4)$. The lower gap is read in reverse rank
+order and with inverse exponents. Thus the two products are
+$j(o')^{-1}$ and $(n')^{-1}i$, respectively. Their equality gives
+the displayed relation.
+\end{minipage}
+\end{table}
+
+\noindent Every entry is used as an equality in the unlabelled fundamental group. The first ten use the top gap only. Lines 11--14 express commutations. Lines 15--26 couple the two gaps. Joining the two end triples by a middle element gives the generating chain
+\[
+             \underbrace{a,\ b,\ c}_{\text{first end}},\quad
+             d=c^{-1}p,\quad
+             \underbrace{c',\ b',\ a'}_{\text{other end}}.
+\]
+
+In \fid{src/StripCore.lean}, \fid{Flat.di0} through \fid{Flat.di3}
+check the four copies of Table~\ref{tab:strip}. The sixteen end
+commutations are proved in \fid{Flat.twoHalves}. For $x_p$ this
+uses different boards with the same rank pairs.
+The three missing moves in Section~\ref{twelve} are handled by \fid{Flat.bridges}.
+
+\newsec{Algebra of the seven generators}\label{algebra}
+
+The three demands on the middle letter $d$ are that the two
+ends give the same element, that it commute with $a,b$, and
+that it braid with $c$. We derive them inside the original group.
+Line numbers throughout this section refer to Table~\ref{tab:strip}.
+
+\begin{lemma}\label{artin}
+The seven elements $a,b,c,d,c',b',a'$ generate every named move of the strip. Consecutive terms satisfy the braid relation and nonconsecutive terms commute. Also $d=d'$.
+\end{lemma}
+\begin{proof}
+Lines 17, 18, 4, 19, 7 and 13, in that order, give
+\[
+\begin{aligned}
+ n'&=io'j^{-1}=ib^{-1}n'mj^{-1}=c^{-1}in'mj^{-1}\\
+   &=c^{-1}m'jmj^{-1}=c^{-1}m'p=m'd .
+\end{aligned}
+\]
+Lines 20 and 11 give $n=md$. Rotation gives $n=md'$, proving the middle equality. Next
+\[
+                ji'm=h'km=h'pk=ph'k=pji'=jmi'
+\]
+by lines 23, 8, 14, 23 and 7. Hence $i'$ commutes with $m$. By line 21, $j'=m^{-1}i'n=i'd$. Thus $j=id$. Now lines 22 and 24 give the commutation of $i'$ with $i$ and $c$, respectively. With lines 11--13 and rotation this proves
+\[
+              [s,t']=1\qquad(s,t\in\{i,m,c\}).
+\]
+Lines 25, 15 rotated and 22 give $i'dj=j'j=ik'=ij'c=i'jc$, so $dj=jc$. It follows that
+\[
+ pcj=pjb=jmb=jcm=djm=dpj,\qquad
+ jm=pj=cdj=cjc=jbc .
+\]
+Hence $cdc=dcd$ and $m=bc$. Lines 3, 4 and 2 give $ih=mi=bci=bib=iab$, so $h=ab$.
+
+Since $j=id$ and $i$ both conjugate $b$ to $c$ and $h$ to $m$, $d$ commutes with $b,h$ and therefore with $a$. As $h=i^{-1}mi$, it commutes with $i'$, hence with $j'=i'd$. Line 26 now gives $j'i=hk'=hj'c=j'hc$, or $i=hc$.
+
+Lines 1 and 9 become the two remaining left-hand braid relations. Since $ia=bi$, $ha=bh$ and $i=hc$, we have $ca=ac$. The commutations between the two ends follow by writing $a=im^{-1}$ and $b=mc^{-1}$ and using the nine commutations above. Rotation completes the relations. Finally $p=cd$, $n=md$, $k=jc'$, $\ell=kb'$ and $o=kjk^{-1}$ account for all other names.
+\end{proof}
+\noindent The action of the displayed chain on ranks is the sequence of adjacent transpositions. For the middle one use the product $T_{34}^{-1}T_{35}$. It interchanges ranks four and five.
+
+\newsec{Twelve tiles}\label{twelve}
+Write $N$ for the normal closure in $G$ of $t^2$, where $t=x_a$. This is the top-right exchange on the left board in Figure~\ref{fig:boards}. Use $2\to6$, $3\to2$, $6\to7$, $7\to3$. Only the first move changes rank. The double exchange $t^2$ has winding $-1$ in the drawing
+coordinates $(x,y)$ with $y$ increasing downwards. For this
+section only, use the opposite orientation to make this unit
+column positive. This is a common change of sign on the target.
+
+\sub{The four-row quotient}
+The two strips supply every downward slide except possibly $T_{3,9},T_{4,9},T_{4,10}$. Indeed there are twelve possibilities at each outer gap and twenty-one at the middle gap, by the inequalities in Section~\ref{eight}. For the missing three, the following disjoint downward slides give the equations on the right. The mask is $\sum 2^i$ over occupied sites, in ordinary row order.
+\[
+\begin{array}{rrl}
+30647 & 2,7 & x_c T_{3,9}=T_{4,9}\\
+29631 & 2,7 & x_p T_{4,9}=u_j x_c\\
+14327 &7,10 & T_{4,10} v_c^{-1}=T_{4,9}
+\end{array}
+\]
+Thus the two chains generate. In $G/N$, $x_a$ is an involution. Neighbouring braid generators are conjugate, so their squares all vanish in the first chain and then in the second by the common ranks. Their overlapping chains agree and give eleven adjacent lifts $s_1,\ldots,s_{11}$.
+
+Only commutations between $s_i$ for $i\le4$ and $s_j$ for $j\ge8$ remain. Each of $j,m,c,p$ can be made in the first gap with six occupied sites in the first two rows. For the eight-bit upper mask and source, use $(222,1),(189,2),(63,2),(159,2)$ in this order. For the lower mask (multiply by $2^8$ to move it down two rows) and the original source index, use $(207,9),(159,10),(63,10),(189,10)$ for the inverses of the corresponding $v$ entries. The sixteen resulting squares give all commutations between these two sets of four. They suffice by $d=c^{-1}p$, $i=jd^{-1}$, $a=im^{-1}$ and $b=mc^{-1}$, with subscripts understood. These end commutations already hold before passing to $G/N$.
+
+\sub{A normal form}
+For $m$ ranks put $D_k=s_{m-1}\cdots s_k$ for $1\le k<m$ and $D_m=1$. The relations give, for $1\le i<m$,
+\[
+ D_k s_i =
+ \begin{cases}
+   s_iD_k & i<k-1,\\
+   D_{k-1}& i=k-1,\\
+   D_{k+1}& i=k,\\
+   s_{i-1}D_k & i>k .
+ \end{cases}
+\]
+The last equality slides $s_i$ past $s_k,\ldots,s_{i-2}$, applies the braid relation and moves the resulting $s_{i-1}$ to the left. Hence any word is a word on $m-1$ ranks followed by $D_k$. Induction gives at most $m!$ elements. Since the permutation map is onto, $G/N\simeq\Sym_{12}$. Thus $K=N$.
+
+\sub{The integral basis}
+Since $K=N$, it remains to lift the setwise stabilizer of ranks $1,2$
+as in Section~\ref{ranks}. The generator $t$ fixes $[t^2]$. For the
+adjacent transpositions of ranks $3,\ldots,12$, take in order
+\[
+    x_c,\ x_d,\ u_a,\ u_b,\ u_c,\ v_d,\ v_c^{-1},\ v_b^{-1},\ v_a^{-1}.
+\]
+The first five commute with $t$ by Lemma~\ref{artin}, using the
+inverse identifications on the overlap. The last four commute
+with $t$ by the end squares. All nine commutations hold in $G$
+before imposing $t^2=1$. The criterion gives the isomorphism
+$W:H\to\Z^{66}$, proving the assertion for twelve.
+
+\sub{Formal statement for twelve}
+The declaration \fid{Reading.twelve} in \fid{src/GroupResult.lean} gives uniqueness and existence for every choice of 66 integers. It takes a group with the local rules of Section~\ref{ranks}, the downward squares, the rank action and generation by the moves. Its target is any abelian image of the pure group equipped with additive winding coordinates calibrated on the corner conjugates. The proof does not assume that these coordinates separate classes. Appendix~\ref{audit} explains the unconditional calculation on the explicit presentation, which constructs such coordinates and identifies them with $W$.
+
+\newsec{Thirteen tiles and a nine-tile calculation}\label{nine}
+
+With only three vacancies, the nine-tile strip behaves
+differently. Killing the corner square will leave room for one
+central sign. We need both a bound on the quotient and a
+commutation in the original group. These are logically separate
+uses of the strip.
+
+Keep three vacancies in a strip with four columns and three rows. The ranks in this section start at one. The interval inequalities and Lemma~\ref{move} give the following list of all nontrivial downward generators, denoted $e_i$. Here $e_i$ is a group letter, independent of the Clifford notation.
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ i &1&2&3&4&5&6&7&8&9&10&11\\ \hline
+ (p,q)\text{ at gap }0 &13&14&15&16&17&23&24&25&26&34&35\\[3pt]
+ i &12&13&14&15&16&17&18&19&20&21&22\\ \hline
+ (p,q)\text{ at gap }1&39&48&49&57&58&59&67&68&69&78&79
+\end{array}
+\]
+A signed word lists the subscripts, with a minus sign for inversion. Take vacancies at $4,5,6$. Here $T$ refers to the thirteen-tile board. The exchange $A$ of Section~\ref{witness} is the word $T=(8,-3)$. Indeed the first descent has ranks $2,5$ and the last ascent reverses a descent of ranks $1,5$. Put $X=T^2$.
+
+\begin{lemma}\label{finite}
+Assume only the disjoint downward squares for the generators in this table.
+\begin{enumerate}
+\item In any group satisfying these laws and $X=1$, the subgroup generated by the 22 letters has at most $725760=2\cdot 9!$ elements.
+\item Without the relation $X=1$, the word $CT$ commutes with $X$ and induces the transposition $(6\ 7)$, where
+\[
+\begin{aligned}
+C={}&(3,12,-7,-14,3,-8,3,12,2,-3,-11,3,\\
+     &\qquad -4,11,4,-1,-4,-8,11,3,-2,7,-12,-3).
+\end{aligned}
+\]
+\end{enumerate}
+\end{lemma}
+\noindent The two finite proofs are detailed in Appendix~\ref{cert}. For the first we reduce to adjacent transpositions up to a central sign. The second is a free cancellation using 84 square factors. In particular, it proves a commutation in the original group. The formal statements \fid{nine\_bound} and
+\fid{centralizer} are in \fid{src/StripIndex.lean}. For the certificates and verification command see
+Appendix~\ref{cert}.
+
+\sub{An immediate permutation check}
+The strip realizes every permutation of its nine tiles. This follows from the snake argument in Section~\ref{paths}. The table also gives lifts of the eight adjacent transpositions in order,
+\[
+       T,\quad (6),\quad (10),\quad (-10,11),\quad
+       (15,-18),\quad (18),\quad (21),\quad (-21,22).
+\]
+Parenthesized lists in this formula are signed words. To check, for example, $(-10,11)$, the first letter swaps ranks 3 and 4. The second moves the item at rank 3 to rank 5. Rank 3 is restored, and ranks 4 and 5 are exchanged.
+
+\newsec{The global kernel for thirteen tiles}\label{full}
+Return to the full four by four board. Take $N$ to be the normal closure of the top left $X$ just used. The three vacancies are in the top strip and the last row stays full. We now use rank pairs with commas on the full board.
+
+\img{glue}{.94}
+
+\sub{Generation and the overlap}
+Let $U$ and $V$ be the images in $G/N$ of the top and bottom strips, with the unused outer row full. As in Figure~\ref{fig:glue}, reflect the bottom strip and increase its ranks by four. For $r=3$, $8g+4\le p+q\le8g+8$. Of the 37 possible downward generators, all but $T_{4,10}$ belong to the strips. The exceptional one is given by
+\[
+                 T_{3,5}T_{4,10}=T_{5,10}T_{3,4}.
+\]
+Use mask $30655$ and downward sources $2,7$. The vacancies are $6,11,15$.
+Moving $7$ first sends rank $5$ to rank $10$, leaving the first row full.
+The next move sends rank $3$ to $4$. Thus the first factor on the right lies
+in the lower strip, and both outside factors on the top gap lie in the upper strip.
+Thus $U,V$ generate $G/N$.
+
+The middle two rows contain five tiles and realize $\Sym_{\{5,\ldots,9\}}$. For example, use the upper strip's last four words of Section~\ref{nine}. Their letters have ranks between five and nine and belong to both strips. In either strip these descents use the same gap of the full
+board. Their images in $G$ agree by Lemma~\ref{move}. Take $z=[s_6,s_8]$ with $s_6=T_{6,7}$ and $s_8=T_{7,8}^{-1}T_{7,9}$, two common lifts of disjoint transpositions. Here $[x,y]=xyx^{-1}y^{-1}$. The character $\theta$ is trivial on $N$ by Proposition~\ref{sign}, so it detects $z$ in $K/N$.
+
+By Lemma~\ref{finite} the order of $U$ is at most $2\cdot9!$. It maps onto the permutations of ranks $1,\ldots,9$, and its kernel has the nontrivial element $z$. Thus this kernel is exactly $\langle z\rangle$ of order two.
+
+The square of the reflected corner exchange in the bottom strip is $(T_{6,9}T_{5,9}^{-1})^2$. Both terms occur in the overlap. The square has trivial
+permutation, so in $U$ it is either $1$ or $z$. Since it is a
+double exchange, its sign is $+1$. As $\theta(z)=-1$, it is $1$. Lemma~\ref{finite} now applies to $V$ as well. Its kernel over ranks $5,\ldots,13$ is exactly the same $\langle z\rangle$. This kernel is central since each strip normalizes a subgroup of order two and the strips generate.
+
+\sub{The remaining commutations}
+Modulo $\langle z\rangle$ the two strips are symmetric groups on overlapping intervals. Their adjacent lifts agree on the overlap. The only missing Coxeter relations are the commutations of $s_i,s_j$ with $i\le4$ and $j\ge9$. The top two rows can realize each such $s_i$. They have six tiles and two vacancies. The snake-pair argument works on a two-row rectangle as well, using an end column for the vertical turn.
+
+The bottom two rows have seven tiles, so they realize the alternating group on ranks $7,\ldots,13$. Indeed the standard one-vacancy argument below applies. Write $b=s_7$ in the common symmetric group. A bottom-half loop realizes $s_jb$, and commutes with the top-half lift of $s_i$ by disjointness. The two loops can be based at the same board, with six tiles in
+the top half and seven in the bottom half. Basing them at the
+original board uses the same rank-preserving path for both.
+They give the specified elements because the respective strip groups act faithfully after quotienting by $z$. Since $s_i$ already commutes with $b$ inside the top strip, it commutes with $s_j$. The symmetric presentation gives the bound $13!$ and the permutation action gives equality. Consequently $K/N$ is cyclic of order two.
+
+\sub{The one-vacancy argument}
+Suppose a graph is covered by square faces connected by edge-sharing. Touring one face with a single vacancy gives a three-cycle. Order the faces so each new one shares an edge with the previous union. Route the vacancy through old sites to a shared corner, tour the new face and undo the route. The resulting cycle moves the new tiles and at least one old tile. If there are two new sites, conjugating by the old alternating group gives the cycle with any single old label. Products with the inverses of such cycles give cycles using two old labels and one new label. For one new site use transitivity on unordered pairs and inversion. This suffices to extend the alternating group, including the initial case of three old tiles.
+
+\sub{Stabilizer and splitting}
+The exterior of the top-left exchange face has twelve sites, one vacancy and a connected covering by five such faces. Their upper left corners are sites $2,6,10,9,8$, in that order. Its alternating group on eleven tiles fixes $[X]$ by disjointness. The upper strip supplies an odd spectator transposition fixing $[X]$ by Lemma~\ref{finite}(2), at the configuration with holes $4,5,6$. This is a change of basepoint from the diagram along rank-preserving paths. Together with $T$ this supplies the full setwise stabilizer. The criterion of Section~\ref{ranks} therefore identifies the
+image $M$ of $N$ in $H$ with the winding lattice.
+
+\par\medskip\noindent\textit{Conclusion of the proof.} Since $K/N$ is abelian, $[K,K]\subseteq N$ and
+$H/M\cong K/N\cong\Z/2$. The character $\theta$ is trivial on $M$ and detects this quotient. An element with both invariants zero must belong to $M$, and then vanish. Every winding vector occurs in $M$, while $[v]$ supplies the
+nontrivial sign at zero winding. The winding coordinates permute
+with the labels, and $\theta$ is invariant under conjugation. Therefore $(W,\theta)$ gives the asserted isomorphism, equivariantly. In particular $v$ and $w$ represent the same element of order exactly two in $H$. This completes Theorem~\ref{main}.\hfill$\square$
+
+\newsec{The least number of slides}\label{shortwords}
+We return to the metric questions from Section~\ref{witness}. The
+lower bound is local and makes no use of the strip computations.
+To classify the shortest words we use the fact that three holes
+leave very little room for one tile to move past another.
+
+\sub{Why seven slides cannot suffice}
+
+\begin{proof}[Proof of Proposition~\ref{least}]
+Record the two integer coordinates of every tile as a single vector.
+Legal vectors have coordinates in $\{0,1,2,3\}$ and no coincident
+tiles. An edge changes one coordinate by one. The parity of the
+coordinate sum flips, so a closed walk has even length.
+Two steps cancel. A four-cycle either reduces by backtracking or is
+a coordinate square. In the latter case it moves a single tile around
+a vacant face or interchanges the order of two disjoint moves.
+
+For six steps, an edge between opposite vertices divides the circuit
+into two four-cycles. Suppose there is no such chord. No three
+consecutive steps can contain opposite moves on a coordinate, since
+their sum would be a unit step and give a chord. Therefore each step
+has its inverse exactly three places later. The three initial steps
+use distinct axes. Recording a change on each of these axes by a bit,
+the six vertices read $000,100,110,111,011,001$ (Figure~\ref{fig:hexagons}).
+\img{hexagons}{.94}
+\noindent It suffices that one missing vertex, $010$ or $101$, is legal.
+Each has three legal neighbours, so all its coordinates are in range.
+If a missing vertex has a collision, all three changes to its neighbours
+must move one of that colliding pair. Among three axes in two spatial
+directions, two have the same direction and hence affect different tiles.
+These two labels must form the colliding pair at either illegal vertex.
+Yet the missing vertices differ in exactly three coordinates. If the
+same two tiles coincided at both vertices and only these tiles
+moved, either both of their horizontal coordinates would change or
+neither would. The same holds vertically. Thus the number of changed
+coordinates would be even. This is
+impossible. Three four-cycles therefore fill the hexagon.
+
+Finally $A^2$ has length eight and gives a single positive winding
+in the drawing coordinates.
+For twelve tiles vacate also site $7$. Relabel the two starting tiles
+as desired. The obstruction statement follows from Proposition~\ref{star}.
+\end{proof}
+
+\sub{The shape of every shortest kernel word}
+The following proof has a computational counterpart in
+\fid{proofs/shortest.py}. A separate Lean proof checks the shape classification by
+enumerating abstract words before placing them on the grid.
+
+\begin{proof}[Proof of Proposition~\ref{shapes}]
+We may not cancel a slide against its reverse, even after commuting
+disjoint slides and changing the cyclic start, by
+Proposition~\ref{least}. Every moving tile takes a positive even
+number of steps.
+
+Suppose a tile shuttles $a\to b\to a$ in just two steps. While the tile waits at $b$, some other tile must visit $a$.
+Otherwise every intervening edge is disjoint from $ab$ and we can
+commute the first slide to its inverse. Similarly
+another tile must visit $b$ in the complementary time interval.
+If a single other tile visits both, it cannot use the edge $ab$.
+Its six available steps must be two three-edge detours around unit
+faces. Distinct detours use six sites, but with two moving tiles only
+five sites are available. Identical detours immediately backtrack at
+the visit to $b$, since the shuttle cannot move while $b$ is occupied.
+
+Otherwise the visitors to the two sites are distinct. They share
+at most six steps, so one of them takes just two,
+say $x\to a\to x$. A third tile must visit $x$ while this visitor
+occupies $a$. It cannot be a two-step shuttle. Both other tiles
+are waiting, so a fourth would have to visit its source during
+that visit. This would use all eight steps before anyone could
+visit $b$ in the complementary interval.
+The third tile thus has four steps and must also visit $b$.
+Since $x,b$ are distinct neighbours of $a$, its path is
+$y\to x\to z\to b\to y$. The sites $y,z$ cannot equal the occupied
+$a$, and $y=z$ gives an immediate reversal. Thus $x,b$ have three
+distinct common neighbours $a,y,z$, impossible in the grid.
+
+A lone moving tile has at most four sites and can only backtrack
+or circle a single face. We are left with two tiles moving four
+times each. If both trace simple faces, the faces coincide since
+two different faces require at least six sites. The pair then has
+nonzero winding. To see this, slide one centre continuously along
+the perimeter to the antipode of the other, using the open perimeter
+arc obtained by deleting the other point. This deformation is continuous, since the second point can
+be parametrized by its positive arclength from the first, strictly
+between zero and the perimeter. The resulting difference winds once
+in absolute value.
+
+A nonsimple four-step path visits a site $c$ twice, making two
+excursions to neighbours. In each of the two intervals away from $c$ the other tile must
+visit $c$, or the excursion cancels. With only four steps available
+to that tile, each visit takes exactly one step in and one step out.
+Thus the two paths alternate through $c$. Each passage through $c$ joins distinct arms,
+and the two pairs of arms are disjoint since each tile waits at
+both its ends during the other's passages. This forces the four-arm
+cross. Pairing opposite arms gives a single winding, as is seen
+from the four successive relative vectors $(\pm1,\pm1)$ at the
+waiting positions. The other two pairings give $v$ and $v'$ after
+moving the centre to site $5$. Only in $v'$ are the two arms toward
+the nearer sides of the board paired. This distinguishes them.
+
+For the second representative the two paths again lie in the
+diamond on the four arms. Their relative vector stays in a fixed
+closed quadrant away from zero, and the diamond contains no
+stationary centre. Interpolating both points to their initial
+positions therefore contracts the point braid. Interchanging $k$ and $l$ in Section~\ref{fourfactors} gives
+\[
+             U(v')=\tfrac12(1+e_4e_5+e_4e_6+e_5e_6)=U(v)^{-1}.
+\]
+Thus $v'$ also has sign $-1$. Changing the starting time, reversal,
+relabelling and board symmetries all preserve the nonzero kernel
+condition. One can also see the sign directly under a board
+symmetry. On each face the product of the four edge signs is $-1$.
+The ratio of the transported signs and the original signs has
+product $+1$ on each face. It is therefore of the form $a_i a_j$
+on an edge $ij$, with $a_i\in\{\pm1\}$ obtained by multiplying
+ratios along a path from a fixed vertex. In a closed labelled
+word each label returns, so these factors telescope to $+1$.
+The permutation of Clifford generators preserves scalars, and
+reversing the orientation of the plane does not change winding
+parity.
+
+\end{proof}
+
+\sub{Counting the shortest words}
+Count a word by the sequence of directed slides, naming each tile
+by its initial site. The initial time and direction of travel matter.
+The cross determines its centre. Each of the two moving tiles
+traverses one pair of arms, so the word recovers the pairing too.
+In each bent pairing the two tiles alternate passages through the
+centre and then retrace their passages in the same order.
+Every directed edge of the cross occurs exactly once, and the
+cyclic order distinguishes the two orientations. Thus the number is
+\[
+  4\ \text{centres}\ \cdot\ 2\ \text{pairings}\ \cdot\
+  2\ \text{orientations}\ \cdot\ 8\ \text{starting times}=128.
+\]
+
+Each bent pairing accounts for $64$ words when transported to all
+four interior centres. Exchanging sites $4$ and $6$ alone is a symmetry of the cross,
+but cannot be extended to a board symmetry fixing its other arms.
+
+\sub{Which boards permit eight slides?}
+Here is another way to see the count. There are $4\cdot4!=96$
+ordered choices of the centre and the four arms $i,j,k,l$ in
+Section~\ref{fourfactors}. The two arms $i,k$ are adjacent in
+$64$ of these choices. These give exactly the shortest kernel
+words starting with a vacant centre. Shifting the starting time
+by one slide gives a bijection to those starting with an occupied
+centre. Hence the same total of $128$.
+
+Two different crosses share at most two sites. A vacancy triple
+contained in a cross therefore determines it uniquely. When the centre
+is empty the two occupied arms must belong to different pairs.
+Adjacent occupied arms admit one bent pairing and opposite arms
+admit two. For each admissible pairing the two orientations give
+one word each. When the centre is occupied, the other occupied
+site is an arm. Each pairing and orientation visits this arrangement
+once, halfway through a passage by the other tile. This gives
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Three vacant sites & Triples & Words per triple & Total\\
+\midrule
+Centre and adjacent arms & 16 & 2 & 32\\
+Centre and opposite arms & 8 & 4 & 32\\
+Three arms & 16 & 4 & 64\\
+All other triples & 520 & 0 & 0\\
+\midrule
+All triples & 560 & & 128\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newsec{A second calculation of the obstruction}\label{alternate}
+The commutator $w$ of Lemma~\ref{detect} uses more slides than $v$
+but has a useful feature. Its two constituent exchanges also give
+short explicit formulae for transporting a winding generator.
+Here we record independent checks of the sign, the winding columns
+and the contraction. They can be carried out without any strip
+relations.
+
+\sub{An independent finite-field check}
+The Lean proof uses a second representation, over $\F_3$. On functions of finite subsets $S$ of the nonnegative integers let
+\[
+(e_i f)(S)=(-1)^{|\{s\in S:s<i\}|} f(S\mathbin{\triangle}\{i\}).
+\]
+A slide has operator $\epsilon_{ij}(-1)^{[j<i]}(1+e_j e_i)$. In characteristic three the extra sign on reversal is exactly what is needed for an inverse. The product of prefactors on a unit face is $-1$. We verify that the cube respects the two local moves, backtracking and commutation of arbitrary pure loops. At coordinate $\varnothing$ the cube of the witness sends $f$ to $-f(\varnothing)$. The two circuits described in connection with Figure~\ref{fig:tour}
+realize all 78 unit winding columns. Thus every integral vector is attained by at least two inequivalent closed words. This verification uses no group-order estimate.
+
+\sub{Calibrating the two computations}
+With $y$ increasing downwards, the ray-crossing rule counts $+1$ on $A^2$ for its moving pair and $-1$ on $B^2$ for the other pair. For a further check, omit the $1/\sqrt2$ normalisations from the real Clifford computation but retain the edge signs. Then the operator product along three copies of $w$ reduces to exactly $-2^{24}$ times the identity. This check uses only signed integer additions.
+
+\sub{Two circuits suffice for all the winding columns}
+Keep the three vacancies at $4,5,6$ initially. Move the vacancy at $4$
+along the following circuit, each time sliding the next tile into it,
+and call the resulting word $C$.
+\[
+  4,\ 8,\ 12,\ 13,\ 9,\ 10,\ 14,\ 15,\ 11,\ 7,\ 3,\ 2,\ 1,\ 0,\ 4.
+\]
+The tiles move in the reverse direction. The tile from $8$ moves
+twice and ends at $0$. Thus $C$ induces the cycle
+\[
+ (0\ 1\ 2\ 3\ 7\ 11\ 15\ 14\ 10\ 9\ 13\ 12\ 8).
+\]
+Doing $A$ next splits off $0$ as a fixed point and leaves one cycle
+on the other twelve sites.
+\img{tour}{.94}
+\noindent Given distinct labels $i,j$, a power of $C$ takes $i$ to $0$.
+A power of $CA$ then takes $j$ to $1$ without disturbing $i$ at the
+end of that power. Call the approach word $p$. The labelled loop
+$pA^2p^{-1}$ has unit winding on $\{i,j\}$ and zero on every other
+pair. Indeed the approach cancels on the way back, and during $A^2$
+every spectator lies outside the closed unit face of the exchange.
+This proves surjectivity using the two circuits alone.
+
+\sub{Contracting the sixteen slides after taking centres}
+Write $\gamma_i(t)$ for the projected loop of tile $i$ in $w$.
+For the initial grid coordinates $(x_i,y_i)$ put
+$m_i=(x_i,2y_i+[i=1]-[i=10])$. A based contraction in $F_{13}(\C)$ is
+\[
+ H_i(s,t)=(1-s)\gamma_i(t)+s\gamma_i(0)+s(1-s)t(1-t)m_i .
+\]
+The bump vanishes on the four sides. In the interior it turns one
+weak inequality for each pair into a strict one. Indeed the row of $0$
+never exceeds that of $1$, and the row of $10$ never exceeds that of $9$.
+The first pair stays in rows $0,1$ and the second in rows $1,2$.
+In each comparison the marker rows have the required strict order.
+Every stationary tile is outside both exchange faces, so the initial
+strict order in a separating coordinate persists for its comparison
+with a moving tile. Two stationary tiles keep their initial order in
+some coordinate as well. Thus no point collision occurs. Throughout
+this contraction we require only that centres be distinct.
+
+\appendix
+\newsec{Checking the finite assertions}\label{cert}
+The data for Lemma~\ref{finite} are in \fid{labelled-squares-r1.5.zip}.
+From the extracted directory \fid{labelled-squares/first-report/},
+run \fid{python -B check\_tables.py}. The directory \fid{proofs/} contains
+\fid{strip9.json}, \fid{splices.txt} and \fid{FORMAT.md}. The upper
+bound uses these certificates. The obstruction in
+Section~\ref{witness} does not.
+
+The Lean proof uses only the \fid{Init} modules for the finite arguments.
+The Python checks \fid{proofs/splices.py} and \fid{proofs/verify9.py}
+use the standard library. They also give an independent index
+calculation. All replays use explicit data and require no new search.
+
+\sub{Input}
+In the strip with nine tiles, enumerate the 220 occupied subsets of the twelve sites. For each of the 360 downward edges, read the ranks before and after the move and use the table in Section~\ref{nine}. Assign zero to a rank-preserving slide and omit zeros from words. There are 192 commuting squares consisting of two disjoint descents. For a square rooted at occupancy $s$ with downward sources $i<j$, put $s_i=s\mathbin{\mathrm{xor}}(17\cdot 2^i)$. If $L(s,i)$ is its signed subscript, use
+\[
+       \big(L(s,i),L(s_i,j),-L(s_j,i),-L(s,j)\big).
+\]
+There are 43 nonempty cyclic classes after free reduction, rotation and inversion. For the argument it is enough that each supplied row is a genuine square. Completeness of the list is unnecessary for an upper bound.
+
+\sub{The centralizer identity}
+In \fid{proofs/strip9.json}, the first 43 source words are given by their masks and sources, in the order of \fid{squares}. Designate word 45 as $X=(8,-3,8,-3)$. Entry $(j,p)$ of \fid{commutator} means
+\[
+                p^{-1}r_{|j|}^{\sgn(j)}p .
+\]
+The 86 factors in their listed order freely reduce to the empty word. Check this by reading the 3980 signed letters onto a stack, cancelling opposite adjacent letters. There are 84 geometric factors. The remaining two are
+\[
+\begin{array}{rl}
+ P^{-1}XP,&P=(3,12,-7,-14,3,-8,3,12,2,-3,-11,3,6,-2,1,-4),\\
+ Q^{-1}X^{-1}Q,&Q=(3,12,-7,2,-3,-11,8,4,1,-4,-11,4,6,-2,1,-4).
+\end{array}
+\]
+It follows that $P^{-1}XP=Q^{-1}XQ$. Thus $C=PQ^{-1}$ commutes with $X$. Acting on the nine ranks gives $(1\ 2)(6\ 7)$ for $C$. As $T$ commutes with its square, $CT$ has the required property. This argument does not use word 44 or either extra relation of the order calculation.
+
+\sub{The signed adjacent exchanges}
+Assume $X=1$. Equations $e_9e_{14}=e_{17}e_8$ and
+$e_4e_{14}=e_{17}e_3$ give
+$e_9e_4^{-1}=e_{17}Te_{17}^{-1}$. Hence word 44,
+$(9,-4,9,-4)$, is also trivial. Start with the 43 square words
+followed by words 44 and 45. Write $s_1,\ldots,s_8$ for the lifts
+in Section~\ref{nine}, in the indicated order, and set $\zeta=e_7^3$.
+The shorter certificate gives
+\[
+\begin{aligned}
+ \zeta^2&=1,\qquad s_i^2=1 &&(1\le i\le 8),\\
+ s_i s_j s_i&=s_j\zeta &&(i+1<j),\\
+ s_i s_{i+1}s_i\,\zeta^{[i\in\{3,4,5,7\}]}&=s_{i+1}s_is_{i+1}
+       &&(1\le i\le 7).
+\end{aligned}
+\]
+All 22 letters belong to the group of these lifts and $\zeta$.
+Indeed $e_6,e_{10},e_{18},e_{21}$ are single lifts. Put
+$\widehat e_i=e_i\zeta^{[i\in\{1,2,3,7,14,16,17,19\}]}$.
+The remaining identities, read down each column in turn, are
+\[
+\begin{array}{r@{\,=\,}l@{\qquad}r@{\,=\,}l@{\qquad}r@{\,=\,}l}
+\widehat e_1&s_1e_6    &\widehat e_8&e_7s_4       &\widehat e_{14}&e_{13}s_8\\
+\widehat e_2&e_1s_3    &\widehat e_9&e_8s_5       &\widehat e_{12}&s_3e_{14}\\
+\widehat e_3&e_2s_4    &\widehat e_{11}&e_{10}s_4 &\widehat e_{17}&e_{16}s_8\\
+\widehat e_4&e_3s_5    &\widehat e_{15}&s_5e_{18} &\widehat e_{19}&e_{18}s_7\\
+\widehat e_5&e_4s_6    &\widehat e_{16}&e_{15}s_7 &\widehat e_{20}&e_{19}s_8\\
+\widehat e_7&s_2s_3    &\widehat e_{13}&s_4e_{16} &\widehat e_{22}&e_{21}s_8 .
+\end{array}
+\]
+
+For distant $a=s_i,b=s_j$, the identity $aba=b\zeta$ makes
+$b\zeta$ an involution. Thus $b$ commutes with $\zeta$.
+Now $abab=\zeta$, so $a\zeta a=\zeta^{-1}=\zeta$ as well.
+Every lift occurs in a distant pair. Hence $\zeta$ is central
+in the subgroup just generated. After dividing by it, the ordinary
+adjacent-transposition relations give at most $9!$ elements.
+The original group of letters therefore has at most $2\cdot9!$.
+
+\sub{How to check the identities}
+In \fid{proofs/splices.txt} letters \fid{a} through \fid{v} mean
+$e_1$ through $e_{22}$ and capitals denote inverses. A line gives
+the new row number, word and two earlier row numbers. Freely and
+cyclically reduce words and allow rotation and inversion. The only
+combination rule takes two identities $AB=AC=1$ to $B^{-1}C=1$.
+The 626 new rows have length at most 15. Three of the 55 required
+identities freely cancel and the other 52 occur among the 671 rows.
+The Python check tries the possible cuts. Lean verifies prescribed
+cuts and the entire deduction of the order bound.
+
+\sub{An independent calculation by successive indices}
+The second check of the bound, in \fid{proofs/verify9.py}, uses the same
+45 initial words. It is independent of the signed exchange identities
+used in the formal proof.
+
+At each level the following elementary operations prove further equations.
+\begin{enumerate}
+\item Freely and cyclically reduce, rotate or invert a word known to be the identity.
+\item Solve a relation for a letter that appears just once, counting inverses. Substitute the resulting word in a known equation.
+\item If two relators have forms $AB,AC$, derive $B^{-1}C$. A later pivot may be solved only in an equation on the remaining alphabet.
+\end{enumerate}
+The generators left after elimination are the active ones. For the passage to the next level, use $d$ section words $S_i$, one empty, and subgroup generators $S_i x S_j^{-1}$ for an active letter $x$ carrying the marked rank from $i$ to $j$. Discard freely empty words. An inverse traversal uses the inverse letter. Read a selected old relation from each specified starting rank, requiring that it returns there. The result is a valid equation on these generators by telescoping.
+
+For the bound one needs only the following covering argument. For each $i$ and each signed active letter $x$, verify $S_i x=y S_j$ where $y$ is a subgroup letter, its inverse or the identity. Pushing the section successively through a word proves coverage by at most $d$ right cosets. The verifier checks these transitions directly. At the final level the single remaining generator has square one.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$d$ & In & Input rows & Derived rows & Eliminated & Active\\
+\midrule
+9&22&45&103&19&3\\
+8&19&100&640&15&4\\
+7&25&228&1090&22&3\\
+6&15&130&626&12&3\\
+5&13&34&116&11&2\\
+4&6&13&24&4&2\\
+3&5&9&7&2&3\\
+2&7&8&8&5&2\\
+1&3&3&0&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent This gives $9\cdot8\cdots2\cdot2=725760$ as claimed. The selected equations only need to hold. Omitting others cannot invalidate coverage or any derived equality.
+\newsec{The finite presentations}\label{present}
+\noindent The independent computation starts with a concrete presentation for each board. We give the correspondence with the spaces in detail so that comparisons with the Lean statements can be made at the level of generators.
+
+\sub{Why the presentation is exact}
+Contract the snake subgraph as in Section~\ref{ranks}. Equivalently, collapse a spanning tree in that subgraph, then remove all remaining snake edges using its diamonds. For downward generators, two classes of defining relations remain.
+\begin{enumerate}
+\item A disjoint snake step identifies two descents differing by a swap of neighbouring spectator bits in one of $L,M,R$. A single-tile face with three free corners is exactly the narrowing operation of Lemma~\ref{move}. At the turn a descent is a snake step.
+\item For two disjoint downward moves, impose equality of the two rank words. An upward move causes no additional relation, since each such square has a corner from which both moves go down.
+\end{enumerate}
+Consecutive spectators cannot cross either endpoint during a disjoint snake step. Each swap of unlike bits in one interval is realizable, and the equal-bit cases are identities. In the narrowing step the two outer zeros of $M$ are precisely the additional vacant corners. Thus the first family leaves one generator for each admissible $g,p,q$ with $p<q$, with $p=q$ read as the identity. More explicitly, any assignment of group elements to these generators respects the first family, and Lemma~\ref{move} gives the converse. This proves that taking the second family on the resulting names gives a presentation of $G$, including the direction needed for lower bounds.
+
+\sub{Enumerating the second family}
+For $0\le i<j<12$ with $i+4\ne j$, put holes at $i+4,j+4$ and tiles at $i,j$. The remaining holes are arbitrary among the other twelve sites. Hence there are $58\binom{12}{2}=3828$ squares for twelve tiles and $58\cdot12=696$ for thirteen. In snake indices a descent from $a$ to $b$ has
+\[
+        p=a+1-\#\{v<a\},\qquad q=b-\#\{v<b\},
+\]
+where $v$ ranges over the holes other than $b$ before the move. For the second slide replace the first destination hole by the first source. List the two letters of each order, with zero for an identity. After omitting tautologies and repetitions, one gets 234 rows on 45 letters and 123 rows on 37 letters. Both inclusions are verified in \fid{src/GridCensus.lean}. The separate board program recomputes the same tables by moving actual tiles.
+
+\sub{Reconstruction of the names}
+For twelve tiles, encode a nonzero generator by $256g+16p+q$. For thirteen, index the admissible triples $(g,p,q)$ lexicographically starting at one. These are the indices used by the formal computation for the full board. The nine-tile strip in Section~\ref{nine} has its own numbering. The universal properties of the two presented groups and of their pure abelianizations are checked by \fid{Catalogue.unique} and \fid{Ab.unique} in \fid{src/GroupLogic.lean}, together with the corresponding existence statements.
+
+\newsec{Two algebraic coordinates}\label{coordinate}
+\noindent We sketch the second calculation, which defines the coordinates on the presentations of Appendix~\ref{present} without taking a winding map or a sign as input. The coordinate systems are useful checks on the chosen orientations.
+
+\sub{Integer coordinates}
+On an ordered pair of incoming ranks $(i,j)$ a descent $T_{p,q}$ in gap $g$ contributes
+\[
+  C(i,j)=\begin{cases}
+   1 & g\ne1,\ i=p,\ p<j\le q,\\
+  -1 & g=1,\ j=p,\ p<i\le q,\\
+   0 & \text{otherwise}.
+  \end{cases}
+\]
+Transport both ranks after each move. For a reverse move use the negative contribution on the ranks after undoing the move. This defines a homomorphism into the group of permutations equipped with arrays, with product rule $C_{xy}(i,j)=C_x(i,j)+C_y(i^x,j^x)$. The two sides of every row agree as permutations and as arrays. This is a finite check on ranks $1,\ldots,n$ since all other indices are fixed and all entries involving them vanish. The proof also checks
+\[
+      C_x(i,j)-C_x(j,i)=[i<j]-[i^x<j^x].
+\]
+Consequently on $K$ the array is symmetric and additive. Use $C$ for twelve tiles and $-C$ for thirteen. Each gives the prescribed positive column on its corner square. Transport gives the other columns, as in the geometric computation.
+
+\sub{A sign on the thirteen-tile presentation}
+For an independent test use the operators $e_i$ of Section~\ref{alternate} over $\F_3$. Set $b_i=e_0e_{i+1}$, $r_i=b_i-b_{i+1}$. The $b_i$ anticommute for distinct indices and square to $-1$. Therefore $r_i^2=1$ and $r_i b_j=-b_{(i\ i+1)j}r_i$. The $r_i$ satisfy the braid relations and anticommute at distance at least two. With $d=q-p$, lift $T_{p,q}$ to
+\[
+ (-1)^{[d\equiv 2\bmod 4]+[g=1][d\ \mathrm{odd}]}\,r_p r_{p+1}\cdots r_{q-1}.
+\]
+Here the product is taken as written, with the left operator acting last. The 123 equalities are verified by 1213 rewrites. Each step cancels a repeated letter, applies a braid move or interchanges distant letters and changes sign. Both corner squares go to $1$ and the overlap commutator of $s_6,s_8$ goes to $-1$. Thus the strip argument identifies $K/N$ without assuming a character on $H$. Its nontrivial element defines the extra bit.
+
+\sub{Comparison with the geometric answer}
+In full-board numbering the exchanges of Section~\ref{witness} read $(8,-3)$ and $(-22,21)$. Their commutator has zero array and goes to $-1$ under this lift. The algebraic and geometric answers agree on every conjugate of the top corner square and on this particular commutator. These elements generate $H$, so the two calculations agree on the entire group.
+
+\newsec{From a slide to a winding number}\label{ray}
+\noindent There is also a direct comparison of the integer coordinates for either board. It applies to every legal walk and keeps track of the endpoints of an open walk. We give it to make the geometric meaning of the formal computation transparent.
+
+\sub{An endpoint correction}
+For two distinct sites $x,y$ let $r_x,c_x$ be the row and column of $x$, starting at zero. Define
+\[
+ P(x,y)=[\,r_x>r_y\ \text{or}\ 
+       (r_x=r_y\ \text{odd and }c_x<c_y)\,].
+\]
+Let $(u,v)$ be the two new sites after one slide. Count a crossing of the positive horizontal ray by the relative vector using
+\[
+ R(x,y;u,v)=[c_x>c_y]\big([r_u>r_v]-[r_x>r_y]\big).
+\]
+This convention assigns points on the ray to the nonpositive side. It computes the winding on a closed walk. Indeed one can tilt the ray slightly toward increasing row index. There are only finitely many possible segments, and a small enough tilt gives exactly these counts, including at endpoints on the horizontal ray.
+
+The charge $C$ of Appendix~\ref{coordinate}, read on the incoming ranks of $x,y$, obeys
+\[
+               C+R(x,y;u,v)=P(u,v)-P(x,y).
+\]
+For horizontal steps all three terms vanish. For a descent in an even gap the charge is $+1$ precisely if $x$ moves and $y$ is strictly between the endpoints in snake order. In an odd gap it is $-1$ precisely if $y$ moves and $x$ is between. These tests follow from the rank inequalities in the definition of $C$. Substitution in $P$ proves the formula in each case. Reversing the step negates both sides. There are only $48\cdot14\cdot2=1344$ oriented moves of one of the two sites with the other fixed. Moves of other tiles contribute nothing.
+
+\sub{Closing a walk}
+The terms in $P$ telescope. For a closed labelled walk the array equals minus the ray count. The two corner calibrations in Appendix~\ref{coordinate} make the respective corner squares positive. For the common complex orientation $z=c+\mathrm i r$ the ray count is used on both boards, so the calibrated twelve-tile column is negated in the geometric comparison. Each generator can be lifted from any starting board by approaching a representative along the snake, moving the tile and returning along the snake. Any product with trivial rank action thus lifts to a labelled loop. This proves that no coordinate detected algebraically depends on a choice of initial occupancy.
+
+\newsec{Three interval identities}\label{interval}
+\noindent The array comparison in Appendix~\ref{coordinate} admits a shorter verification. It holds before abelianization. Write $D_g(p,q)$ for the rank permutation and array of that appendix, extending it by $D_g(p,p)=1$. The two types of gap are $g=1$ and $g\ne1$. In all formulas $p<r$ and the unshifted intervals $[p,q],[r,s]$ are nonempty.
+
+\sub{Separated intervals}
+If $q<r$, the two operations affect disjoint blocks. Thus
+\[
+ D_g(p,q)D_h(r,s)=D_h(r,s)D_g(p,q).
+\]
+
+\sub{Nested intervals}
+If $s\le q$, removing the item at $p$ shifts both ends of the second interval one place to the left. In the other order the second operation sees the same set of spectators. Thus
+\[
+ D_g(p,q)D_h(r-1,s-1)=D_h(r,s)D_g(p,q).
+\]
+These first two identities work for either type of each gap.
+
+\sub{Interleaved intervals}
+If $r\le q\le s$ and the types differ, then
+\[
+ D_g(p,q)D_h(r-1,s)=D_h(r,s)D_g(p,q-1).
+\]
+Indeed, in the left product the movers starting at $p,r$ finish at $q-1,s$. The same holds on the right. The relative order of all spectators is unchanged in both products, so the final permutations agree. The first mover crosses precisely the same spectators both ways, as does the second. On the left the first mover additionally crosses the second and then the second crosses the first. If $g\ne 1$ the two extra charges are $+1,-1$ at the \emph{same} incoming coordinate $(p,r)$. If $g=1$ they are $-1,+1$ at $(r,p)$. In both cases they cancel. No charge is made on the pair of movers on the right.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Type of identity & Twelve & Thirteen & Total\\
+\midrule
+Separated & 93 & 46 & 139\\
+Nested & 45 & 29 & 74\\
+Interleaved & 96 & 48 & 144\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The table counts a row once, allowing its two orders to be interchanged. The identity letter can represent a length-zero interval. For example $r=s=q$ in the last formula accounts for rows with a cancelled first letter on the right. One may check the three formulas on the original rank triples without expanding any of the $\binom n2$ winding columns.
+
+\newsec{From the grid to singular chains}\label{direct}
+\noindent We describe a second route to the theorem, including the topological steps in the formal proof. This route uses the finite presentations and the labelled words. It bypasses the identification of fundamental groups with presentations in the continuous part of the argument.
+
+Carry out the deformation of Section~\ref{paths}. It commutes
+with all permutations of the labels. The homotopy on $D_n$ remains
+in the carrier of the starting tuple, and its composite with the
+centre map in the plane stays collision-free. Thus we may do the
+following chain calculation on $D_n$ and transport the result back
+to $X_n$.
+
+\sub{One-chains before imposing the cycle condition}
+For a space $S$ set $B(S)=C_1(S;\Z)/\partial C_2(S;\Z)$. Write $[p]$ for the element associated to a singular arc. A constant arc is zero. Cutting an arc in halves gives its class as the sum of the two halves, by one singular triangle. A continuous square gives equality of the sums around the two routes between opposite corners, by two triangles. In particular, whenever a continuous cone on $p$ from an apex $a$ stays in the space,
+\[
+ [p]=[a,p(1)]-[a,p(0)]
+\]
+where brackets on two points denote the specified radial segments.
+
+Replace every legal grid edge by its linear motion. A backtrack cancels. Two legal nontrivial routes of two grid steps with the same ends and different intermediate vertices either backtrack or form an axis rectangle. In a rectangle the four corners contain all combinations of the two varying coordinates. Each pair of tiles consequently has disjoint closed carriers over the entire rectangle, by the mixed-corner test. Hence the elementary relations give equalities in $B(D_n)$. Sums commute, so the quotient $L_n$ of labelled loops by these relations and abelianization maps to $H_1(D_n;\Z)$.
+
+\sub{A return map for every singular chain}
+Fix a labelled base board. Choose one access walk $b_v$ from this board to
+each grid vertex $v$. For an edge $e:v\to w$ use the class of
+$b_v e b_w^{-1}$ in $L_n$ as its cost. The local relations imply zero
+cost for a backtrack, equality for the two orders of independent steps,
+and zero sum along a single-tile face.
+
+Round each coordinate of $x\in D_n$ to its nearest integer, with a
+fixed rule at ties. Write $u_x$ for the resulting vertex. If the maximum
+coordinate distance from $x$ to $y$ is strictly less than $1/2$, every
+coordinate of $u_y$ is at distance strictly less than one from the
+corresponding coordinate of $x$. Thus $u_y$ belongs to the carrier of $x$.
+In particular it is a valid labelled vertex.
+
+Whenever $u_x$ and $u_y$ are vertices of a common legal box,
+join them by changing coordinates in a fixed order. Denote the sum of the costs by $d(x,y)$. If $x,y,z$ are all at
+distance less than $1/2$ from a common point of $D_n$, their rounded
+vertices are corners of one legal box. Every two orders of the coordinate
+changes agree by the rectangle relations. Repeated changes of one
+coordinate reduce by backtracking. It follows that
+\[
+                d(x,z)=d(x,y)+d(y,z).
+\]
+For a continuous arc $p$ sum $d$ over a sufficiently fine dyadic
+subdivision. The sum, denoted $J(p)$, stabilizes under further bisection
+by uniform continuity and the displayed identity. Applied to the
+edges of a sufficiently fine triangulation of a singular triangle, the
+same identity yields zero total on the boundary by cancellation of the
+interior edges. Hence $J$ induces $H_1(D_n;\Z)\to L_n$.
+
+\sub{The two inverse identities}
+On a single slide the sum is the original cost. The two possible rounded
+vertices are its endpoints. Thus $J$ reads any loop word at the base
+board as its given class. Conversely, let $A(x)$ be the chain of $b_{u_x}$
+followed by the segment from $u_x$ to $x$. If $p$ stays at distance less than
+$1/2$ from $p(0)$, the vertex $u_{p(0)}$ belongs to the carrier of every
+$p(t)$. The cone formula and additivity in the final carrier give, in
+$B(D_n)$,
+\[
+      [p]=\operatorname{realize}(J(p))+A(p(1))-A(p(0)).
+\]
+Here realization sends an element of $L_n$ to its singular chain class.
+Bisecting a general arc extends the formula by telescoping. The endpoint
+terms vanish on every cycle, proving the other inverse identity. This
+uses the full singular chain complex, with no regularity requirement on
+the rounding operation.
+
+\newsec{Completeness of the point readings}\label{sweep}
+\noindent Put $Y=F_n(\C)$. For each ordered pair of distinct labels, take the
+argument of their difference on a singular arc. Choose a real lift starting
+at the chosen argument of the initial difference. At the other end subtract
+the chosen argument of the final difference and divide by $2\pi$.
+This gives an integer for every arc. Endpoint corrections telescope under
+concatenation. The broken path and diagonal of a triangle are homotopic
+with fixed ends. Lifting their arguments shows that these integers kill
+boundaries. They give readings on $B(Y)$, restricting to winding on
+$H_1(Y;\Z)$. The slides realize every integer vector for the two values
+of $n$ under consideration.
+
+Here is a short upper bound on $H_1(Y;\Z)$ used in the formal proof. It
+also handles simultaneous crossings. Call a configuration regular when
+its abscissae are distinct. Write $E(p,q)$ for the class of a legal
+segment. Fix the vertical configuration $B_k=(0,k)$. For regular $p,q$
+sharing for each pair a strict comparison in either coordinate, consider
+\[
+                 F(p,q)=E(B,p)+E(p,q)-E(B,q).
+\]
+For labels $i<j$ we may use either strict vertical comparison as a convex
+sector excluding coincidence. We may also use either horizontal order,
+allowing a tie only if $y_i<y_j$ in both conventions. If a sector can
+be chosen for each pair at all three corners of a triangle, its boundary
+is zero in $B(Y)$.
+
+\sub{A single crossing}
+When every horizontal comparison agrees at the ends, $F(p,q)=0$ by
+coning to $B$. Suppose only $i<j$ reverses its horizontal order, with
+$x_i<x_j$ at $p$. If both ends have $y_i<y_j$, the same conclusion
+holds. Otherwise $y_i>y_j$ at both ends. Change the heights of $i,j$
+to $1,0$ and those of all other labels $k$ to $3+k$. This does not
+change the cycle class. The two triangles to $B$ use unchanged
+horizontal orders. The side between the endpoints sweeps two triangles
+using the decreasing heights at the distinguished pair.
+
+Use an intermediate abscissa vector on the original segment where $i,j$
+tie. Give it heights $0,1$ on $i,j$ and $3+k$ elsewhere. It can replace
+$B$ as apex, since the tie is permitted from both sides. Now put all
+other abscissae equal to zero and set the pair of abscissae at apex
+and endpoints to $(0,0),(0,1),(1,0)$, respectively. Each side sweeps a
+quadrilateral that splits into two legal triangles. The other pairs have
+fixed, separated heights. For $i,j$ use the two weak horizontal orders
+on the radial edges and strict decreasing height on the remaining edge.
+Thus one class $m_{ij}$ accounts for every crossing of this type.
+Reversing the crossing negates it.
+
+\sub{Splitting a change of order}
+For regular endpoints as above, choose an inverted pair of smallest
+initial horizontal gap. No abscissa can lie between them initially,
+since one of the two shorter pairs would then be inverted. Interchange
+just their initial abscissae to obtain a third configuration $r$.
+The triangle with corners $p,r,q$ is legal. For the selected pair use
+the common strict vertical comparison. For every other pair any original
+shared strict comparison still holds at $r$. Consequently
+\[
+                     F(p,q)=F(p,r)+F(r,q).
+\]
+The first term is zero or a signed $m_{ij}$. The second involves fewer
+inversions. This proves the desired reduction by induction and requires
+no perturbation of a curve to achieve generic crossings.
+
+\sub{Continuous arcs}
+For any configuration $p$ replace the abscissae by their ranks in
+lexicographic order of (abscissa, label), leaving the heights unchanged.
+The result $p^*$ is regular and preserves all strict comparisons in both
+coordinates. Use
+\[
+                L(p)=E(B,p^*)+E(p^*,p).
+\]
+Choose a neighbourhood of $p$ in which all strict coordinate
+comparisons at $p$ persist. This is possible since there are only
+finitely many. For each pair one such strict comparison exists
+and holds also at the resolved configurations. On an arc in this
+neighbourhood the resolved initial point is therefore a common apex. Coning to it and filling
+the triangle at the terminal point gives
+\[
+           [\gamma]=L(\gamma(1))-L(\gamma(0))
+                \pmod{\langle m_{ij}\rangle}.
+\]
+Indeed the residual cycle is the preceding $F$ on the resolved
+endpoints. The compact parameter interval admits a sufficiently fine
+dyadic subdivision, so the formula holds on every arc. It follows that
+the image of $H_1(Y;\Z)$ in $B(Y)$ lies in the subgroup spanned by the
+$m_{ij}$. Here again it suffices to check a formula on arcs, since the
+correction factors through the boundary map.
+
+\sub{Integral conclusion}
+Write $V:\Z^{\Omega_n}\to B(Y)$ for the map with columns $m_{ij}$, and
+$W:B(Y)\to\Z^{\Omega_n}$ for the pair readings. The image of $V$ contains
+the image of homology, on which $W$ is onto by the square motions.
+Hence $WV$ is a surjective endomorphism of a finite free abelian group
+and is injective. Thus $W$ is injective on the image of $V$ and, in
+particular, on homology. This proves the required integral identification
+of the target independently of the pure braid group calculation.
+
+\clearpage
+\newsec{Relabelling and coefficients}\label{coefficients}
+\noindent A permutation of the labels acts by precomposition on all
+configurations. There is a small point to verify for the decomposition
+with thirteen squares. The uniqueness of the element of order two alone
+does not rule out an action sending a coordinate pair $(v,b)$ to
+$(\pi v,b+u(v))$ for some homomorphism $u$ into $\Z/2$.
+
+\sub{Independence of the binary coordinate}
+Reindexing any labelled walk preserves the list of physical slides and
+permutes the list of initial sites. Insert a walk to this reordered base
+board and its reverse at the two ends. Their singular chain classes
+cancel. The rank word assigned to a move depends only on occupied sites,
+so the new based word is a conjugate of the old one. The binary character
+is conjugation invariant. This proves that the last coordinate is fixed
+on all classes, including classes with nonzero winding. Reindexing the
+first coordinates gives the corresponding pair permutation.
+
+\sub{Degree one with abelian coefficients}
+Let $A$ be any abelian group. For a space $S$, choose one point in each
+path component and paths from that point to all points of its component.
+This gives a map $b:C_0(S;A)\to C_1(S;A)$ for every $A$. The ends of
+each singular arc have the same chosen starting point, so $dbd=d$
+for the boundary $d$ from degree one. Thus $1-bd$ projects one-chains
+onto cycles. Composition with the quotient gives $r_A:C_1(S;A)\to
+H_1(S;A)$, the usual class map on cycles. It kills boundaries and
+commutes with coefficient homomorphisms.
+
+For $a\in A$, let $u_a$ be the change of coefficients sending $1$ to
+$a$. Given any biadditive map $\phi:H_1(S;\Z)\times A\to D$, assign
+to the arc $p$ with coefficient $a$ the value $\phi(r_{\Z}(p),a)$.
+It kills boundaries by testing one simplex and one coefficient at a time.
+The resulting homomorphism on $H_1(S;A)$ takes $u_ax$ to $\phi(x,a)$,
+which determines it uniquely since $r_A$ is onto and commutes with $u_a$.
+This yields the natural equivalence
+\[
+              H_1(S;A)\simeq H_1(S;\Z)\otimes_{\Z}A .
+\]
+For a continuous $f:S\to S'$ and a homomorphism $\alpha:A\to A'$,
+the map on generators is $u_ax\mapsto u_{\alpha(a)}f_*x$, since
+$f$ acts on simplices and $\alpha$ on coefficients. This proves
+naturality in both variables, including extension from $\Z$ by
+$1\mapsto a$.
+
+The additional coordinate for thirteen squares is
+$(\Z/2)\otimes_{\Z}A\simeq A/2A$, by $1\otimes a\mapsto a+2A$.
+The witness with coefficient $a$ realizes this precise coset. Thus the
+map is onto and is an isomorphism exactly when $2A=A$. With twelve
+squares it is always an isomorphism. For a field the scalar action comes
+from multiplication on simplex coefficients. The dimensions on the square
+side are $66$ and $78+[2=0]$.
+
+\clearpage
+\newsec{Comparing the questions with the formal theorems}\label{audit}
+One can begin with geometry or with inequalities. In
+\fid{questions/OpenSquares.lean}, \fid{tile} is the open product
+of two intervals of length one. The predicate \fid{Fits} asks for
+containment in the closed box and pairwise disjointness. The file
+imports only Mathlib. In \fid{questions/Touching.lean} the wall
+test and pair test prove exactly the inequalities in the introduction.
+For example, if both component differences are strictly smaller
+than one in absolute value, the midpoint lies in both open squares.
+The file \fid{questions/GeometricAnswers.lean} gives the results
+with this literal geometric definition.
+
+For the direct comparison with the slide notation, turn to
+\fid{questions/Readback.lean}. The declaration
+\fid{Readback.Asked} restates the group comparison without any
+definitions from the puzzle model. There are four items to check
+against the definition on slide 10 and the proposed isomorphisms on
+slide 60 of~\cite{talk}.
+\begin{enumerate}
+\item A function from \fid{Fin n} to the complex plane gives an
+\emph{ordered} tuple. The two inequalities on each component put
+the centre in $[\tfrac12,\tfrac72]^2$. Separation by at least one
+in the maximum norm allows equality. The target tuple need only be
+injective.
+\item Both subtypes have the induced topology. The functor is
+\fid{singularHomologyFunctor} in degree one, applied to the
+abelian group of coefficients $A$.
+\item The question asks for the existence of an additive equivalence.
+Its negation excludes \emph{all} additive equivalences. Failure of
+one chosen map to be injective would not by itself express this.
+\item \fid{Readback.integers}, \fid{Readback.rationals} and
+\fid{Readback.binary} give the two answers over $\Z$, $\mathbb Q$
+and $\F_2$. Each proof is a single previously established term
+checked at the restated type.
+\end{enumerate}
+
+The file \fid{questions/PrizeQuestions.lean} defines the inclusion
+in centre coordinates using only Mathlib. The main proof parametrizes
+a square by the corner with minimal coordinates. Translation by
+$(\tfrac12,\tfrac12)$ identifies the domains.
+See \fid{sameMap} in \fid{questions/Coordinates.lean} for the
+equality of the plane maps and \fid{questions/WithCentres.lean}
+for the induced maps on homology. The formal comparison
+on singular chains follows Appendices~\ref{direct}--\ref{coefficients}.
+The real Clifford calculation is a separate hand argument.
+
+\sub{Reading the two forms of the statement}
+The difference between an existence theorem and a statement
+about a particular map is worth checking in this example. Write
+$H_A(Y)=H_1(Y;A)$ and let $S=X_n$ and $P=F_n(\C)$. The type
+checked in \fid{Readback.lean} has the mathematical content
+\[
+        \exists\,\varphi:H_A(S)\longrightarrow H_A(P)
+            \quad\text{an additive isomorphism}.
+\]
+By contrast, the inclusion question asks whether
+$H_A(\iota_n)$ itself is an isomorphism. The file
+\fid{questions/Answers.lean} proves both forms. Over the integers
+one obtains the stronger result that no injection of groups from
+$H_1(X_{13};\Z)$ to $H_1(F_{13}(\C);\Z)$ exists.
+
+The short check in \fid{questions/Coordinates.lean} isolates
+another distinction. A nonzero kernel can be detected without
+computing the entire source group. Its formal witness uses the
+commutator $w$. The eight-slide witness $v$ in
+\fid{questions/EightSlides.lean} is then compared with this class.
+Its minimality concerns single-tile grid slides. No restriction
+to grid paths enters the two singular homology groups.
+
+\sub{Main results}
+Open \fid{src/CentreTheorem.lean} at \fid{ordered\_answers}.
+This theorem in the namespace \fid{LabelledSquare.Statement}
+answers both questions about abstract groups.
+In particular \fid{no\_embedding\_thirteen} excludes even an injective
+homomorphism into the point group. For the induced maps see
+\fid{positive\_twelve} and \fid{exact\_thirteen}, and for both normal
+forms see \fid{centre\_classification}. The equalities
+\fid{normal12} and \fid{normal13} describe the maps on elements.
+For the winding basis see \fid{src/WindingBasis.lean}, and for the
+permutation action see \fid{LabelledSquare.Rename.equivariance}
+in \fid{src/LabelAction.lean}.
+
+Under \fid{LabelledSquare}, see \fid{AnyGroup.full\_result} in
+\fid{src/AllCentres.lean} for the equivariant splitting and
+\fid{FieldCase.dimensions} in \fid{src/Dimensions.lean} for the field dimensions.
+
+In \fid{src/StarClass.lean}, \fid{Eight.same\_class} compares the eight-
+and sixteen-slide classes. For the minimum see
+\fid{Shortest.eight\_is\_least} in \fid{src/LeastSlides.lean}. For unit
+windings see \fid{pair12} and \fid{pair13} in \fid{src/UnitColumns.lean}.
+
+In \fid{FourByFour.Schedule}, \fid{cross\_iff} in \fid{src/OptimalShapes.lean}
+classifies the words. The declarations \fid{total\_words} and
+\fid{histogram} in \fid{src/InitialCounts.lean} give the counts.
+
+For the supplement, \fid{questions/PrescribedStart.lean} gives
+the rule for a slide and the two distinct exceptional sets.
+The theorem \fid{every\_start} takes a list of thirteen distinct
+sites in the range $0,\ldots,15$ in label order. The theorem
+\fid{shortest\_and\_clear} in \fid{questions/StraightGap.lean}
+gives the separation bound for the same minimizing word.
+
+\sub{Reproduction}
+From the first-report directory, replace \fid{BIN} and \fid{PKGS} below
+by the paths to the Lean tools and the built packages specified in
+\fid{questions/README.md}. The first command checks the answers with
+Lean and Lean4Lean. The second checks the tables independently.
+\begin{flushleft}
+\fid{python -B check\_questions.py --scope answers --bin BIN --packages PKGS}\\
+\fid{python -B check\_tables.py}
+\end{flushleft}
+For all 473 named targets, replace \fid{answers} by \fid{all}.
+The Lean proofs do not import the output of the table checks.
+
+\smallskip\noindent \textit{Disclosure.} OpenAI GPT-6.3 Astra was the main AI contributor. Google Gemini Neon and Grok 4.7 (SpaceXSI, formerly xAI) assisted with review and auditing.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{abk} H. Alpert, U. Bauer, M. Kahle, R. MacPherson and K. Spendlove.
+\href{https://doi.org/10.2140/agt.2023.23.2593}{Homology of configuration spaces of hard squares in a rectangle}.
+Algebraic \& Geometric Topology 23 (2023), 2593--2626.
+\bibitem{gkw} J. Gonz\'alez, M. Kahle and N. Wawrykow.
+\href{https://arxiv.org/abs/2602.21300}{The 15 Puzzle and homological stability in the space direction}. arXiv:2602.21300 (2026).
+\bibitem{pwz} M. Pham, N. Wawrykow and J. Zweiback.
+\href{https://arxiv.org/abs/2610.12633}{The first homology of square-section braid groups}. arXiv:2610.12633 (2026).
+\bibitem{braid} N. Koban, J. McCammond and J. Meier.
+\href{https://doi.org/10.4171/GGD/323}{The BNS-invariant for the pure braid groups}. Groups Geom. Dyn. 9 (2015), 665--682.
+\bibitem{talk} N. Wawrykow. \href{https://websites.umich.edu/jchw/SummerSchool2026/SummerSchoolSlides/SummerSchoolSlides-Wawrykow.pdf}{The 15 Puzzle and homological stability in the space direction}. Summer school slides (2026), pp.~10 and~60.
+\bibitem{supp} H. Nakashima. \emph{Shortest kernel loops from all 560 starting boards}.
+Supplement A1b, revision 1.5 (2026). Distributed with this article.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11枚の正方形で、72倍から36倍へ | Hikaru Nakashima</title>
+<style>
+:root{--ink:#153847;--dim:#43606c;--ocean:#006759;--warm:#a73f13;--paper:#f6f5ef;--rule:#c9d9d6;--mint:#e7f4ee;--rose:#fae9df;--sand:#f2f6f4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.68 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1156px;margin:auto;padding:20px 28px 28px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{letter-spacing:.12em;font-size:13px;font-weight:750;color:var(--ocean);border-bottom:1px solid var(--rule);padding-bottom:16px}nav,footer{letter-spacing:0}nav{gap:18px}footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);color:var(--dim);font-size:13px}a{color:var(--ocean);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.5vw,40px);line-height:1.33;letter-spacing:-.02em}html:lang(en) h1{font-family:Georgia,serif}h2{font-size:19px;line-height:1.46}h3{font-size:16px}p,.hint{font-size:14px;color:var(--dim)}.lead{font-size:16px;max-width:58em;margin-top:11px}section{padding:24px;border:1px solid var(--rule);background:white;border-radius:13px;min-width:0}section + section{margin-top:18px}.hero{margin:25px 0 22px}.two{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:20px;align-items:start}.two section{margin:0}.control,select,input,button{min-height:40px;border:1px solid #91aba8;border-radius:8px;background:white;color:var(--ink);padding:7px 14px;font:600 14px/1.35 system-ui,"Yu Gothic",sans-serif;max-width:100%}button,select{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1a77be;outline-offset:3px}button:hover{border-color:var(--ocean);background:var(--mint)}button.active,button[aria-pressed=true]{background:var(--ocean);border-color:var(--ocean);color:white}button:disabled{opacity:.48;cursor:default}button:disabled:hover{background:white}a,button{-webkit-tap-highlight-color:transparent}.strong{color:var(--ocean);font-weight:700}p+p{margin-top:11px}.minor{color:var(--dim);font-size:13px}.badge{display:inline-flex;background:var(--mint);color:var(--ocean);font-size:13px;font-weight:700;padding:3px 10px;border-radius:5px}.badge.alt{color:var(--warm);background:var(--rose)}.caption{font-size:13px;line-height:1.5;color:var(--dim);margin:10px 0 0}ul{padding-left:1.2em}.tail{margin-top:18px}.pack{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.touch{padding:5px 11px;min-height:35px}#lang{min-height:36px}.rule{border-top:1px solid var(--rule);padding-top:16px;margin-top:18px}.hint{margin-top:8px}.smallcaps{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ocean)}.count{font-size:clamp(26px,3vw,37px);font-weight:700;line-height:1.2;letter-spacing:-.04em}.level{background:var(--sand);border-radius:10px;padding:14px 17px;margin-top:15px}.status{border-left:4px solid var(--ocean);padding:0 0 0 13px;margin-top:18px}.status.warning{border-left-color:var(--warm)}
+@media(max-width:850px){.two{grid-template-columns:1fr;gap:14px}main{padding:14px 18px 24px}section{padding:18px}}@media(max-width:480px){main{padding:10px 12px 22px}section{padding:14px}header{font-size:11px;letter-spacing:.04em}nav{gap:12px}.lead{font-size:14px}.hero{margin:19px 0}.smallcaps{font-size:11px}.touch{font-size:13px;padding:7px 8px}}
+@media print{body{background:white}main{padding:0}*{print-color-adjust:exact}section{break-inside:avoid}button,nav{display:none}h1{font-size:26px}}
+.snap{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 15px}.sliders,.glass{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.sliders label{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;color:var(--dim);font-size:14px;font-weight:650}.sliders output{font-size:20px;color:var(--ink)}input[type=range]{accent-color:var(--ocean);width:100%;border:none;padding:0;grid-column:1/3;margin:0;min-height:28px;cursor:pointer}.glass{margin:15px 0 0}.sheet{border:1px solid var(--rule);background:var(--mint);color:var(--ocean);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:10px 14px;font-size:14px;font-weight:700}.sheet b{font-size:21px}.notint .sheet{background:var(--rose);color:var(--warm)}.formula{margin-top:12px;font-size:15px}.record{display:flex;gap:8px;justify-content:space-between;font-size:13px;align-items:center;margin:1em 0 .4em}.record strong{font-size:19px;color:var(--ocean)}.carry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}.carry div{display:grid;padding:9px 6px;line-height:1.35;text-align:center;font-size:13px;font-weight:600;background:var(--sand);border-radius:10px;color:var(--dim)}.carry b{font-size:26px;color:var(--ink);margin-top:6px}.carry .last{background:var(--mint)}.carry .last b{color:var(--ocean)}.carry .bad{background:var(--rose)}.carry .bad b{color:var(--warm)}.equation{font:21px/1.5 Georgia,serif;text-align:center;padding:14px 0}.after{margin-top:15px;border-top:1px solid var(--rule);padding-top:15px}.meter{display:grid;gap:12px;margin-top:16px}.rail{display:grid;grid-template-columns:94px 1fr 74px;gap:12px;align-items:center;font-weight:650;font-size:14px}.rail .bg{background:#e8edec;border-radius:4px;overflow:hidden}.rail i{display:block;height:14px;background:#648084}.rail.sel i{background:var(--ocean)}.rail span:last-child{text-align:right}.gridhit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}.gridhit .hold{padding:13px;background:var(--sand);border-radius:9px;display:grid;min-width:0;gap:5px}.hold b{font-size:24px;color:var(--ocean)}.hold span{font-size:13px}.hold:last-child{background:var(--mint)}#chart{width:100%;display:block;margin:.2em 0;font-size:11px}#chart text{font:11px system-ui,sans-serif;fill:var(--dim)}.switch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.switch input{min-height:19px;width:19px;margin:0;accent-color:var(--ocean)}#tag{min-height:52px}.tip{font-size:13px;color:var(--dim)}.results{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:25px}input:disabled{opacity:.45;cursor:default}@media(max-width:740px){.results{grid-template-columns:1fr}}@media(max-width:480px){.sheet{padding:8px 10px}.sheet b{font-size:18px}.rail{grid-template-columns:73px minmax(0,1fr) 60px;gap:7px;font-size:13px}.hold b{font-size:20px}.gridhit{gap:6px}.gridhit .hold{padding:8px}.sliders,.glass{gap:9px}.tip{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>HARD SQUARES　/　D14</span><nav><a href="fourfold-lift.pdf">PDF ↗</a><button id="lang">English</button></nav></header>
+<div class="hero">
+<h1 data-en="How four sheets bring 72 down to 36">11枚の正方形で、72倍から36倍へ</h1>
+<p class="lead" data-en="Six labels form one block, four form another, and one stands alone. Two signs distinguish four ways to order a colour word. Try recombining integer coefficients, then inspect a real boundary check.">6枚と4枚の組を作り、1枚を固定します。同じ色の並びでも、ラベルの順序を表す二つの符号で4通りに分かれます。整数に戻せる条件と、証明で使った計算を試せます。</p>
+</div>
+<div class="two">
+<section><div class="smallcaps" data-en="01　/　INTEGRAL LIFT">01　/　整数に戻す</div>
+<h2 data-en="Can you divide by four?">4で割り切れるか</h2>
+<p class="minor" data-en="Move the four inputs. Each sheet uses a different pattern of plus and minus signs.">四つの値を動かすと、符号ごとの係数が変わります。右側の符号はラベル全体の偶奇を表します。</p>
+<div class="snap"><button class="touch" id="good" data-en="Example">例に戻す</button><button class="touch" id="miss" data-en="Sum fails">和が合わない例</button><button class="touch" id="record" data-en="Actual word">実データ</button></div>
+<div class="sliders"><label>Y₀<output id="o0" for="d0"></output><input aria-label="Y0" id="d0" type="range" min="-10" max="10"></label><label>Y₁<output id="o1" for="d1"></output><input aria-label="Y1" id="d1" type="range" min="-10" max="10"></label><label>Y₂<output id="o2" for="d2"></output><input aria-label="Y2" id="d2" type="range" min="-10" max="10"></label><label>Y₃<output id="o3" for="d3"></output><input aria-label="Y3" id="d3" type="range" min="-10" max="10"></label></div>
+<div class="glass" id="patches"><div class="sheet"><span>+ +</span><b id="x0"></b></div><div class="sheet"><span>+ −</span><b id="x1"></b></div><div class="sheet"><span>− +</span><b id="x2"></b></div><div class="sheet"><span>− −</span><b id="x3"></b></div></div>
+<div class="status" id="flag" aria-live="polite"><strong id="ok"></strong><p id="why"></p></div>
+<div class="after"><p class="tip" id="tip"></p><p class="formula">x(b,s) = (Y₀ + bY₁ + sY₂ + b·sY₃) / 4</p></div>
+</section>
+<section>
+<div class="smallcaps" data-en="02　/　CERTIFICATE">02　/　証明の実データ</div>
+<h2 data-en="Watch one equation reach zero">一つの式がゼロになるまで</h2>
+<p class="minor" data-en="Row 12, word 0 in the unsigned system. All 264 signed digits come from this example. The last digit has negative weight.">符号なしの系の第12行、色の並び0を取り出しました。番号は0始まりです。全264桁のうち、最後だけ符号を逆にして数えます。</p>
+<div class="record"><label for="digit" data-en="Digit, starting at zero">桁の番号</label><strong><output id="step" for="digit"></output> / 263</strong></div>
+<input type="range" id="digit" min="0" max="263" value="2">
+<svg id="chart" viewBox="0 0 448 90" role="img" aria-label="Carry"></svg>
+<div class="row"><div class="snap"><button class="touch" id="prev" data-en="Previous">前の桁</button><button class="touch" id="next" data-en="Next">次の桁</button><button class="touch" id="last" data-en="Last">最終桁</button></div><label class="switch"><input id="alter" type="checkbox"><span class="tip" data-en="Add 1 to this term">この桁に1を足す</span></label></div>
+<div class="carry"><div><span data-en="Carry in">手前の値</span><b id="in"></b></div><div><span data-en="Row value">この桁の和</span><b id="term"></b></div><div id="outcard" class="last"><span data-en="Carry out">次の値</span><b id="out"></b></div></div>
+<div class="equation" id="eq"></div><div id="tag" class="status" aria-live="polite"></div>
+<p class="caption" data-en="The complete check uses all 425,040 equations in four systems. This display illustrates one of them.">検証用プログラムは4系統で合計425,040本の式を調べます。ここで追えるのはそのうち1本です。</p>
+</section>
+</div>
+<section class="tail"><div class="smallcaps" data-en="03　/　THE RESULT">03　/　証明の到達点</div>
+<div class="results"><div><h2 data-en="Two readings give an odd sum">二つの余りを足すと奇数</h2>
+<div class="gridhit"><div class="hold"><span data-en="Centre in R">6枚組の中心</span><b>4</b></div><div class="hold"><span data-en="Centre in W">4枚組の中心</span><b>21</b></div><div class="hold"><span data-en="Sum">和</span><b>25</b></div></div>
+<p data-en="The normalized readings leave remainders 4 and 21 modulo 256. Their odd sum meets the criterion of D13. The multiplier 36 is sufficient. Determining the least one remains open.">二つの測定値をそれぞれ36と60で割り、256で割った余りを取ると4と21です。和が奇数なのでD13の条件を満たし、36倍で十分です。最小倍率はまだ分かりません。</p>
+</div><div><h2 data-en="How many quotient types remain?">残る商群の型は何種類？</h2>
+<div class="meter"><div class="rail "><span data-en="Factor 144">144倍</span><div class="bg"><i style="width:100%"></i></div><span>18,408</span></div><div class="rail "><span data-en="Factor 72">72倍</span><div class="bg"><i style="width:47.58898%"></i></div><span>8,760</span></div><div class="rail sel"><span data-en="Factor 36">36倍</span><div class="bg"><i style="width:17.86289%"></i></div><span>3,288</span></div></div>
+<p class="caption" data-en="The algebraic list includes candidates whose geometric realization is unknown.">代数的に残る候補です。正方形の運動で実現できることまでは意味しません。</p>
+</div></div></section>
+<footer><span>Hikaru Nakashima · 2026</span><span data-en="Article text and original figures · CC BY-SA 4.0">論文本文・自作図　CC BY-SA 4.0</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let en=false;
+const t=(ja,english)=>en?english:ja;
+const fmt=n=>n.toLocaleString('en-US');
+const words=Array.from(document.querySelectorAll('[data-en]')).map(e=>[e,e.textContent,e.dataset.en]);
+function language(){
+ document.documentElement.lang=en?'en':'ja';
+ $('lang').textContent=en?'日本語':'English';
+ for(const [e,ja,eng]of words)e.textContent=t(ja,eng);
+ document.title=document.querySelector('h1').textContent+' | Hikaru Nakashima';
+}
+const data={"row":12,"index":0,"bits":[-2,-3,4,-1,-4,-4,-1,0,-1,-3,-4,-3,-1,-2,-2,-2,0,-1,-3,-2,-4,-3,-1,-6,-4,-2,-3,1,-1,-1,-1,1,-2,-3,-2,-2,0,-3,-4,-3,-3,-3,1,1,-2,-3,0,1,-4,2,0,0,-4,0,-1,-3,-2,-2,0,-1,-1,-1,1,-2,-3,-2,0,-1,1,-2,-3,-2,2,-2,1,-2,-3,-2,-2,-2,-2,-2,-2,-4,-1,-4,-3,-1,-4,-3,-5,-2,-1,2,2,-3,-3,-2,-2,-2,-2,0,1,0,-4,-4,-1,2,-2,-1,-3,-2,0,-5,-1,-2,-2,-2,0,-1,-1,-3,0,1,0,0,-2,-3,-2,0,-1,-1,-1,-3,2,2,-1,0,0,-4,0,-1,-1,1,0,-2,1,-6,-1,0,-1,1,-2,-1,-1,-1,-3,0,-1,-1,-5,-1,-2,0,1,-2,-5,-1,0,-3,0,-1,-1,-3,0,-3,2,-2,-1,-3,-2,-4,-3,-3,-1,0,-1,-1,-3,0,-5,-3,-3,-1,-2,0,-1,-1,-3,0,-1,1,-2,-3,0,-1,-5,1,-3,0,1,-2,-3,0,-3,-2,2,-2,-5,-1,-4,1,-1,1,-4,2,-4,0,-1,-1,1,0,-2,-3,-2,-2,-4,-1,-2,-2,0,-3,-2,-2,-2,0,-3,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,-2,2],"word":[249,185,197,149],"wall":1460};
+const signed=[1,1,-1,-1],whole=[1,-1,1,-1];
+const carries=[0];
+for(const v of data.bits){
+ const x=(carries.at(-1)-v)/2;
+ if(!Number.isInteger(x))throw Error("carry");
+ carries.push(x);
+}
+if(carries.length!==265||carries.at(-1)!==0)throw Error("terminal");
+let stored=false,params=[6,2,4,0];
+function lift(){
+ const d=stored?data.word:params;
+ for(let i=0;i<4;i++){
+   const f=$('d'+i);
+   f.disabled=stored;f.max=stored?255:10;f.min=stored?0:-10;
+   f.value=d[i];$('o'+i).textContent=d[i];
+ }
+ const [a,b,c,h]=d,common=d.every(n=>(n-a)%2===0),div=(a+b+c+h)%4===0;
+ for(let i=0;i<4;i++){
+   const k=signed[i],s=whole[i],q=(a+k*b+s*c+k*s*h)/4;
+   $('x'+i).textContent=stored?((q%64)+64)%64:q;
+ }
+ $('patches').className='glass'+(common&&div?'':' notint');
+ $('flag').className='status'+(common&&div?'':' warning');
+ $('ok').textContent=common&&div?t('4通りすべてが整数','All four coefficients are integers'):t('整数にならない係数があります','Some coefficients are fractional');
+ $('why').textContent=!common?t('四つの値の偶奇がそろっていません。','All four inputs must have the same parity.'):!div?t('偶奇はそろいましたが、和が4の倍数になりません。','The parities agree, but the sum is not divisible by four.'):t('偶奇がそろい、和は4の倍数です。','The parities agree and the sum is divisible by four.');
+ $('record').setAttribute('aria-pressed',String(stored));
+ $('tip').textContent=stored?t('初期位置0、色の並び0。入力は256で割った余り、各係数は64で割った余りです。','Location 0, word 0. Inputs are shown modulo 256, sheet coefficients modulo 64.'):t('説明用の整数例です。b は4枚組の順序、s は11枚全体の順序の符号です。','These are illustrative integers. The sign b tracks the order of the four labels and s the order of all eleven.');
+}
+function chart(n){
+ const x=i=>4+i*440/264,y=c=>38-6.5*c;
+ const svg=$('chart');
+ const dots=carries.map((c,i)=>x(i)+','+y(c)).join(' ');
+ svg.setAttribute('aria-label',t('264桁の各時点の繰り上がりと現在位置','Carry at each of 264 steps and current position'));
+ svg.innerHTML='<rect width="448" height="90" fill="#f5f8f7" rx="5"/><path d="M4 38H444" stroke="#aec0c4"/><polyline fill="none" stroke="#137265" stroke-width="1.35" stroke-linejoin="round" points="'+dots+'"/><path stroke="#ad4314" d="M'+x(n)+' 4V69"/><circle r="3.5" fill="#ad4314" cx="'+x(n)+'" cy="'+y(carries[n])+'"/><text x="7" y="83">0</text><text x="224" y="83" text-anchor="middle">132</text><text x="440" y="83" text-anchor="end">264</text>';
+}
+function digit(){
+ const i=Number($('digit').value),old=carries[i],extra=$('alter').checked,value=data.bits[i]+Number(extra),q=(old-value)/2;
+ $('step').textContent=i;$('prev').disabled=i===0;$('next').disabled=i===263;
+ $('in').textContent=old;$('term').textContent=value;$('out').textContent=q;
+ $('eq').textContent='('+old+' − '+(value<0?'('+value+')':value)+') / 2 = '+q;
+ $('outcard').className=extra?'bad':'last';
+ $('tag').className='status'+(extra?' warning':'');
+ $('tag').textContent=extra?t('2で割り切れないので、この桁で検査に失敗します。グラフは元の値です。','The numerator is odd. This digit fails the test. The plot shows the original data.'):i===263?t('最後の値も0。この式は整数として成立します。','The final carry is zero. The equation holds over the integers.'):t('割り切れました。次の値を次の桁に渡し、最後に0になることを確かめます。','The division is exact. Carry the result forward and require zero at the end.');
+ chart(i);
+}
+function view(){lift();digit()}
+for(let i=0;i<4;i++)$('d'+i).oninput=e=>{params[i]=Number(e.target.value);lift()};
+$('good').onclick=()=>{stored=false;params=[6,2,4,0];lift()};
+$('miss').onclick=()=>{stored=false;params=[6,2,2,0];lift()};
+$('record').onclick=()=>{stored=!stored;lift()};
+$('prev').onclick=()=>{$('digit').stepDown();digit()};
+$('next').onclick=()=>{$('digit').stepUp();digit()};
+$('last').onclick=()=>{$('digit').value=263;digit()};
+$('digit').oninput=$('alter').onchange=digit;
+$('lang').onclick=()=>{en=!en;language();view()};
+language();view();
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="fourfold-lift.pdf">D14 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#D14">English guide</a></div></body></html>

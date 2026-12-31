@@ -1,0 +1,101 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+VacancyRange d71521b2d0cc7e529a7be965e3ef046fbc6f90fb590f616a1d5e1046d295536b
+ShiftedCoordinates 260faa9decb5da949deddbed0000dbf26f21bc07e15e7a25b138a87670f418ab
+ConverseExample b1b8073d857acf8566575b6bbdcadc9c490c4053a1cffa9f45134dfc4edda554
+PrintedAnswer d5d62a21b867873e38d0803da4a8c640b67c68396178ba53c1d1f25360922d95
+Named conclusions 16 modules 27
+'VacancyReading.vacancy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.monotone_budget' does not depend on any axioms
+'VacancyReading.same_sufficient_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.six_by_six' does not depend on any axioms
+
+Checked VacancyRange
+'VacancyReading.translate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.same_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.same_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked ShiftedCoordinates
+Checked PrizeQuestions
+Checked SquareMoves
+Checked SquaredThirteen
+Checked Coordinates
+Checked StripCore
+Checked GroupLogic
+Checked StripIndex
+Checked GroupResult
+Checked VectorTest
+Checked RankBoard
+Checked GridCensus
+Checked Moves
+Checked Detector
+Checked Independent
+Checked PhysicalWalks
+Checked BoardGeometry
+Checked CellsRaw
+Checked LoopsAndCycles
+Checked IntegralClassification
+Checked CentreMap
+Checked FullCentres
+Checked WithCentres
+Checked Answers
+'VacancyReading.thirteen_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.same_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.twelve_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.not_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.not_both_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.thirteen_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked ConverseExample
+'VacancyReading.printed_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.printed_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.printed_sufficiency_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked PrintedAnswer
+LEAN PASS 1274.64
+Rejected three altered types
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 834d602b2bc234406ef8a3d173f48b9c591b445c7e5aa9828a6526cd8aef2e5e bytes 234647957
+declaration records {'meta': 1, 'inductive': 980, 'def': 8944, 'thm': 25297, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 16
+VacancyReading.vacancy_count
+VacancyReading.monotone_budget
+VacancyReading.same_sufficient_question
+VacancyReading.six_by_six
+VacancyReading.translate_test
+VacancyReading.same_inclusion
+VacancyReading.same_question
+VacancyReading.same_map
+VacancyReading.twelve_squares
+VacancyReading.not_necessary
+VacancyReading.not_both_directions
+VacancyReading.thirteen_squares
+VacancyReading.thirteen_iff
+VacancyReading.printed_twelve
+VacancyReading.printed_counterexample
+VacancyReading.printed_sufficiency_iff
+[anonymous]:thmDecl LabelledSquare.Winding.common_side._proof_1_5: lean4lean took 1162
+[anonymous]:thmDecl LabelledSquare.Winding.common_side._proof_1_4: lean4lean took 1078
+[anonymous]:thmDecl FourByFour.Book.matches13._proof_1_1: lean4lean took 1886
+[anonymous]:thmDecl FourByFour.Full.Squares.topSq._proof_1_1: lean4lean took 3277
+[anonymous]:thmDecl FourByFour.Full.Squares.bottomSq._proof_1_1: lean4lean took 4334
+[anonymous]:thmDecl FourByFour.Book.matches12._proof_1_1: lean4lean took 3340
+[anonymous]:thmDecl FourByFour.Motion.samples._proof_1_2: lean4lean took 1515
+[anonymous]:thmDecl FourByFour.Motion.samples._proof_1_1: lean4lean took 1178
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_2: lean4lean took 1360
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_1: lean4lean took 1122
+[anonymous]:thmDecl FourByFour.Motion.capacity_table._proof_1_1: lean4lean took 2252
+[anonymous]:thmDecl FourByFour.Motion.pair_test._proof_1_1: lean4lean took 1643
+[anonymous]:thmDecl FourByFour.Shadow.certified._proof_1_1: lean4lean took 3024
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_1: lean4lean took 1628
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_2: lean4lean took 2041
+[anonymous]:thmDecl FourByFour.Nine.cancels._proof_1_1: lean4lean took 2090
+[anonymous]:thmDecl FourByFour.Strip.distinctPairs._proof_1_1: lean4lean took 1367
+[anonymous]:thmDecl FourByFour.Assembly.Result.distinctPairs._proof_1_1: lean4lean took 1756
+[anonymous]:thmDecl FourByFour.Census.from2._proof_1_1: lean4lean took 1299
+[anonymous]:thmDecl FourByFour.Census.from1._proof_1_1: lean4lean took 1215
+[anonymous]:thmDecl FourByFour.Census.match13._proof_1_1: lean4lean took 3152
+checked 35227 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 1476.55

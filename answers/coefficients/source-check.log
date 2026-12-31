@@ -1,0 +1,72 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+BinarySequences ba81575fa72fed19e5a6a5f1b4baae280a28aa2c29ec27c71bdddaebc7b82313
+Named conclusions 4 modules 27
+Checked PrizeQuestions
+Checked SquareMoves
+Checked SquaredThirteen
+Checked Coordinates
+Checked StripCore
+Checked GroupLogic
+Checked StripIndex
+Checked GroupResult
+Checked VectorTest
+Checked RankBoard
+Checked GridCensus
+Checked Moves
+Checked Detector
+Checked Independent
+Checked PhysicalWalks
+Checked BoardGeometry
+Checked CellsRaw
+Checked LoopsAndCycles
+Checked IntegralClassification
+Checked CentreMap
+Checked FullCentres
+Checked WithCentres
+Checked Answers
+Checked OpenSquares
+Checked Touching
+Checked GeometricAnswers
+'BinarySequences.read_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySequences.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySequences.abstract_yes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinarySequences.centres_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked BinarySequences
+LEAN PASS 291.27
+Rejected three altered types
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 98cab2592d6c7c47817b4d8b157c82998bfb9ba3b4c0a393463de80a79895868 bytes 234791173
+declaration records {'meta': 1, 'inductive': 980, 'def': 8914, 'thm': 25212, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 4
+BinarySequences.read_entry
+BinarySequences.twice
+BinarySequences.abstract_yes
+BinarySequences.centres_not_injective
+[anonymous]:thmDecl FourByFour.Book.matches13._proof_1_1: lean4lean took 1811
+[anonymous]:thmDecl FourByFour.Full.Squares.topSq._proof_1_1: lean4lean took 4166
+[anonymous]:thmDecl FourByFour.Full.Squares.bottomSq._proof_1_1: lean4lean took 6075
+[anonymous]:thmDecl FourByFour.Book.matches12._proof_1_1: lean4lean took 4170
+[anonymous]:thmDecl FourByFour.Book.Dozen.represented._proof_1_1: lean4lean took 1336
+[anonymous]:thmDecl FourByFour.Motion.samples._proof_1_2: lean4lean took 1144
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_2: lean4lean took 1083
+[anonymous]:thmDecl FourByFour.Census.examples._proof_1_1: lean4lean took 1101
+[anonymous]:thmDecl FourByFour.Motion.pair_test._proof_1_1: lean4lean took 1523
+[anonymous]:thmDecl FourByFour.Census.match13._proof_1_1: lean4lean took 2984
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_1: lean4lean took 1416
+[anonymous]:thmDecl FourByFour.Nine.laws._proof_1_2: lean4lean took 1846
+[anonymous]:thmDecl FourByFour.Nine.cancels._proof_1_1: lean4lean took 1987
+[anonymous]:thmDecl FourByFour.Census.from2._proof_1_1: lean4lean took 1352
+[anonymous]:thmDecl FourByFour.Census.from0._proof_1_1: lean4lean took 1264
+[anonymous]:thmDecl FourByFour.Census.from1._proof_1_1: lean4lean took 1631
+[anonymous]:thmDecl FourByFour.Shadow.certified._proof_1_1: lean4lean took 3168
+[anonymous]:thmDecl FourByFour.Strip.distinctPairs._proof_1_1: lean4lean took 1250
+[anonymous]:thmDecl FourByFour.Assembly.Result.distinctPairs._proof_1_1: lean4lean took 1841
+[anonymous]:thmDecl FourByFour.Strip.Flat.di1._proof_1_18: lean4lean took 1608
+[anonymous]:thmDecl FourByFour.Compression.raw_counts._proof_1_10: lean4lean took 1051
+[anonymous]:thmDecl LabelledSquare.Thirteen.all_orders._proof_1_1: lean4lean took 9280
+checked 35112 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 570.19

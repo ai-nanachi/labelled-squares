@@ -1,0 +1,18 @@
+# Keep correspondence and local tool output off the public branch.
+contact.tex
+author.tex
+private/
+*.aux
+*.out
+*.synctex.gz
+__pycache__/
+*.pyc
+*.pyo
+*.olean*
+*.ilean
+*.trace
+*.jsonl
+.lake/
+.venv/
+Thumbs.db
+.DS_Store

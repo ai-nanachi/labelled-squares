@@ -1,0 +1,752 @@
+[
+  {
+    "papers": [
+      "A1",
+      "A1b"
+    ],
+    "filename": "labelled-squares-r1.5.zip",
+    "root": "labelled-squares/first-report",
+    "commands": [
+      "python -B verify.py --sources-only",
+      "python -B questions/guide.py --check",
+      "python -B questions/strip_table.py",
+      "python -B check_questions.py --scope all --plan",
+      "python -B check_tables.py"
+    ],
+    "source_files": 323,
+    "lean_files": 210,
+    "sha256": "3a1adec84ef745278c31bf416ab155ba7c4ac4dae604015bb55cf442698f9ef5",
+    "result": "PASS",
+    "scope": "Listed commands on the final package.",
+    "tested_package_sha256": "3a1adec84ef745278c31bf416ab155ba7c4ac4dae604015bb55cf442698f9ef5"
+  },
+  {
+    "papers": [
+      "A2"
+    ],
+    "filename": "labelled-squares-thresholds.zip",
+    "root": "labelled-squares-thresholds",
+    "commands": [
+      "python -B checks/review.py"
+    ],
+    "source_files": 269,
+    "lean_files": 232,
+    "sha256": "b25a14acfd7e0c4a55763701211ac3286081633dd94cceb3002ad8bbd1778c6d",
+    "result": "PASS",
+    "scope": "Listed commands on the final package.",
+    "tested_package_sha256": "b25a14acfd7e0c4a55763701211ac3286081633dd94cceb3002ad8bbd1778c6d"
+  },
+  {
+    "papers": [
+      "A3"
+    ],
+    "filename": "twelve-patterns.zip",
+    "root": "twelve-patterns",
+    "commands": [
+      "python -B census/checks/review.py"
+    ],
+    "source_files": 452,
+    "lean_files": 413,
+    "sha256": "e3cb2b1301ad57ef214d229ce731846bd6a6be631ef89fff2c8ac2a3294be2c2",
+    "result": "PASS",
+    "scope": "Listed commands on the final package.",
+    "tested_package_sha256": "e3cb2b1301ad57ef214d229ce731846bd6a6be631ef89fff2c8ac2a3294be2c2"
+  },
+  {
+    "papers": [
+      "B1"
+    ],
+    "filename": "four-vacancies.zip",
+    "root": "four-vacancies",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 46,
+    "lean_files": 17,
+    "sha256": "75791a0f538b6237f060083108a9e6077ed256fd0f5b9e5d67b4b13eddf23863",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "8bf57e150c77e9acf4076867b23b6e7529ec2ccb49bfd7957d1409923608c58f"
+  },
+  {
+    "papers": [
+      "B2"
+    ],
+    "filename": "three-vacancies.zip",
+    "root": "three-vacancies",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 48,
+    "lean_files": 17,
+    "sha256": "14d077ae53e16ed70a19bc23d3cbe5d55f3a69fca4f699f24f125801c026cf71",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "2be36c59c38ebe5818c480af1b45135db7c6263bda0fb1803ec0053a4d616edb"
+  },
+  {
+    "papers": [
+      "B3"
+    ],
+    "filename": "two-rows.zip",
+    "root": "two-rows",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 55,
+    "lean_files": 20,
+    "sha256": "1fe35299b7469dfc42868a0aa1058292439274df631fc0f8f5bcf34f50751123",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "253b7da33dd6d8e708bc8b12d17f9c67fcdc4515d418f0611607c9a2614f7524"
+  },
+  {
+    "papers": [
+      "B4"
+    ],
+    "filename": "five-vacancies.zip",
+    "root": "five-vacancies",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 39,
+    "lean_files": 7,
+    "sha256": "584fc5d108d0894b36b1cad3f8144e684fb915d67726b39314fc101a30a10fb9",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "aad6967daf7abbc3a13e7314107e02bf3513437b72ef8379121adfefbf74344d"
+  },
+  {
+    "papers": [
+      "B5"
+    ],
+    "filename": "narrow-boards.zip",
+    "root": "narrow-boards",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 35,
+    "lean_files": 5,
+    "sha256": "e132d585bf417a6cbf269562c90b3b9e22b1c0952a60f6db0bb3f6c048c83d6e",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "58f84a240b8f05683687163eedf448961932b6f7613b1d88ef96265dca0ba4a0"
+  },
+  {
+    "papers": [
+      "C1"
+    ],
+    "filename": "labelled-higher.zip",
+    "root": "labelled-higher",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 39,
+    "lean_files": 6,
+    "sha256": "02c289257f8a3da03332432f055beb3454e383c38e13ce6d5f9464256619eb31",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "29dd8cf165c7399c5e070c101498b3514a57c586571f2506b0b5d246062ce3fb"
+  },
+  {
+    "papers": [
+      "C2"
+    ],
+    "filename": "sectors.zip",
+    "root": "sectors",
+    "commands": [
+      "python -B ranks.py"
+    ],
+    "source_files": 80,
+    "lean_files": 3,
+    "sha256": "80535593231af7d820fef8289afe7b48bb20a46cc1e9f6d9194310fe56eb0e22",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "d605a5258c70323e3b2fd6b58419ed0d5f477d7a4d9c8ab9380f4a27a1cab063"
+  },
+  {
+    "papers": [
+      "C3"
+    ],
+    "filename": "slim.zip",
+    "root": "slim",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 63,
+    "lean_files": 8,
+    "sha256": "b108dc0bb95901b8244a507f8cbf0dcb54d2d785d5d177b5a28243e33fe11116",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "a60cce03d9eb0307b2c86394670cb777ad59225e3d10aa87d1e214c3e370e34f"
+  },
+  {
+    "papers": [
+      "C4"
+    ],
+    "filename": "pivots.zip",
+    "root": "rank-certificate",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 235,
+    "lean_files": 18,
+    "sha256": "59ee4b4ec859fb76b8d7d93f474e979a35dfd1d4f91d3c2988db1050500b6b63",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "9eec60d3f93628cef74906d517c91dd1b5029df1bcf8ba3963d2c8f91dea65c1"
+  },
+  {
+    "papers": [
+      "C5"
+    ],
+    "filename": "diagonals.zip",
+    "root": "diagonals",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 303,
+    "lean_files": 7,
+    "sha256": "8c41ac10a2f6c4a6b5d426601b9db283ea9561be2e3be23bafb8782be0fa056f",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "d097677ddabc3f579b014e600abe4ba7604f1dbe3ad6bb981eddc69359aa047e"
+  },
+  {
+    "papers": [
+      "C6"
+    ],
+    "filename": "deficit.zip",
+    "root": "deficit",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 20,
+    "lean_files": 3,
+    "sha256": "75137bc24de3726773f3b75d8e7adcd6a031201ee2d88e368ce5c527a7ef6382",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "f48d217c433d29853bb720b409d06aa543e3037840db813c5d4195555da3c971"
+  },
+  {
+    "papers": [
+      "C7"
+    ],
+    "filename": "palette.zip",
+    "root": "palette",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 61,
+    "lean_files": 7,
+    "sha256": "0d8509868a8ce402825696ee507e96c35a1a6e579ab2db5dba3978ebcf0100fc",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "670986c56ff029bc64028c2c2771efc79cbb7c51e94421f33aa29270f93092fd"
+  },
+  {
+    "papers": [
+      "C8"
+    ],
+    "filename": "turns.zip",
+    "root": "turns",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 39,
+    "lean_files": 3,
+    "sha256": "db0d8813db7865ee21e36da981c31186e62468b6b2003315f9951f18af6ea213",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "aff519285dd94ef160cdccfa1899f96dd5e446bf142a10248f075a42bde5b140"
+  },
+  {
+    "papers": [
+      "D1"
+    ],
+    "filename": "three.zip",
+    "root": "three",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 41,
+    "lean_files": 7,
+    "sha256": "c511917031d0580fb0cf698ebcb0f7f58707b6ae32e81cb6437087766206575c",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "5099d01e02c56281e53697b2337d5a09c95bbc0fc92dcef61e77fb8ea0935cad"
+  },
+  {
+    "papers": [
+      "D10"
+    ],
+    "filename": "oddcover.zip",
+    "root": "oddcover",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 35,
+    "lean_files": 3,
+    "sha256": "1bed520ae2788dee3868af7ef793daf64b5e656ba5b21c39ea4d804cb1725949",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "f3281c748791609c6ace2d327bde6d8ebd4a386b2798ded7815fe3bc90c42654"
+  },
+  {
+    "papers": [
+      "D11"
+    ],
+    "filename": "norms.zip",
+    "root": "norms",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 29,
+    "lean_files": 4,
+    "sha256": "4bacc6285ef11bafdeb8d985f08cdd1d530cd1ed99f5a813f68aecc47d8953a7",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "668f6658bbb15d97cbf6d816f9d6e43e5aaa46f4e5f17b155c0745c093fe99a2"
+  },
+  {
+    "papers": [
+      "D12"
+    ],
+    "filename": "half.zip",
+    "root": "half",
+    "commands": [
+      "python -B verify.py",
+      "python -B direct.py",
+      "python -B interval.py"
+    ],
+    "source_files": 36,
+    "lean_files": 3,
+    "sha256": "3f851ff894891b45c86f1e1373b6ba289fbc25145c676f9f540b0ad06dc4bc2d",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "eebf8fa85ca0efc63480161cf3d383bd813b4a418c35d8759ddf21024abcae3f"
+  },
+  {
+    "papers": [
+      "D13"
+    ],
+    "filename": "fourfold-test.zip",
+    "root": "fourfold-test",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 26,
+    "lean_files": 4,
+    "sha256": "7cb3c4b8e5ce7b1bf92a22f2e6bb02fe58a6676fdc29b4074e56a486b5edc406",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "c5e40d257635b7d8f9df0c8c4b892ae92c3daa493326916fe61b28e0bbbbaa6d"
+  },
+  {
+    "papers": [
+      "D14"
+    ],
+    "filename": "fourfold-lift.zip",
+    "root": "fourfold-lift",
+    "commands": [
+      "python -B verify.py",
+      "python -B crosscheck.py",
+      "python -B interval.py"
+    ],
+    "source_files": 43,
+    "lean_files": 4,
+    "sha256": "67993384418d56ba955b125359827b5de7348c91ad4329493e7bc2788afabf16",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "d97972f83fedcd100c392b9f4e5e4abfe0d01cc98826ec7d2e8543d85b74bd3b"
+  },
+  {
+    "papers": [
+      "D15"
+    ],
+    "filename": "five-pairs.zip",
+    "root": "five-pairs",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 29,
+    "lean_files": 4,
+    "sha256": "d73d84b5ff27463fa882b3ddfe98eb127c48bcbd5618e77fadc5e86307604159",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "1a95bfb6d8a480222ea753991d1da90a21899e2e77e3b97f84c01cc617b8dbb5"
+  },
+  {
+    "papers": [
+      "D2"
+    ],
+    "filename": "match.zip",
+    "root": "match",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 37,
+    "lean_files": 5,
+    "sha256": "0106dd99d535fe604a7904a849e880dad28ec83a064c904fec07eff1cc674239",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "b33a896fd23f774f7f747b80f290911983db072733221136d9c3cc33d35ab903"
+  },
+  {
+    "papers": [
+      "D3"
+    ],
+    "filename": "shadow.zip",
+    "root": "shadow",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 45,
+    "lean_files": 5,
+    "sha256": "8d8fd7cf843125809a9fc4345ef35445906035cb4031e11d33f2d96e68ff2607",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "66294c7ad883d014eaa65ee55212a5176b711dfbdfd2026cef76bfb81943cf5d"
+  },
+  {
+    "papers": [
+      "D4"
+    ],
+    "filename": "orbit.zip",
+    "root": "orbit",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 77,
+    "lean_files": 12,
+    "sha256": "a149ac348f852ac6d2eb73e7735fa24ec2c294926ecbeb63a042ed673fd396da",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "b3d045517313a1d13884534227506be05724e193fe37cc8f8135d23fd045d105"
+  },
+  {
+    "papers": [
+      "D5"
+    ],
+    "filename": "triangles.zip",
+    "root": "triangles",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 34,
+    "lean_files": 5,
+    "sha256": "c89ca8c6d91541841c0b8819a2d1210f47ca7870650e027cfa77930d3cc4d755",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "fcccb197e3974958671be79457af9ffc1d0e270f609034d7852e54cf93134646"
+  },
+  {
+    "papers": [
+      "D6"
+    ],
+    "filename": "nested.zip",
+    "root": "nested",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 47,
+    "lean_files": 4,
+    "sha256": "9fd4ba027f784984f3c07c8cf72bbb180ac38f0e8b68cd099d35ee7fb5d567c5",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "24b2612dffa47f2260461ac8dbb0ba5b9c91e8a319cf66305e95e26b9a185b55"
+  },
+  {
+    "papers": [
+      "D7"
+    ],
+    "filename": "colours.zip",
+    "root": "colours",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 33,
+    "lean_files": 5,
+    "sha256": "36da0df178c320d8f400491b94cc2202d443e4e6da66f1542c78c2c2c8c92259",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "5defb1edf73b73881d52c619d8518d3696d2bb0f9f66aa407dd051b2efef3149"
+  },
+  {
+    "papers": [
+      "D8"
+    ],
+    "filename": "hurdles.zip",
+    "root": "hurdles",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 25,
+    "lean_files": 3,
+    "sha256": "31f2433c9e9844e0c3ae256ddcd631e12fa7088293b0fdf0cae21510e4f24122",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "662bde4e48c7a106acfec2de61adc0a0f66ce9ee29808764b3576b5f8f5411c8"
+  },
+  {
+    "papers": [
+      "D9"
+    ],
+    "filename": "triparity.zip",
+    "root": "triparity",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 25,
+    "lean_files": 3,
+    "sha256": "284177a99b3a05959ffd60062d487c0b22c102419045bbacce5c32e161fecbab",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "2ed486b7dca9fb578a8d44b1302c9a8873907dc0128d5a5c6da176da8456cb2e"
+  },
+  {
+    "papers": [
+      "E1"
+    ],
+    "filename": "ring.zip",
+    "root": "ring",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 39,
+    "lean_files": 7,
+    "sha256": "bb3a672b75e09f078019099d22d225f7da951a91f0e0d4759442b218eeb6a902",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "3546f3b88d596b2aa10e9049a9a4fe1431b669124de91d306807b5dcc054d715"
+  },
+  {
+    "papers": [
+      "E2"
+    ],
+    "filename": "outer.zip",
+    "root": "outer",
+    "commands": [
+      "python -B verify.py --python-only"
+    ],
+    "source_files": 42,
+    "lean_files": 10,
+    "sha256": "e63f5eca0e30257a9fbbf53027197be1ac18aee16a11dcf25b7ee5127b5a27b7",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "d355b301f17dff4dac01ca16db3d7b9c5f85e992f85ee5ba2f5d2236cd9693eb"
+  },
+  {
+    "papers": [
+      "E3"
+    ],
+    "filename": "nine.zip",
+    "root": "nine",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 58,
+    "lean_files": 6,
+    "sha256": "c362d73a41b1fc587f7739f0044f8916dd2751ff1bf80ae405b522ddc9cd1257",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "74561f79ad7f909abc7330cdfeef05cb30c7bffffd534b60b568d51fef5b8827"
+  },
+  {
+    "papers": [
+      "E4"
+    ],
+    "filename": "integral.zip",
+    "root": "integral",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 61,
+    "lean_files": 23,
+    "sha256": "4fdc6b336b12d6397751785f26d30685b45ea49ea5adf1063eb4160c1ad23a19",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "20d119906fa9148ab00236d1ab578277826d78d645753bb59819f428576a0753"
+  },
+  {
+    "papers": [
+      "F1",
+      "F2"
+    ],
+    "filename": "stability-2-3.zip",
+    "root": ".",
+    "commands": [
+      "python -B twelve-vacancies/check.py --small-board",
+      "python -B twenty-vacancies/check.py"
+    ],
+    "source_files": 50,
+    "lean_files": 4,
+    "sha256": "baca907eb8fafe9375240d2288c79c5240a6297af4f9b238ae32a4c4a2ec71fb",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "0cac3bc1aa8cf8839e9718e1a128effb0d645d42bda40ca24751ceab2a163aba"
+  },
+  {
+    "papers": [
+      "F3"
+    ],
+    "filename": "quadratic.zip",
+    "root": "quadratic",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 34,
+    "lean_files": 3,
+    "sha256": "2760ba312531e8e5148b208cc6db651a352f1b620f261ab8a8d6c9b1e40eb24a",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "8307c45c056c6a332e3090e6c5e6325e696740ff2cc7b654710db3632a9584ab"
+  },
+  {
+    "papers": [
+      "F4"
+    ],
+    "filename": "sharp.zip",
+    "root": "sharp",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 42,
+    "lean_files": 4,
+    "sha256": "ba8bf579f7d362f40a5a36cd4f6ee495aac3499746efc7d272f8e39debcddaca",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "804264f15a9edc2273261554115f5f8056d86f3a51c397fd9f6425c7c126a043"
+  },
+  {
+    "papers": [
+      "F5"
+    ],
+    "filename": "threshold.zip",
+    "root": "threshold",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 43,
+    "lean_files": 6,
+    "sha256": "6f16333fde2317170fbb0eeb97e0495ccdbad213488b77428f712b24b38de185",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "12bd5576cb29e6f546b5413e96cbb80adef64cc59dd17add2d776f919ca2a340"
+  },
+  {
+    "papers": [
+      "F6"
+    ],
+    "filename": "rings.zip",
+    "root": "rings",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 43,
+    "lean_files": 8,
+    "sha256": "5aa0171aa3e63787979164ade9c2ba43bc86c6fe06df7df258fcbbe8edb33e42",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "3b0dbc0bf79096278f62c42a4950443b293fa4ab3839326de6ded89ee2e5eb5f"
+  },
+  {
+    "papers": [
+      "G1"
+    ],
+    "filename": "walls.zip",
+    "root": "walls",
+    "commands": [
+      "python -B checks.py"
+    ],
+    "source_files": 34,
+    "lean_files": 6,
+    "sha256": "0c66e431b62038764d0a5221db24dd641bf4a7e9c51dce5ff4f4b28648f9ce18",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "2b2fb11efe16ce6eb2b293ed31161077f116c677fb4e45d8e2cf94f0f44f8458"
+  },
+  {
+    "papers": [
+      "G2"
+    ],
+    "filename": "lines.zip",
+    "root": "lines",
+    "commands": [
+      "python -B layers.py --full",
+      "python -B mixed.py --full",
+      "python -B rooms.py"
+    ],
+    "source_files": 41,
+    "lean_files": 6,
+    "sha256": "22c5a996dc9ddf25a60c65e26a52a06295865af20ed82c53cae6184f76be157c",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "103c58d6d74dedbe9c109824bd13edf4e73d3c71c64d7e460c7376ea3c199f0a"
+  },
+  {
+    "papers": [
+      "G3"
+    ],
+    "filename": "star.zip",
+    "root": "star",
+    "commands": [
+      "python -B test.py --full-eight --linear-eight"
+    ],
+    "source_files": 27,
+    "lean_files": 5,
+    "sha256": "15769b3b8a92705209ed41ff26d7e1af5afd5ef4d4ddfe8ebd35f25ec02f837a",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "4074d3bfdcc71df9140bbf8d352a575df5237e001797bf837736efd8dc941584"
+  },
+  {
+    "papers": [
+      "G4"
+    ],
+    "filename": "first-kernel.zip",
+    "root": "first-kernel",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 41,
+    "lean_files": 6,
+    "sha256": "16a181b7a203173a4d45242b320d41dd6369ab6d6624e7f94adba354da398114",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "4dde9cefca2e15cf62c4a9ee131b758edaa5c87f1e824b70c16191289d24926b"
+  },
+  {
+    "papers": [
+      "G5"
+    ],
+    "filename": "unlabelled-lines.zip",
+    "root": "unlabelled-lines",
+    "commands": [
+      "python -B verify.py"
+    ],
+    "source_files": 37,
+    "lean_files": 6,
+    "sha256": "0d4955485cb561c8de874b263060716259e03a9b1b5eba132f840a936b668dc0",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "6287bf497afbebd7c007a13f4d5acafd26bd48cbd21e1650d8ea67ccce55672e"
+  },
+  {
+    "papers": [
+      "G6"
+    ],
+    "filename": "line-sweep.zip",
+    "root": "line-sweep",
+    "commands": [
+      "python -B verify.py",
+      "python -B examples.py"
+    ],
+    "source_files": 45,
+    "lean_files": 8,
+    "sha256": "993e8c7b18a8b2012be0089996c4d479b7d605476822ba0140ff95385d8a7b78",
+    "result": "PASS",
+    "scope": "Reference run before typesetting and credit edits. Executables and numerical data are unchanged. May use stored results.",
+    "tested_package_sha256": "feeea0ac0e765f501a94dc0d7a38fd5a80a76fea69df02eb5e4903f98329734e"
+  }
+]

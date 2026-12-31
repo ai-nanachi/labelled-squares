@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en"><head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One winding pair in 26 slides | Hikaru Nakashima</title>
+<style>
+:root{--ink:#17324c;--soft:#456173;--line:#ced8d7;--blue:#006c6a;--red:#a14015;--bg:#f7f6ef;--white:#fff;--lt:#dcefe9}
+*{box-sizing:border-box}html{font-family:system-ui,"Yu Gothic UI",sans-serif}
+body{background:var(--bg);color:var(--ink);margin:0;padding:0 1rem 2rem;line-height:1.6}
+main{width:min(1100px,100%);margin:auto}
+header{padding:1.6rem 0 .85rem;display:flex;justify-content:space-between;font-size:.8rem;font-weight:680;letter-spacing:.06em;color:var(--blue);border-bottom:1px solid var(--line)}
+h1{font-size:clamp(1.65rem,4.1vw,2.6rem);line-height:1.35;margin:.9rem 0 .3rem;letter-spacing:-.04em}
+p{margin:.4rem 0 .7rem}p.intro{max-width:51rem;margin-bottom:1.4rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;align-items:start}
+.box{background:white;border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.3rem}
+.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:.55rem;gap:1rem;flex-wrap:wrap}
+h2{font-size:1.1rem;margin:0}
+.num{font-size:1rem;font-weight:740;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.num b{color:var(--blue);font-size:1.5rem}
+#board{display:block;max-width:346px;width:92%;margin:0 auto}
+#board text{font-weight:630;text-anchor:middle;font-size:31px;dominant-baseline:central}
+.hint{font-size:.85rem;color:var(--soft)}
+button,select{border:1px solid #adc1c6;border-radius:9px;background:#fff;padding:.55rem .78rem;cursor:pointer;font:inherit;color:var(--ink);font-weight:650;min-height:42px}
+button:disabled{opacity:.48;cursor:default}
+button:hover:enabled,select:hover{background:#eff6f5}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bd4812;outline-offset:3px}
+.accent{background:var(--blue);color:white;border-color:var(--blue);min-width:5.5rem}
+.accent:hover:enabled{background:#035b5c}
+.bar{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+input{width:100%;accent-color:var(--blue);height:31px;cursor:pointer;margin:.25rem auto 0}
+#next{min-height:1.8rem;margin:.4rem auto 0;font-variant-numeric:tabular-nums}
+.keys{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:.7rem 0 .35rem}
+.keys button{padding:.14rem .1rem;border-radius:6px;font-size:.85rem;min-height:31px;font-variant-numeric:tabular-nums}
+.keys [aria-current="step"]{color:white;background:var(--ink)}
+.keys .past{background:var(--lt);border-color:#a3d2c3}
+#diagram{max-width:313px;display:block;width:90%;margin:.2rem auto;color:var(--soft)}
+#diagram text{fill:var(--soft);font-size:12px}
+.swatch{font-weight:650;color:white;padding:.03rem .38rem;border-radius:5px}
+.a{background:var(--blue)}.b{background:var(--red)}
+.field{background:#f2f7f6;padding:.65rem .8rem;font-size:.9rem;margin-top:.65rem;border-radius:9px;display:flex;justify-content:space-between;gap:.4rem}
+#out{font-weight:bold;color:var(--red)}
+.note{margin-top:1rem}
+details{border-top:1px solid var(--line);margin-top:1rem;padding:.7rem 0 0}summary{cursor:pointer;font-weight:680}
+table{width:100%;text-align:center;border-collapse:collapse;margin-top:.6rem;font-variant-numeric:tabular-nums}
+td,th{padding:.2rem;border-bottom:1px solid #e1e7e7}td.hit{color:#fff;background:var(--red);font-weight:750}
+footer{margin-top:1rem;color:var(--soft);font-size:.82rem}
+@media(max-width:770px){.grid{grid-template-columns:1fr}.box{padding:1rem}body{padding:0 .75rem 1.25rem}header{font-size:.68rem;gap:.75rem}#board{max-width:300px}.keys{grid-template-columns:repeat(9,1fr)}.keys button{min-height:33px}.bar{gap:.33rem}button,select{padding:.41rem .52rem;font-size:.91rem}.field{font-size:.86rem}}
+</style><style>
+.edition-switch{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;width:100%;padding:10px max(14px,calc((100% - 70rem) / 2));font:500 14px/1.45 system-ui,sans-serif;letter-spacing:0;color:#19424b;background:#ecf4f3;border-bottom:1px solid #c6d9d8}
+.edition-switch span{font-weight:650;margin-right:auto}
+.edition-switch a{display:inline-block;color:#07545b;text-underline-offset:.2em;font-weight:600}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{text-wrap:balance;letter-spacing:-.021em;line-height:1.16;overflow-wrap:break-word}
+html[lang=en] button{letter-spacing:normal;line-height:1.25;overflow-wrap:break-word;white-space:normal}
+html[lang=en] p{letter-spacing:normal}
+html[lang=en] strong,html[lang=en] dd,html[lang=en] div,html[lang=en] header,html[lang=en] span{overflow-wrap:break-word}
+@media(max-width:570px){html[lang=en] h1{font-size:clamp(1.62rem,7.4vw,2.5rem)}
+html[lang=en] h2{font-size:1.15rem}html[lang=en] select{min-width:0;max-width:100%}
+html[lang=en] .edition-switch{gap:5px 14px;font-size:13px}}
+@media print{.edition-switch{display:none}}
+</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style>
+</head>
+<body><div class="edition-switch"><span>F6 · Interactive figure</span><a href="../../index.html#appendix">All figures</a><a href="twentysix.html" lang="ja" hreflang="ja">日本語</a></div>
+
+
+<main>
+<header><span>Configuration spaces of labelled squares</span><span>Hikaru Nakashima</span></header>
+<h1>One vacancy, one winding pair, 26 slides</h1>
+<p class="intro">All eight tiles return to their initial sites on a 3 × 3 board. The pair <span class="swatch a">4</span> and <span class="swatch b">6</span> winds once clockwise. All 27 other pairs have winding number zero.</p>
+<div class="grid">
+<section class="box">
+<div class="title"><h2>Tile positions</h2><span class="num"><b id="count">0</b> / 26 slides</span></div>
+<svg id="board" viewBox="-7 -7 314 314" role="img" aria-label="Positions after each slide, starting with a vacancy at the lower left">
+<rect x="-2" y="-2" width="304" height="304" rx="5" fill="#f4f3eb" stroke="#17324c" stroke-width="3"/>
+<path d="M0 100H300M0 200H300M100 0V300M200 0V300" stroke="#ced8d7" fill="none"/>
+<g id="tiles"></g></svg>
+<div id="next"></div>
+<input type="range" id="at" aria-label="Select a slide" min="0" max="26" value="0" step="1">
+<div class="bar"><button id="play" class="accent">Play</button>
+<button id="prev">Back</button><button id="plus">Next</button><button id="last">End</button>
+<select id="speed" aria-label="Speed"><option value="1100">Slow</option><option value="630" selected>Normal</option><option value="315">Double</option></select></div>
+<div class="keys" id="keys" aria-label="Vacancy path"></div>
+<div class="hint">Choose a number to jump to that step. Number the sites from left to right, with 0, 1, 2 in the bottom row, 3, 4, 5 in the middle and 6, 7, 8 at the top.</div>
+</section>
+<section class="box">
+<div class="title"><h2>Relative position of two tiles</h2><button id="swap">Reverse path</button></div>
+<div class="bar"><select id="f" aria-label="Reference tile"></select> as origin · follow <select id="g" aria-label="Other tile"></select>  </div>
+<svg id="diagram" viewBox="-144 -144 288 288" role="img" aria-label="Path of the difference of the two centres. Winding counts turns around the origin">
+<g id="lines"></g>
+<path id="guide" fill="none" stroke="#bbc9cd" stroke-width="2" stroke-dasharray="4 4"/>
+<path id="trail" fill="none" stroke="#006c6a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+<path d="M-5 -5L5 5M5 -5L-5 5" fill="none" stroke="#17324c" stroke-width="3"/>
+<circle id="initial" r="8" fill="none" stroke="#a14015" stroke-width="1.6"/>
+<circle id="dot" r="5" fill="#a14015"/></svg>
+<div class="hint">The cross marks coincidence of the centres. The red dot gives the present position and the open circle the start. The dashed curve includes the part still to come.</div>
+<div class="field"><span>Angle so far</span><span id="turn"></span></div>
+<div class="field"><span>Final winding</span><span id="out"></span></div>
+<p class="hint">Counterclockwise is positive. The accumulated number of turns can be fractional until the loop closes. The final winding number is an integer.</p>
+<details id="all"><summary>Show all 28 pairs</summary><div id="table"></div></details>
+</section>
+</div>
+<section class="box note"><h2>Why 26 slides are minimal</h2>
+<p>With one vacancy its path determines every slide. Split a path that restores all labels in the middle. Reading from its ends gives two paths to the same intermediate position. We use this observation on an extended lattice, without fixing the dimensions of the board.</p>
+<p>No sequence of at most 24 slides leaves a single pair with one turn and every other pair with zero. All 208 pairs of half-paths found at length 26 arise by rotating, reflecting, moving the start or reversing this loop. A slide moves one tile into an adjacent vacancy. This result concerns the pairwise winding numbers.</p></section>
+<footer>Interactive figure · 31 December 2026 · Works offline</footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),NS="http://www.w3.org/2000/svg";
+const base="012587634785436745210347630".split("").map(Number);
+let rev=false,pause=true,time=0,start=0,raf=0,seq,ps,relative,first=4,second=6;
+const xy=n=>[n%3,Math.floor(n/3)];
+const sub=(x,y)=>[x[0]-y[0],x[1]-y[1]];
+const spot=a=>[55*a[0],-55*a[1]];
+function mark(parent,shape,attr,txt){
+const v=document.createElementNS(NS,shape);for(const [k,x]of Object.entries(attr))v.setAttribute(k,x);
+if(txt!==undefined)v.textContent=txt;parent.append(v);return v}
+const tiles=[null];
+for(let i=1;i<=8;i++){let v=mark($("tiles"),"g",{});tiles.push(v);
+mark(v,"rect",{x:2,y:2,rx:7,width:96,height:96,stroke:"#90a9b9","stroke-width":1.3});
+mark(v,"text",{x:50,y:50},i);
+for(let id of ["f","g"])$(id).append(new Option(i,i))}
+for(let i=-2;i<=2;i++){
+for(let hor=0;hor<2;hor++)mark($("lines"),"path",{d:hor?"M-115 "+55*i+"h230":"M"+55*i+" -115v230",stroke:i?"#d6e1df":"#94aaad","stroke-width":i?1:1.4});
+if(i){mark($("lines"),"text",{x:55*i,y:131,"text-anchor":"middle"},i);mark($("lines"),"text",{x:-125,y:4-55*i,"text-anchor":"end"},i)}}
+function delta(p,q){return Math.atan2(p[0]*q[1]-p[1]*q[0],p[0]*q[0]+p[1]*q[1])}
+function turns(P){let x=0;for(let j=1;j<P.length;j++)x+=delta(P[j-1],P[j]);return x/(2*Math.PI)}
+function points(a,b){return ps.map(P=>sub(P[b],P[a]))}
+function format(x){return (Math.abs(x)<.00001?"0.000":x.toFixed(3)).replace("-","−")+" turns"}
+function change(){
+$("f").value=first;$("g").value=second;relative=points(first,second);
+$("guide").setAttribute("d","M"+relative.map(spot).join("L"));
+let p=spot(relative[0]);$("initial").setAttribute("cx",p[0]);$("initial").setAttribute("cy",p[1]);
+let rot=Math.round(turns(relative));$("out").textContent=rot===0?"0":rot<0?"−1 (clockwise)":"+1 (counterclockwise)";
+for(let i=1;i<=8;i++){
+let z=i===first?"#006c6a":i===second?"#a14015":null;
+tiles[i].firstChild.setAttribute("fill",z||"#e6eef2");
+tiles[i].firstChild.setAttribute("stroke",z||"#90a9b9");tiles[i].lastChild.setAttribute("fill",z?"white":"#17324c")}
+draw(time)}
+function blend(p,q,s){return p.map((v,k)=>v+s*(q[k]-v))}
+function draw(t){
+time=Math.max(0,Math.min(t,26));let j=Math.floor(time),k=Math.min(26,j+1),s=time-j;
+$("at").value=j;$("count").textContent=j;
+for(let i=1;i<=8;i++){let [a,b]=blend(ps[j][i],ps[k][i],s);tiles[i].setAttribute("transform","translate("+100*a+" "+(2-b)*100+")")}
+let z=blend(relative[j],relative[k],s),p=spot(z),v=relative.slice(0,j+1).concat([z]);
+$("turn").textContent=format(turns(v));$("dot").setAttribute("cx",p[0]);$("dot").setAttribute("cy",p[1]);
+$("trail").setAttribute("d","M"+v.map(spot).join("L"));
+$("prev").disabled=time===0;$("plus").disabled=j===26;$("last").textContent=j===26?"Start":"End";
+let mover=ps[j].findIndex((v,i)=>i>0&&v!==ps[k][i]);
+$("next").textContent=j===26?"All tiles have returned to their initial sites.":"Next tile · "+mover+"  "+(rev?" Reverse":"");
+Array.from($("keys").children).forEach((el,i)=>{el.className=i<j?"past":"";if(i===j)el.setAttribute("aria-current","step");else el.removeAttribute("aria-current")})}
+function stop(){cancelAnimationFrame(raf);pause=true;$("play").textContent=time>=26?"Replay":"Play"}
+function jump(t){stop();draw(t);stop()}
+function run(now){
+ if(pause)return;let elapsed=(now-start)/Number($("speed").value);start=now;draw(time+Math.min(.5,elapsed));if(time>=26){stop();return}
+ raf=requestAnimationFrame(run)}
+function reset(){
+seq=rev?[...base].reverse():base.slice();
+let L=Array.from({length:9},(_,a)=>a);
+ps=[L.map(xy)];
+for(let u of seq.slice(1)){
+ let j=L.indexOf(u),q=ps.at(-1).slice();q[j]=q[0];q[0]=xy(u);L[j]=L[0];L[0]=u;ps.push(q)}
+if(L.some((u,i)=>u!==i))throw Error("closure");
+$("keys").replaceChildren();seq.forEach((u,j)=>{let a=document.createElement("button");a.textContent=u;a.title=j+" slides completed · vacancy "+u;a.setAttribute("aria-label",a.title);a.onclick=()=>jump(j);$("keys").append(a)});
+let s="<table><tr><th></th>"+L.slice(1).map(x=>"<th>"+x+"</th>").join("")+"</tr>";
+for(let i=1;i<=8;i++){
+ s+="<tr><th>"+i+"</th>";for(let j=1;j<=8;j++){
+ let x=Math.round(turns(points(i,j)));
+ if(i<j&&x!==((i===4&&j===6)?(rev?1:-1):0))throw Error("winding");
+ s+=j<=i?"<td>·</td>":x?"<td class='hit'>"+x+"</td>":"<td>0</td>"}
+ s+="</tr>"}
+$("table").innerHTML=s+"</table>";
+time=0;change();stop()}
+$("at").oninput=()=>jump(Number($("at").value));
+$("play").onclick=()=>{if(!pause){stop();return}if(time>=26)draw(0);pause=false;$("play").textContent="Pause";start=performance.now();raf=requestAnimationFrame(run)}
+$("prev").onclick=()=>jump(Math.ceil(time)-1);$("plus").onclick=()=>jump(Math.floor(time)+1);$("last").onclick=()=>jump(time>=26?0:26);
+$("swap").onclick=()=>{rev=!rev;reset()};
+$("f").onchange=()=>{let x=Number($("f").value);if(x===second)second=first;first=x;change()};
+$("g").onchange=()=>{let x=Number($("g").value);if(x===first)first=second;second=x;change()};
+reset();
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="rings.pdf">F6 · Paper (PDF)</a><a style="color:#135868" href="../../CONTENTS.md">Contents</a><a style="color:#135868" href="../../figures.html#F6">English guide</a></div></body></html>

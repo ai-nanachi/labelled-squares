@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "For the mathematical results, please cite the manuscript. For the Lean proofs, data or explorer, also identify the revision used."
+title: "Labelled hard squares on a four by four board. Lean proofs and certificates"
+type: software
+version: "1.5"
+authors:
+  - family-names: "Nakashima"
+    given-names: "Hikaru"
+keywords:
+  - configuration spaces
+  - hard squares
+  - singular homology
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Nakashima"
+      given-names: "Hikaru"
+  title: "Integral first homology of twelve and thirteen labelled squares in a four by four box"
+  year: 2026
+  notes: "Preprint, revision 1.5. Supplement on shortest kernel loops for the 560 vacancy triples."

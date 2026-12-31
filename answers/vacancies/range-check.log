@@ -1,0 +1,32 @@
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+VacancyRange d71521b2d0cc7e529a7be965e3ef046fbc6f90fb590f616a1d5e1046d295536b
+ShiftedCoordinates 260faa9decb5da949deddbed0000dbf26f21bc07e15e7a25b138a87670f418ab
+Named conclusions 7 modules 2
+'VacancyReading.vacancy_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.monotone_budget' does not depend on any axioms
+'VacancyReading.same_sufficient_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.six_by_six' does not depend on any axioms
+
+Checked VacancyRange
+'VacancyReading.translate_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.same_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacancyReading.same_question' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked ShiftedCoordinates
+LEAN PASS 175.66
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 16f71f7497872c685488e3302e5fbb7dc170c0d0f44823acf8a57d671e4204aa bytes 94971605
+declaration records {'meta': 1, 'inductive': 696, 'def': 5513, 'thm': 12762, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 7
+VacancyReading.vacancy_count
+VacancyReading.monotone_budget
+VacancyReading.same_sufficient_question
+VacancyReading.six_by_six
+VacancyReading.translate_test
+VacancyReading.same_inclusion
+VacancyReading.same_question
+checked 18977 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 371.66

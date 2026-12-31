@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>点の番号を外すと | Hikaru Nakashima</title>
+<style>
+:root{--ink:#112e43;--teal:#00665b;--muted:#46616c;--rust:#9e421e;--line:#c6d6d3;--back:#f8f8f1;--sky:#e0eaf2;--faint:#e8f3ee;--fig:#f3f7f6}
+*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:16px/1.6 system-ui,"Yu Gothic UI",Meiryo,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1140px,100%);margin:auto;padding:16px clamp(13px,4vw,40px) 38px}
+h1,h2,p{margin:0}a{color:var(--teal);text-underline-offset:4px}header,footer,nav,.line,.example{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding:0 0 15px}header b,.tag{font-size:13px;color:var(--teal);font-weight:750;letter-spacing:.1em}
+h1{font-size:clamp(26px,4.05vw,43px);line-height:1.32;text-wrap:balance;margin:28px 0 9px}
+h1:lang(en){font-family:Georgia,serif}h2{font-size:clamp(18px,2.2vw,23px);line-height:1.45}
+button,select{font:inherit;font-weight:600;line-height:1.35;background:#fff;color:var(--ink);border:1px solid #9fbab5;border-radius:9px;padding:8px 12px;cursor:pointer;min-height:44px}
+button:hover,select:hover{background:var(--faint)}button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.lead{max-width:850px;color:var(--muted);margin-bottom:23px}
+header a,footer,.example,.caption,.body,details{font-size:15px}header nav{gap:12px}
+.box,.calc,details{background:#fff;border:1px solid var(--line);border-radius:15px}
+.filters{display:flex;gap:12px 28px;align-items:center;flex-wrap:wrap;margin-bottom:17px}
+label{font-weight:650;display:flex;align-items:center;gap:10px}select{padding-right:19px;font-size:18px}
+.example{gap:8px;margin-left:auto}button[aria-pressed=true]{color:#fff;background:var(--teal);border-color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1.07fr;gap:17px;align-items:start}
+.box,.calc{padding:clamp(15px,2.2vw,25px);min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:10px;margin:16px 0 8px}
+.stat{background:var(--fig);border-radius:11px;padding:10px 13px}.stat.r{background:var(--faint);color:var(--teal)}
+.stat b{display:block;font-size:clamp(20px,3vw,31px);line-height:1.3;margin-bottom:3px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.stat.long b{font-size:clamp(17px,2vw,21px)}.stat span{font-size:14px;font-weight:600}
+figcaption,.caption{color:var(--muted)}
+.scope{font-size:14px;color:var(--muted);margin-top:12px}.cols{border-top:1px solid var(--line)}
+.row{padding:10px 0;border-bottom:1px solid var(--line)}.row .line{flex-wrap:nowrap;align-items:baseline;gap:8px}.row b{font-size:18px}.row strong{font-size:19px;overflow-wrap:anywhere}
+.row p{font-size:14px;color:var(--muted);line-height:1.55}
+.row b:before{content:"";display:inline-block;width:.7em;height:.7em;border-radius:3px;background:var(--c);margin-right:8px}
+.bar{height:17px;display:flex;border-radius:5px;overflow:hidden;margin:19px 0 11px;background:var(--sky)}
+.bar span{background:var(--c)}.a{--c:#1c4255}.b{--c:#006b60}.c{--c:#af5428}.d{--c:#76548a}
+.formula{font-weight:700;font-size:18px;margin-top:12px;color:var(--teal);overflow-wrap:anywhere}
+#readout{font-weight:600;font-size:16px;line-height:1.5}
+svg{display:block;width:100%;height:auto;border-radius:10px;background:var(--fig);margin:13px 0 10px}
+input[type=range]{accent-color:var(--teal);width:100%;margin:9px 0 10px;min-height:24px;cursor:pointer}
+.moves{display:flex;flex-direction:column;gap:8px}.moves button{align-self:flex-start}
+details{margin-top:16px;padding:11px 17px}summary{cursor:pointer;font-weight:700;padding:4px 0;color:var(--teal)}
+details p{max-width:870px;margin:10px 0}code{font:15px/1.55 ui-monospace,Consolas,monospace;white-space:normal;overflow-wrap:anywhere}
+footer{margin-top:23px;border-top:1px solid var(--line);padding-top:15px;color:var(--muted)}
+@media(max-width:860px){.grid{grid-template-columns:1fr}.example{margin-left:0}.box,.calc{padding:18px}.stat.long b{font-size:20px}}
+@media(max-width:470px){main{padding:11px}.box,.calc{padding:13px}.example button{padding-inline:9px;font-size:14px}.stat{padding:9px}.stats{gap:7px}
+.row b{font-size:15px}.row strong{font-size:16px}.stat.long b{font-size:16px}.line{gap:7px}header nav{width:100%}header nav button{margin-left:auto}label{font-size:15px}.filters{gap:10px 15px}.stat span,.row p{font-size:13px}}
+
+.box,.calc{padding-bottom:20px}
+.chipline{background:#e8f3ee;color:var(--teal);padding:14px 18px;border-radius:12px;margin:0 0 17px;display:flex;flex-wrap:wrap;gap:4px 25px;align-items:center;justify-content:space-between}
+.chipline.different{background:#f8e8dc;color:#823915}
+#status{font-size:clamp(18px,2.6vw,25px);font-weight:700;line-height:1.45}
+#degree{font-weight:620}
+#case{font-size:clamp(19px,3.2vw,27px);margin:10px 0}
+#example{margin-bottom:11px}
+#vis{margin-top:13px}
+#cases{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+#cases button{font-size:15px;flex:1}
+.group{background:#f2f6f4;margin:10px 0 0;border-left:4px solid #527081;border-radius:5px;padding:10px 14px}
+.group:first-of-type{border-left-color:#017461;background:#e8f3ee}
+.group:last-of-type{border-left-color:#9e421e;background:#fbefe4}
+.group b{font-size:clamp(20px,2.9vw,27px);display:block;overflow-wrap:anywhere;line-height:1.38}
+.group span{font-size:14px}
+#control{color:#5b6771}
+#sum{font-size:18px;color:var(--ink);font-weight:700}
+#theory{margin-top:14px}
+h3{margin:0 0 7px;font-size:18px}
+#older{margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#older p{font-size:15px}
+#older strong{display:block;margin-bottom:5px}
+#scope{padding-top:10px}
+#readout{font-size:16px}
+@media(max-width:860px){#older{grid-template-columns:1fr;gap:12px}}
+@media(max-width:470px){.example{width:100%}.example button{flex:1;white-space:nowrap;padding-inline:6px}.chipline{padding:12px}#nl,#ql{font-size:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><b>G5 &nbsp; / &nbsp; HIKARU NAKASHIMA</b><nav><a id="pdf" href="unlabelled-lines.pdf">論文を読む</a><button id="lang" type="button">English</button></nav></header>
+<h1 id="title">点の番号を外すと</h1>
+<p class="lead" id="intro"></p>
+<div class="filters">
+<label><span id="nl">点の数 n</span><select id="n"></select></label>
+<label><span id="ql">一直線を禁じる数 q</span><select id="q"></select></label>
+<div class="example"><span id="exlabel"></span>
+<button data-n="5" data-q="4">5 / 4</button>
+<button data-n="5" data-q="5">5 / 5</button>
+<button data-n="6" data-q="5">6 / 5</button>
+<button data-n="12" data-q="12">12 / 12</button></div></div>
+<div class="chipline" id="banner" role="status" aria-live="polite"><p id="degree"></p><p id="status"></p></div>
+<div class="grid">
+<section class="box">
+<h2 id="binary"></h2>
+<p class="formula" id="case"></p>
+<svg viewBox="0 0 424 134" role="img" id="vis"></svg>
+<p class="caption" id="describe"></p>
+<p class="body" id="theory"></p>
+</section>
+<section class="calc">
+<h2 id="how"></h2>
+<div class="group"><span id="hl"></span><b id="ho"></b></div>
+<div class="group"><span id="al"></span><b id="ao"></b></div>
+<div class="group"><span id="kl"></span><b id="ko"></b></div>
+<p id="scope" class="caption"></p>
+<p id="readout"></p>
+</section>
+</div>
+<div id="older">
+<section class="box"><h3 id="round"></h3><p id="limit"></p><p class="scope" id="shapes"></p></section>
+<section class="box"><h3 id="next"></h3><p id="higher"></p><p class="scope" id="difference"></p></section>
+</div>
+<details><summary id="methods"></summary><p id="base"></p><p id="formula"></p><p id="choice"></p></details>
+<footer><span id="ref"></span><a id="paper" href="unlabelled-lines.pdf"></a></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let en=false;
+const t=(j,e)=>en?e:j;
+const put=(id,j,e=j)=>$(id).textContent=t(j,e);
+function range(ctrl,lo,hi,v){
+ ctrl.replaceChildren();
+ for(let i=lo;i<=hi;i++){const o=document.createElement('option');o.value=i;o.textContent=i;o.selected=i===v;ctrl.appendChild(o)}
+}
+function pointGroup(n,d){
+ // Dimensions over prime fields in each degree via the product basis.
+ const ans={free:+(d<2),tors:{}};
+ const prime=p=>{for(let i=2;i<=Math.sqrt(p);i++)if(p%i===0)return false;return true};
+ for(let p=2;p<=n/2;p++)if(prime(p)){
+  const grid=Array.from({length:n+1},()=>Array(d+1).fill(0));
+  // arbitrary copies of the single point
+  for(let i=0;i<=n;i++)grid[i][0]=1;
+  function times(w,deg,exterior){
+   for(let h=w;h<=n;h++){
+    let i=exterior?n+w-h:h;
+    for(let j=deg;j<=d;j++)grid[i][j]+=grid[i-w][j-deg];
+   }
+  }
+  for(let w=2;w<=n;w*=p){
+   times(w,w-1,p>2);
+   if(p>2&&w>2)times(w,w-2,false);
+  }
+  let last=0;
+  for(let j=0;j<=d;j++)last=grid[n][j]-last-Number(j<2);
+  if(!(last>=0&&Number.isSafeInteger(last)))throw Error("Unexpected dimension");
+  if(last)ans.tors[p]=last;
+ }
+ return ans;
+}
+const sup=k=>k===1?'':String(k).split('').map(i=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(i)]).join('');
+function fmt(a){
+ const parts=a.free?['ℤ'+sup(a.free)]:[];
+ for(const [p,k]of Object.entries(a.tors))if(k>0)parts.push(k===1?'ℤ/'+p:'(ℤ/'+p+')'+sup(k));
+ return parts.join(' ⊕ ')||'0';
+}
+function groups(n,q){
+ const left=n-q, sizes=[];
+ for(let b=32;b>=1;b/=2)if(q&b)sizes.push(b);
+ const same=sizes.length===1;
+ const ext=sizes.length===2&&(sizes[1]>1||left%2===0);
+ const [r,s]=same?[0,0]:[[0,1],[(left>>1)+1,0],[1,0],[(left+1)>>1,Number(left%2===0)]][q%4];
+ const a=pointGroup(n,q-3), k={free:r,tors:{2:s}},h={free:a.free+r,tors:{...a.tors}};
+ if(ext){
+  if(!h.tors[2])throw Error('Expected order-two quotient');
+  h.tors[2]--;
+  if(s)h.tors[4]=1;
+ }else h.tors[2]=(h.tors[2]||0)+s;
+ return {sizes,same,ext,r,s,a:fmt(a),k:fmt(k),h:fmt(h)};
+}
+function draw(q,b){
+ const svg=$('vis');svg.replaceChildren();
+ const sizes=b.same?[q/2,q/2]:b.sizes;
+ const palette=['#00665b','#a4441f','#395778','#76548a','#526742'];
+ const pale=['#d5ebe2','#f7e3d3','#dbe6f1','#e6deed','#e8edd9'];
+ const make=(s,o,v='')=>{let e=document.createElementNS('http://www.w3.org/2000/svg',s);
+  for(const [a,c]of Object.entries(o))e.setAttribute(a,String(c));if(v)e.textContent=v;svg.appendChild(e)};
+ const start=14,gap=6,extra=31,unit=(396-sizes.length*extra-(sizes.length-1)*gap)/q;
+ let x=start;
+ for(let i=0;i<sizes.length;i++){
+  const k=sizes[i],w=extra+unit*k,colour=palette[i];
+  make('rect',{x,y:18,width:w,height:97,rx:8,fill:pale[i]});
+  make('text',{x:x+w/2,y:45,fill:colour,'text-anchor':'middle','font-size':21,'font-weight':720},String(k));
+  const dx=Math.min(22,(w-12)/k);
+  for(let j=0;j<k;j++)make('circle',{cx:x+w/2+dx*(j-(k-1)/2),cy:78,r:Math.min(7,dx*.37),fill:colour});
+  x+=w+gap;
+ }
+ svg.setAttribute('aria-label',t('選んだ点の組を表す分け方 ','Grouping of selected points, ')+sizes.join(' + '));
+}
+
+function show(){
+ document.documentElement.lang=en?'en':'ja';
+ put('title','点の番号を外すと','When the points lose their labels');
+ put('lang','English','日本語');
+ put('pdf','論文を読む','Read the paper');
+ document.title=$('title').textContent+' | Hikaru Nakashima';
+ put('intro','平面に n 個の区別しない点を置き、どの q 個も一直線に並べないことにします。制限を外したとき、点の配置の動きにどんな違いが生まれるでしょうか。','Place n indistinguishable points in the plane. Keep them distinct and forbid q points from lining up. What changes when the alignment restriction is lifted?');
+ put('nl','点の数 n','Points n');put('ql','一直線を禁じる数 q','Forbidden row q');put('exlabel','例  n / q','Try  n / q');
+ const n=+$('n').value,q=+$('q').value,m=n-q,z=groups(n,q);
+ for(const btn of document.querySelectorAll('button[data-n]'))btn.setAttribute('aria-pressed',String(+btn.dataset.n===n&&+btn.dataset.q===q));
+ $('banner').classList.toggle('different',!z.same);
+ put('degree','最初に違い得る次数　q − 3 = '+(q-3),'First possible difference   q − 3 = '+(q-3));
+ put('status',...(z.same?['この次数では一致します','The comparison is an isomorphism']:['この次数で違いが出ます','The groups differ in this degree']));
+ put('binary','2の累乗に分けてみる','Decompose q into powers of two');
+ put('case',q+' = '+(z.same?[q/2,q/2]:z.sizes).join(' + '));
+ draw(q,z);
+ if(z.same){
+  put('describe','q 自体が2の累乗なので、半分ずつ同じ大きさに分けられます。','Here q is a power of two. It splits into two equal powers of two.');
+  put('theory','二つの同じ大きさの組から作ったサイクルが、一本の列を回ることで生じそうな差を全て打ち消します。','A cycle built from the equal groups eliminates the entire potential kernel from going around a forbidden row.');
+ }else if(z.sizes.length===2){
+  put('describe','異なる二つの累乗の和です。列に加わらない点は '+m+' 個です。','Two unequal powers of two. Outside the row there are '+m+' other points.');
+  if(z.sizes[1]===1){
+   put('theory',m%2?'外に残る点が奇数個です。列の両側を入れ替えると、2を法とする寄与は全て対になって消えます。':'外に残る点が偶数個です。両側の点数が等しい配置が一つ残り、2を法とする計算で検出されます。',
+   m%2?'The number outside is odd. Reversing the line pairs off every contribution modulo two.':'The number outside is even. The term with equally many on both sides survives modulo two.');
+  }else put('theory','二つの組を通る直線を、2を法とする計算で検出できます。整数では、この検出を与える組合せをサイクルにできません。','A line through the two groups is detected modulo two. The detecting combination has no integral cycle lift.');
+ }else{
+  put('describe','二進表示には '+z.sizes.length+' 個の 1 があります。','The binary expansion has '+z.sizes.length+' ones.');
+  put('theory','2の累乗二つの和では表せません。小さな組を離して置くと一本の直線が通れるのは二組までなので、この次数の二進の検出は起きません。','This is not a sum of two powers of two. We can place the small groups so a line meets at most two. There is no binary detection in this degree.');
+ }
+ put('how','整数ホモロジーの比較','Integral homology');
+ put('hl','共線を制限した配置','With alignments restricted');
+ put('al','制限を外した点配置','Ordinary point space');
+ put('kl','制限を外すと消える部分（核）','Kernel of the comparison');
+ put('ho',z.h);put('ao',z.a);put('ko',z.k);
+ put('scope','矢印は上から下へ、制限付きから通常の点配置へ向かいます。全ての例で全射です。','The map from the first group to the second is always onto in this degree.');
+ if(z.same)put('readout','核が0なので、比較は同型です。','The kernel is zero.');
+ else if(!z.ext)put('readout','最初の群は、通常の群と核の直和です。','The first group splits as the ordinary group plus the kernel.');
+ else if(z.s)put('readout','位数2の元が位数4の元に持ち上がり、直和に分かれません。','One element of order two lifts to order four. The extension does not split.');
+ else put('readout','整数の座標の一つは2を法として写ります。核の対応する座標は偶数です。','One integer coordinate maps by reduction modulo two. Its even multiples lie in the kernel.');
+ put('round','実際の円板や正方形では','Disks and squares');
+ const k=Math.max(2*n+1,3*(q-1)),low=k%3?k+'/3':String(k/3);
+ if(k<3*q)put('limit','直径1の円板を '+n+' 枚、直径 D の円に入れる場合、'+low+' ≤ D < '+q+' でこの結果を使えます。','For '+n+' disks of diameter one in a vessel of diameter D, this applies for '+low+' ≤ D < '+q+'.');
+ else put('limit','この n と q の組には、円板への応用に必要な直径の範囲がありません。点配置の結果は有効です。','This pair of n and q gives no disk diameters in the proved range. The calculation for points still applies.');
+ if(n===q)put('shapes','辺の長さがいずれも '+(n-1)+' 以上 '+n+' 未満の長方形に、辺が軸に平行な単位正方形を置く場合も同じです。','The same calculation holds for axis-parallel unit squares when each board side is at least '+(n-1)+' and less than '+n+'.');
+ else put('shapes','点を番号で区別すると計算は変わります。ここでは区別しません。','The labelled calculation is different. All numbers here are for indistinguishable points.');
+ put('next','他の次数では','Other degrees');
+ if(n===q){
+  const b=pointGroup(n,n-2),x=[1,2].includes(n%4)?'ℤ':'0';
+  put('higher','次の '+(n-2)+' 次の比較は '+x+' → '+fmt(b)+' です。これより上は双方とも0です。','The next comparison, in degree '+(n-2)+', is '+x+' → '+fmt(b)+'. Both groups vanish above it.');
+  const which=[...(z.same?[]:[n-3]),...(x===fmt(b)?[]:[n-2])];
+  put('difference','全ての次数のうち、違いがあるのは '+which.join('、')+' 次だけです。','The complete list of degrees of disagreement is '+which.join(', ')+'.');
+ }else{
+  put('higher','比較は '+(q-3)+' 次未満で全て同型です。','The comparison is an isomorphism in every degree below '+(q-3)+'.');
+  put('difference','q と n を同じにすると、全ての次数の判定をここで確認できます。','Set q equal to n for the complete list of degrees of disagreement.');
+ }
+ put('methods','使った定理と記号','How to read the calculation');
+ put('base','ℤ は整数全体、ℤ/p は p を法とする巡回群です。⊕ は直和、右肩の数は同じ群の個数を表します。','ℤ denotes the integers, ℤ/p the cyclic group of order p, ⊕ a direct sum and a superscript the number of copies.');
+ put('formula','G5の定理1と2で核と群の拡大を求めます。通常の点配置は各素数を法とする基底を数え、普遍係数定理で整数に戻しています。','Theorems 1 and 2 give the kernel and extension. To get the ordinary groups the calculation counts basis elements over prime fields and applies universal coefficients.');
+ put('choice','q = n の場合の高次は定理4、円板と正方形への移し方は第19、20節を参照してください。','For q = n see Theorem 4 for higher degrees. Sections 19 and 20 give the applications to disks and squares.');
+ put('ref','G5　配置空間　／　2026年12月','G5   Configuration spaces   /   December 2026');put('paper','一覧表と証明へ','Tables and proofs');
+}
+range($('n'),4,32,12);range($('q'),4,12,12);
+$('n').onchange=()=>{const n=+$('n').value;range($('q'),4,n,Math.min(n,+$('q').value));show()};
+$('q').onchange=show;
+$('lang').onclick=()=>{en=!en;show()};
+for(const btn of document.querySelectorAll('button[data-n]'))btn.onclick=()=>{$('n').value=btn.dataset.n;range($('q'),4,+btn.dataset.n,+btn.dataset.q);show()};
+show();
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="unlabelled-lines.pdf">G5 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#G5">English guide</a></div></body></html>

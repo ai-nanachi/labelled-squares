@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two triples of labels | Thirteen hard squares</title>
+<style>
+:root{--ink:#122f3d;--fog:#536472;--mint:#007061;--mist:#ebf4f1;--edge:#c9d6d8;--clay:#a53b16;--white:#fff;--cream:#fafaf6}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--cream);font:16px/1.75 "Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;font-variant-numeric:tabular-nums}a{color:var(--mint)}main,header,footer{width:min(1080px,92%);margin:auto}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:1.3rem 0 .8rem;font-size:14px;border-bottom:1px solid var(--edge);flex-wrap:wrap}header b,.label{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.1em}
+h1,h2,p{margin:0 0 .65rem}h1{font-size:clamp(28px,3.5vw,42px);line-height:1.4;letter-spacing:.015em}h2{font-size:clamp(23px,2.4vw,30px);line-height:1.4}
+.hero{padding:2rem 0 .6rem}.intro{max-width:52em}section{padding:2.3rem 0;border-top:1px solid var(--edge)}
+button,select{appearance:auto;cursor:pointer;min-height:42px;font:inherit;color:var(--ink);background:var(--white);padding:.36rem .85rem;border:1px solid #acbec3;border-radius:9px;transition:background-color .1s}
+button:hover,select:hover{background:var(--mist)}button:focus-visible,select:focus-visible{outline:3px solid #d27336;outline-offset:3px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.4;cursor:default}#rules,.wrap{display:flex;gap:8px;flex-wrap:wrap}#rules{margin:.6rem 0 1.3rem}#rules button{font-weight:600}
+.flex{display:grid;grid-template-columns:minmax(276px,36%) 1fr;gap:1.5rem}
+.figure{background:white;border:1px solid var(--edge);border-radius:16px;padding:1.2rem;text-align:center;min-width:0}
+#board{width:100%;max-width:276px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:10px;border:1px solid var(--ink);border-radius:13px;background:#f1f3f1}
+#board div{aspect-ratio:1;display:grid;align-items:center;font:bold 20px/1.1 ui-monospace,Consolas,monospace;border-radius:7px;background:#fff;border:1.4px solid var(--edge)}
+#board .x{color:#81270f;border-color:var(--clay);background:#ffe2ca}#board .y{color:#005346;border-color:var(--mint);background:#ccefe6}
+#board .none{color:#829aa4;background:transparent;border:none}
+.plate{padding:1.4rem 1.6rem;background:var(--mist);border-radius:16px}
+.plate h2{font-size:1.25rem;margin:0 0 1rem}.groups{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:.8rem 0}
+.groups>div{border-bottom:1px solid #a5c6c1;padding-bottom:.9rem}
+.groups b{display:block;font:600 clamp(1.8rem,3.4vw,2.9rem)/1.05 Georgia,serif;letter-spacing:-.02em;color:#00594e;margin:.25rem 0 .35rem}
+.groups small{font-size:90%}.notes,small,footer{color:var(--fog)}.notes{font-size:14px;line-height:1.65}.notes a{font-weight:600}
+#moves{justify-content:center;margin:1rem 0 .5rem}#moves button{font-size:14px}
+.explain{padding:1.2rem 0 1.5rem;max-width:58em}#eq{font-weight:bold;margin-top:1.25rem}.math{font-family:Georgia,"Times New Roman",serif}
+#chart{display:flex;gap:1px;flex-direction:column;margin:.9rem 0}.row{width:100%;padding:.23rem .45rem;display:grid;grid-template-columns:2.6rem 3rem minmax(10px,1fr) 5rem;align-items:center;gap:6px;line-height:1.3;min-height:32px;text-align:right;border:1px solid transparent;border-radius:5px;font-size:14px;background:transparent}.row span:first-child{text-align:left}
+.row[aria-pressed=true]{color:var(--ink);background:#dceee8;border:1px solid var(--mint)}
+.track{height:13px;background:#eef0ed;border-radius:3px}.fill{height:100%;background:var(--mint);border-radius:3px;min-width:0}.row[aria-pressed=true] .fill{background:var(--clay)}.charts{display:grid;grid-template-columns:1.03fr 1fr;gap:2rem;margin:1.3rem 0 0}.charts>div{min-width:0}.tablehead{border-bottom:1px solid var(--edge);font-weight:600;color:var(--fog);margin-top:.6rem}
+#detail{align-self:start;position:sticky;top:12px;padding:1.4rem;border-top:4px solid var(--mint);background:white;box-shadow:0 4px 14px #1838450a}
+#detail p{margin:.6rem 0}.number{font:600 clamp(1.9rem,3.1vw,2.8rem)/1.2 Georgia,serif;letter-spacing:-.025em}
+dl{display:grid;grid-template-columns:1fr auto;gap:.6rem;border-block:1px solid var(--edge);padding:1rem 0;font-size:15px}dd{margin:0;text-align:right}code{font:14px/1.5 Consolas,monospace;word-break:break-all}
+footer{padding:1rem 0 1.7rem;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:760px){.flex,.charts{grid-template-columns:1fr;gap:1rem}.charts #detail{position:static;grid-row:1}.chartcol{grid-row:2}.plate,.figure,#detail{padding:1.1rem}body{font-size:15px}.groups{gap:.3rem}header{font-size:.8rem}#rules button{padding:.35rem .55rem}#moves button{padding:.4rem .56rem}.hero{padding-top:1.4rem}#chart{max-height:29rem;overflow:auto}dl{font-size:14px}.row{grid-template-columns:2rem 2rem minmax(10px,1fr) 4rem}}
+</style><style>
+.edition-switch{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;width:100%;padding:10px max(14px,calc((100% - 70rem) / 2));font:500 14px/1.45 system-ui,sans-serif;letter-spacing:0;color:#19424b;background:#ecf4f3;border-bottom:1px solid #c6d9d8}
+.edition-switch span{font-weight:650;margin-right:auto}
+.edition-switch a{display:inline-block;color:#07545b;text-underline-offset:.2em;font-weight:600}
+html[lang=en] h1,html[lang=en] h2,html[lang=en] h3{text-wrap:balance;letter-spacing:-.021em;line-height:1.16;overflow-wrap:break-word}
+html[lang=en] button{letter-spacing:normal;line-height:1.25;overflow-wrap:break-word;white-space:normal}
+html[lang=en] p{letter-spacing:normal}
+html[lang=en] strong,html[lang=en] dd,html[lang=en] div,html[lang=en] header,html[lang=en] span{overflow-wrap:break-word}
+@media(max-width:570px){html[lang=en] h1{font-size:clamp(1.62rem,7.4vw,2.5rem)}
+html[lang=en] h2{font-size:1.15rem}html[lang=en] select{min-width:0;max-width:100%}
+html[lang=en] .edition-switch{gap:5px 14px;font-size:13px}}
+@media print{.edition-switch{display:none}}
+</style><style>.row.tablehead span{white-space:nowrap} .row.tablehead{font-variant-numeric:tabular-nums}</style><style>.hs-help{font:15px/1.5 system-ui,sans-serif;display:block;margin:0 auto;max-width:72rem;box-sizing:border-box;padding:0 1rem;background:#f0f6f5;color:#153d43;border-bottom:1px solid #c0d5d1;text-align:left}.hs-help>summary{cursor:pointer;font-size:.88rem;font-weight:600;display:list-item;padding:.63em 0;letter-spacing:.015em;color:#065f57}.hs-help p{font:inherit;max-width:76ch;margin:.25em 0 .8em;color:inherit}.hs-help dl{display:grid;gap:.5rem 1.4rem;margin:0;padding:0 0 1em;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr))}.hs-help dl>div{border-top:1px solid #cee0dd;padding:.4em 0}.hs-help dt{display:block;font:500 .82rem/1.4 system-ui,sans-serif;color:#496870}.hs-help dd{margin:.1em 0;font:inherit;color:inherit}.hs-help strong{color:#12333b;font-size:1.08em}@media print{.hs-help{display:none}}</style>
+
+
+<header><b>HIKARU NAKASHIMA / MATHEMATICS</b><span>Interactive figure · 31 December 2026</span></header>
+<div class="edition-switch"><span>C8 · Interactive figure</span><a href="../../index.html#appendix">All figures</a><a href="turns.html" lang="ja" hreflang="ja">日本語</a></div><main>
+<div class="hero"><h1>Two triples of labels</h1>
+<p class="intro">Thirteen axis-parallel unit squares move in a 4 × 4 box. We identify labellings by cycling two triples X and Y. The configuration space changes dramatically when the triples may turn independently instead of in step.</p></div>
+<div id="rules" role="group" aria-label="Choose a relabelling rule"></div>
+<div class="flex">
+<div class="figure"><div id="board" role="img"></div><div class="wrap" id="moves"></div>
+<div class="notes">The buttons permute labels.<br>The tiles stay in place.</div></div>
+<div class="plate" aria-live="polite">
+<div class="label">Torsion in degree 2</div><div class="groups">
+<div><small>Order 3</small><b id="nu"></b><small>copies of ℤ/3</small></div>
+<div><small>Order 2</small><b id="k"></b><small>copies of ℤ/2</small></div></div>
+<h2 id="subtitle"></h2><p id="story"></p><p id="eq"></p><div id="caption" class="notes"></div>
+</div></div>
+<div class="explain"><p><b>What the numbers mean</b> A class of order 3 is represented by a cycle that becomes a boundary when added to itself three times, but is not itself a boundary. We count independent cyclic factors. Allowing either triple to turn alone removes the coupling between the two ends.</p>
+<p class="notes">The last two choices use the same permutation group. With signed coefficients, a loop that induces an odd permutation on one triple reverses the sign of the coefficient. Its permutation on the six labels together is even.</p></div>
+<section>
+<h2>All 36 conjugacy classes of 3-subgroups</h2>
+<p>We identify subgroups that agree after relabelling. The table uses ordinary integral coefficients. Choose a row to see the torsion calculation and the free rank in each degree.</p>
+<div class="charts"><div class="chartcol">
+<label>Group order <select id="limit"><option value="0">All</option><option>1</option><option>3</option><option>9</option><option>27</option><option>81</option><option>243</option></select></label>
+<div class="row tablehead"><span>Row</span><span title="Group order">|G|</span><span>Order 3</span><span>Count</span></div>
+<div id="chart"></div></div>
+<div id="detail" aria-live="polite"></div></div>
+<p class="notes">The maximum with ordinary coefficients is 50,400. Edges represent intersections where rotations at the two ends are linked. Vertices represent the adjacent regions. For all 36 classes the signs can be chosen consistently in each connected component. The number of order-3 factors is edges minus vertices plus components.</p>
+</section>
+</main><footer><span>Hikaru Nakashima · Interactive figure</span><span>Paper · Torsion from relabelling thirteen hard squares</span></footer>
+<script>
+'use strict';
+const data=[{"id":1,"order":1,"orbits":"-","base":"-","lift":"-","in_sylow":1,"b1":78,"h1_three":0,"h1_nine":0,"b2":185197309517,"h2_three":0,"b3":4613706240,"edges":0,"vertices":0,"components":0,"balanced":0},{"id":2,"order":3,"orbits":"3","base":"0001","lift":"-","in_sylow":4,"b1":56,"h1_three":1,"h1_nine":0,"b2":61751884855,"h2_three":0,"b3":1557350400,"edges":0,"vertices":0,"components":0,"balanced":0},{"id":3,"order":3,"orbits":"3.3","base":"0011","lift":"-","in_sylow":12,"b1":40,"h1_three":1,"h1_nine":0,"b2":61732550055,"h2_three":50400,"b3":1538015616,"edges":53760,"vertices":4480,"components":1120,"balanced":1120},{"id":4,"order":3,"orbits":"3.3.3","base":"0111","lift":"-","in_sylow":25,"b1":30,"h1_three":1,"h1_nine":0,"b2":61732434077,"h2_three":4420,"b3":1537899648,"edges":4608,"vertices":192,"components":4,"balanced":4},{"id":5,"order":3,"orbits":"3.3.3.3","base":"1111","lift":"-","in_sylow":26,"b1":26,"h1_three":1,"h1_nine":0,"b2":61732436761,"h2_three":0,"b3":1537902336,"edges":0,"vertices":0,"components":0,"balanced":0},{"id":6,"order":9,"orbits":"3.3","base":"0001/0010","lift":"-","in_sylow":6,"b1":38,"h1_three":2,"h1_nine":0,"b2":20590520101,"h2_three":0,"b3":525675264,"edges":0,"vertices":0,"components":0,"balanced":0},{"id":7,"order":9,"orbits":"3.3.3","base":"0001/0110","lift":"-","in_sylow":24,"b1":26,"h1_three":2,"h1_nine":0,"b2":20583997849,"h2_three":17504,"b3":519153024,"edges":18944,"vertices":1920,"components":480,"balanced":480},{"id":8,"order":9,"orbits":"3.3.3","base":"0011/0101","lift":"-","in_sylow":16,"b1":24,"h1_three":2,"h1_nine":0,"b2":20577591575,"h2_three":48640,"b3":512746752,"edges":52224,"vertices":4608,"components":1024,"balanced":1024},{"id":9,"order":9,"orbits":"3.3.3.3","base":"0001/1110","lift":"-","in_sylow":25,"b1":20,"h1_three":2,"h1_nine":0,"b2":20583960979,"h2_three":1348,"b3":519116160,"edges":1536,"vertices":192,"components":4,"balanced":4},{"id":10,"order":9,"orbits":"3.3.3.3","base":"0011/1101","lift":"-","in_sylow":48,"b1":16,"h1_three":2,"h1_nine":0,"b2":20577515151,"h2_three":19618,"b3":512670336,"edges":20992,"vertices":1728,"components":354,"balanced":354},{"id":11,"order":9,"orbits":"3.3.3.3","base":"0011/1100","lift":"-","in_sylow":12,"b1":18,"h1_three":2,"h1_nine":0,"b2":20577554705,"h2_three":33488,"b3":512709888,"edges":35840,"vertices":3072,"components":720,"balanced":720},{"id":12,"order":9,"orbits":"3.3.3.3","base":"0111/1012","lift":"-","in_sylow":8,"b1":14,"h1_three":2,"h1_nine":0,"b2":20577475597,"h2_three":5762,"b3":512630784,"edges":6144,"vertices":384,"components":2,"balanced":2},{"id":13,"order":9,"orbits":"9","base":"1110","lift":"0220","in_sylow":6,"b1":14,"h1_three":0,"h1_nine":1,"b2":20577478029,"h2_three":1476,"b3":512633216,"edges":1536,"vertices":64,"components":4,"balanced":4},{"id":14,"order":9,"orbits":"9","base":"1110","lift":"0000","in_sylow":3,"b1":14,"h1_three":2,"h1_nine":0,"b2":20577475597,"h2_three":5904,"b3":512630784,"edges":6144,"vertices":256,"components":16,"balanced":16},{"id":15,"order":9,"orbits":"9.3","base":"1110","lift":"0001","in_sylow":24,"b1":10,"h1_three":2,"h1_nine":0,"b2":20577478281,"h2_three":1476,"b3":512633472,"edges":1536,"vertices":64,"components":4,"balanced":4},{"id":16,"order":9,"orbits":"9.3","base":"1110","lift":"0221","in_sylow":12,"b1":10,"h1_three":0,"h1_nine":1,"b2":20577478025,"h2_three":1476,"b3":512633216,"edges":1536,"vertices":64,"components":4,"balanced":4},{"id":17,"order":27,"orbits":"3.3.3","base":"0001/0010/0100","lift":"-","in_sylow":4,"b1":24,"h1_three":3,"h1_nine":0,"b2":6865717015,"h2_three":0,"b3":177435392,"edges":0,"vertices":0,"components":0,"balanced":0},{"id":18,"order":27,"orbits":"3.3.3.3","base":"0001/0110/1010","lift":"-","in_sylow":16,"b1":14,"h1_three":3,"h1_nine":0,"b2":6861356557,"h2_three":16928,"b3":173074944,"edges":18432,"vertices":1920,"components":416,"balanced":416},{"id":19,"order":27,"orbits":"3.3.3.3","base":"0001/0010/1100","lift":"-","in_sylow":12,"b1":16,"h1_three":3,"h1_nine":0,"b2":6863518351,"h2_three":5984,"b3":175236736,"edges":6656,"vertices":896,"components":224,"balanced":224},{"id":20,"order":27,"orbits":"3.3.3.3","base":"0011/0101/1001","lift":"-","in_sylow":8,"b1":14,"h1_three":3,"h1_nine":0,"b2":6859234317,"h2_three":31360,"b3":170952704,"edges":33792,"vertices":3072,"components":640,"balanced":640},{"id":21,"order":27,"orbits":"9","base":"0120/1020","lift":"0010","in_sylow":2,"b1":12,"h1_three":2,"h1_nine":0,"b2":6859197195,"h2_three":16256,"b3":170915584,"edges":17408,"vertices":1536,"components":384,"balanced":384},{"id":22,"order":27,"orbits":"9","base":"0120/1020","lift":"0000","in_sylow":1,"b1":12,"h1_three":2,"h1_nine":0,"b2":6859194763,"h2_three":20684,"b3":170913152,"edges":22016,"vertices":1728,"components":396,"balanced":396},{"id":23,"order":27,"orbits":"9.3","base":"0001/1110","lift":"0220","in_sylow":6,"b1":8,"h1_three":1,"h1_nine":1,"b2":6861320327,"h2_three":452,"b3":173038720,"edges":512,"vertices":64,"components":4,"balanced":4},{"id":24,"order":27,"orbits":"9.3","base":"0001/1110","lift":"0000","in_sylow":3,"b1":8,"h1_three":3,"h1_nine":0,"b2":6861319687,"h2_three":1808,"b3":173038080,"edges":2048,"vertices":256,"components":16,"balanced":16},{"id":25,"order":27,"orbits":"9.3","base":"0120/1020","lift":"0001","in_sylow":2,"b1":8,"h1_three":2,"h1_nine":0,"b2":6859197447,"h2_three":16224,"b3":170915840,"edges":17408,"vertices":1536,"components":352,"balanced":352},{"id":26,"order":27,"orbits":"9.3","base":"0120/1020","lift":"0011","in_sylow":4,"b1":8,"h1_three":2,"h1_nine":0,"b2":6859197191,"h2_three":16224,"b3":170915584,"edges":17408,"vertices":1536,"components":352,"balanced":352},{"id":27,"order":27,"orbits":"9.3","base":"0121/1022","lift":"0011","in_sylow":12,"b1":6,"h1_three":2,"h1_nine":0,"b2":6859158533,"h2_three":1922,"b3":170876928,"edges":2048,"vertices":128,"components":2,"balanced":2},{"id":28,"order":27,"orbits":"9.3","base":"0121/1022","lift":"0000","in_sylow":6,"b1":6,"h1_three":2,"h1_nine":0,"b2":6859157893,"h2_three":3398,"b3":170876288,"edges":3584,"vertices":192,"components":6,"balanced":6},{"id":29,"order":81,"orbits":"3.3.3.3","base":"0001/0010/0100/1000","lift":"-","in_sylow":1,"b1":14,"h1_three":4,"h1_nine":0,"b2":2289316877,"h2_three":0,"b3":59889664,"edges":0,"vertices":0,"components":0,"balanced":0},{"id":30,"order":81,"orbits":"9","base":"0010/0100/1000","lift":"0000","in_sylow":1,"b1":12,"h1_three":2,"h1_nine":0,"b2":2288571531,"h2_three":1476,"b3":59144320,"edges":1536,"vertices":64,"components":4,"balanced":4},{"id":31,"order":81,"orbits":"9.3","base":"0001/0120/1020","lift":"0010","in_sylow":2,"b1":6,"h1_three":3,"h1_nine":0,"b2":2287118853,"h2_three":5664,"b3":57691648,"edges":6144,"vertices":640,"components":160,"balanced":160},{"id":32,"order":81,"orbits":"9.3","base":"0001/0120/1020","lift":"0000","in_sylow":1,"b1":6,"h1_three":3,"h1_nine":0,"b2":2287118213,"h2_three":7020,"b3":57691008,"edges":7680,"vertices":832,"components":172,"balanced":172},{"id":33,"order":81,"orbits":"9.3","base":"0010/0100/1000","lift":"0001","in_sylow":2,"b1":8,"h1_three":2,"h1_nine":0,"b2":2288572423,"h2_three":0,"b3":59145216,"edges":0,"vertices":0,"components":0,"balanced":0},{"id":34,"order":81,"orbits":"9.3","base":"0011/0101/1001","lift":"0001","in_sylow":4,"b1":6,"h1_three":2,"h1_nine":0,"b2":2286411525,"h2_three":10464,"b3":56984320,"edges":11264,"vertices":1024,"components":224,"balanced":224},{"id":35,"order":81,"orbits":"9.3","base":"0011/0101/1001","lift":"0000","in_sylow":2,"b1":6,"h1_three":2,"h1_nine":0,"b2":2286410629,"h2_three":11940,"b3":56983424,"edges":12800,"vertices":1088,"components":228,"balanced":228},{"id":36,"order":243,"orbits":"9.3","base":"0001/0010/0100/1000","lift":"0000","in_sylow":1,"b1":6,"h1_three":3,"h1_nine":0,"b2":763105413,"h2_three":452,"b3":19963008,"edges":512,"vertices":64,"components":4,"balanced":4}];
+const fmt=x=>Number(x).toLocaleString('en-US'), id=x=>document.getElementById(x);
+const modes=[
+ ['All distinct',0,0,'Keep all thirteen labels','We identify no two labels. The second homology of the labelled space is free abelian.','0','Degree 1 has one factor of order 2.'],
+ ['X only',0,0,'Cycle just one triple','Cycling X1, X2 and X3 alone does not couple the rotations at the two ends. No factors of order 3 arise.','0','See row 2.'],
+ ['In step',50400,0,'Advance both triples one place together','The two rotations are linked. The graph has 1,120 components, each with 4 vertices and 48 edges.','1,120 × (48 − 4 + 1) = 50,400','This is the largest value among all relabellings with ordinary coefficients. See row 3.'],
+ ['Independently',0,0,'Cycle X and Y separately','Now either triple can also turn on its own. The rotations are independent, so there are no order-3 factors.','0','See row 6.'],
+ ['Same permutation',24640,0,'Apply the same permutation to both triples','As well as cycling together, the triples can swap their second and third labels simultaneously. We count the invariant part in each component.','1,120 × 22 = 24,640','The group has order 6, outside the table below.'],
+ ['Same permutation, signed',25760,53760,'Change the coefficient system on the same space','Here we take the part that changes sign under a simultaneous swap. Each component contributes 23 factors of order 3. Factors of order 2 occur as well.','1,120 × 23 = 25,760','This maximizes both the combined number of factors of orders 2 and 3 and the size of the torsion subgroup.']
+];
+let state=2,x=[1,2,3],y=[1,2,3],current=3;
+function board(){
+ const a=['1','2','', 'Y'+y[0],'3','4','Y'+y[2],'Y'+y[1],'','X'+x[0],'','5','X'+x[2],'X'+x[1],'7','6'];
+ id('board').innerHTML=a.map(q=>'<div class="'+(!q?'none':q[0]==='X'?'x':q[0]==='Y'?'y':'')+'">'+(q||'○')+'</div>').join('');
+ id('board').setAttribute('aria-label','By rows, from the top left · '+a.map(q=>q||'empty').join(', '));
+}
+function turn(t){t.push(t.shift())}
+function flip(t){for(let i=0;i<t.length;i++)if(t[i]!==1)t[i]=5-t[i]}
+function choose(m){
+ state=m;x=[1,2,3];y=[1,2,3];board();
+ [...id('rules').children].forEach((a,i)=>a.setAttribute('aria-pressed',i===m));
+ const tags=['nu','k','subtitle','story','eq','caption'];
+ tags.forEach((k,i)=>id(k).textContent=i<2?fmt(modes[m][i+1]):modes[m][i+1]);
+ let ops=m===0?[]:m===1?['Cycle X']:m===3?['Cycle X','Cycle Y']:['In step'];
+ if(m>=4)ops.push('Swap 2 and 3');if(ops.length)ops.push('Reset');
+ id('moves').replaceChildren();
+ for(const v of ops){let q=document.createElement('button');q.textContent=v;
+ q.onclick=()=>{if(v==='Reset'){x=[1,2,3];y=[1,2,3]}else if(v==='Swap 2 and 3'){flip(x);flip(y)}else{if(v!=='Cycle Y')turn(x);if(v!=='Cycle X')turn(y)}board()};id('moves').append(q)}
+ if(m<4){id('limit').value=0;current=[1,2,3,6][m];render()}
+}
+function show(r){
+ current=r.id;
+ for(const a of id('chart').children)a.setAttribute('aria-pressed',Number(a.dataset.val)===r.id);
+ const keys=[['Degree 0',1],['Degree 1',r.b1],['Degree 2',r.b2],['Degree 3',r.b3]];
+ let generator=r.base==='-'?'none':r.base.split('/').join(', ');
+ if(r.lift!=='-')generator+=' and '+r.lift+'c';
+ id('detail').innerHTML='<div class="label">Row '+r.id+' · group order '+r.order+'</div><div class="number">'+fmt(r.h2_three)+' <span style="font-size:16px">copies of ℤ/3</span></div><p>'+fmt(r.edges)+' edges − '+fmt(r.vertices)+' vertices + '+fmt(r.components)+' components</p><dl>'+keys.map(([a,b])=>'<dt>'+a+' · free rank</dt><dd>'+fmt(b)+'</dd>').join('')+'</dl><p>Degree 1 torsion · ℤ/2'+(r.h1_three?' ⊕ (ℤ/3)<sup>'+r.h1_three+'</sup>':'')+(r.h1_nine?' ⊕ (ℤ/9)<sup>'+r.h1_nine+'</sup>':'')+'</p><p class="notes">In degree 2 the displayed factors of order 3 account for all torsion. Degree 3 is torsion-free. The groups vanish in degrees 4 and above.</p><p class="notes">Generators <code>'+generator+'</code><br>The 4 digits count turns in the four triples, in order. The extra c permutes the first three triples cyclically as units. See the conventions in Section 18 and the following sections.</p>';
+}
+function render(){
+ const d=Number(id('limit').value),rows=data.filter(a=>!d||a.order===d);
+ id('chart').replaceChildren();
+ for(const row of rows){
+  const b=document.createElement('button');b.className='row';b.dataset.val=row.id;
+  b.innerHTML='<span>'+row.id+'</span><span>'+row.order+'</span><span class="track"><div class="fill" style="width:'+(row.h2_three/504)+'%"></div></span><b>'+fmt(row.h2_three)+'</b>';
+  b.setAttribute('aria-label','Row '+row.id+', group order '+row.order+', factors of order 3 · '+row.h2_three+' ');
+  b.onclick=()=>show(row);id('chart').append(b);
+ }
+ show(rows.find(a=>a.id===current)||rows[0])
+}
+id('limit').onchange=render;
+modes.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[0];b.onclick=()=>choose(i);id('rules').append(b)});
+choose(2);
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="turns.pdf">C8 · Paper (PDF)</a><a style="color:#135868" href="../../CONTENTS.md">Contents</a><a style="color:#135868" href="../../figures.html#C8">English guide</a></div></html>

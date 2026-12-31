@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "For an individual result please cite the paper listed in CONTENTS.md. For a calculation include the edition and archive digest."
+type: software
+title: "Verification software for Hard squares and configuration spaces"
+authors:
+  - family-names: "Nakashima"
+    given-names: "Hikaru"
+version: "2026-v15"
+keywords:
+  - configuration spaces
+  - hard squares
+  - algebraic topology
+  - Lean 4
+  - computational geometry
+preferred-citation:
+  type: unpublished
+  authors:
+    - family-names: "Nakashima"
+      given-names: "Hikaru"
+  title: "Hard squares and configuration spaces"
+  year: 2026
+  notes: "Collected preprints, edition 2026-v15, 31 December 2026. Cite individual papers by full title using CITATIONS.bib."

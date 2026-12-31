@@ -1,0 +1,52 @@
+Scope obstruction compact 7 modules plus entry point. 13 theorems.
+Lean (version 4.37.0-rc1, x86_64-w64-windows-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)
+Checked OpenSquares 3.84
+
+Checked PrizeQuestions 5.89
+
+Checked Touching 9.7
+'OpenSquares.wall_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.pair_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.fits_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.same_question12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpenSquares.same_question13' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked Conventions 4.69
+'FourByFourQuestion.wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.touching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.labels_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.no_target_wall' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked SquareMoves 15.0
+Checked SquaredThirteen 49.58
+Checked Coordinates 7.2
+'FourByFourQuestion.integral_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FourByFourQuestion.sameMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+Checked CheckQuestions 3.38
+LEAN PASS seconds 99.28
+Exporting 13 theorems.
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '0b77e12952ad39077d80d8bd6b66d601f225c321', 'version': '4.37.0-rc1'}}
+SHA256 9aa86b20013b7332d4267b28a11b1af6af20ef32f8eed6c540f975e2fe5e3981 bytes 157130539
+declaration records {'meta': 1, 'inductive': 869, 'def': 7316, 'thm': 18537, 'axiom': 3, 'quot': 4, 'opaque': 2}
+axioms ['Classical.choice', 'Quot.sound', 'propext'] opaque ['Lean.opaqueId', 'String.Internal.append']
+targets 13
+OpenSquares.wall_test
+OpenSquares.pair_test
+OpenSquares.fits_iff
+OpenSquares.fits_eq
+OpenSquares.same_question12
+OpenSquares.same_question13
+FourByFourQuestion.labels_matter
+FourByFourQuestion.diagonal
+FourByFourQuestion.no_target_wall
+FourByFourQuestion.gaps
+FourByFourQuestion.recover_corner
+FourByFourQuestion.sameMap
+FourByFourQuestion.integral_obstruction
+checked 26728 declarations
+
+SECOND KERNEL PASS
+TOTAL seconds 168.48

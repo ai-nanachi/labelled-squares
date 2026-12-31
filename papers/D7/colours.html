@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ja"><head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11枚の正方形と12の候補 | Hikaru Nakashima</title>
+<style>
+:root{--ink:#143342;--tone:#496572;--sea:#00675b;--pale:#e7f3ed;--sand:#f6f5f0;--line:#cedbd8;--rust:#a53e16;--terra:#fae7db}
+*{box-sizing:border-box}body{margin:0;background:var(--sand);color:var(--ink);font:15px/1.7 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1110px;margin:auto;padding:20px 28px 36px}
+header,footer,.mini,.actions,.stages{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px}
+header,footer{font-size:13px;font-weight:650;color:var(--tone);border-bottom:1px solid var(--line);padding-bottom:14px}
+footer{border-bottom:0;border-top:1px solid var(--line);margin-top:24px;padding:18px 0}
+a{color:var(--sea);font-weight:700;text-underline-offset:.21em}
+h1{font-size:clamp(26px,3.3vw,40px);line-height:1.28;letter-spacing:-.025em;margin:28px 0 9px}
+h2{font-size:20px;line-height:1.45;margin:0 0 7px}h3{font-size:16px;margin:0 0 10px}
+p{margin:5px 0 11px}small,.note{color:var(--tone);font-size:13px}strong{color:var(--sea)}.intro{max-width:63rem;margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:.11em;font-weight:800;text-transform:uppercase;color:var(--sea)}
+button,select,input{background:#fff;color:var(--ink);border:1px solid #93b1b3;border-radius:9px;padding:9px 12px;font:inherit;cursor:pointer;font-size:14px;line-height:1.4;min-height:42px;min-width:0}
+button:hover,select:hover,input:hover{border-color:var(--sea);background:#eff8f4}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #eb7d31;outline-offset:3px}button[aria-pressed="true"]{background:var(--sea);color:white;border-color:var(--sea)}
+.grid{display:grid;grid-template-columns:1.19fr 1fr;gap:17px;align-items:stretch;margin-top:18px}
+section,aside{padding:22px 25px;min-width:0;background:#fff;border-radius:17px;border:1px solid var(--line)}.grid>aside{background:#153844;color:#fff;border-color:#153844;display:flex;flex-direction:column}
+aside .eyebrow{color:#b6e9dc}aside .note,aside small{color:#d1e2e5}
+#group{font:clamp(24px,3.6vw,39px)/1.45 Cambria,Georgia,serif;overflow-wrap:anywhere;margin:22px 0 6px}
+sup{vertical-align:super;font-size:.62em;line-height:0}#explain{font-size:15px;min-height:54px;margin-top:9px}
+.flaggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 20px}
+.flaggrid button{text-align:left;font-weight:650;display:grid;gap:5px;padding:11px 12px}.flaggrid button span{display:block;opacity:.94;font-size:12px;font-weight:500}.flaggrid button b{font-family:Cambria,Georgia,serif;font-weight:600;font-size:17px}
+#pair{display:flex;gap:8px;flex-wrap:wrap}#pair button{flex:1 1 132px}
+.factors{padding:12px 0 0;display:grid;gap:10px;grid-template-columns:1fr 1fr}.factors div{background:#244b56;padding:13px 15px;border-radius:10px}.factors b{display:block;font-size:22px;color:#fff}.factors span{font-size:13px;color:#ceeee6}.caption{border-top:1px solid #4e6d75;margin-top:auto;padding-top:14px}
+section.wide{margin-top:17px}.test{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:26px}.test .pad{background:#f1f5f4;border-radius:12px;padding:17px}
+label{display:grid;gap:6px;font-weight:650;font-size:14px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}input{width:100%;font-weight:600;cursor:text;background:white}.result{font:600 20px/1.5 Georgia,serif;color:var(--sea);margin:14px 0 4px}#ex{margin-bottom:0;min-height:50px}
+blockquote{margin:13px 0 0;border-left:4px solid var(--rust);padding:12px 15px;background:#fdf3ed;color:#753817;font-size:14px}#names{display:grid;grid-template-columns:repeat(11,1fr);gap:5px;margin:12px 0 5px}#names button{padding:7px 0;font-weight:750;border-radius:50%;min-height:0;aspect-ratio:1}#names button[aria-pressed=true]{background:var(--ink);border-color:var(--ink)}#names .chosen{box-shadow:0 0 0 3px #dca369 inset}#tagnote{min-height:44px}
+#trip{display:flex;flex-wrap:wrap;gap:9px;align-items:center}#trip button{min-width:52px}.display{border-radius:12px;background:var(--pale);padding:16px;margin-top:10px}#chi{font:700 25px/1.3 Georgia,serif;color:var(--sea)}
+.eq{font:18px/1.65 Cambria,Georgia,serif;margin:12px 0}.eq span{display:inline-block;white-space:nowrap;margin-right:8px}
+@media(max-width:815px){.grid,.test{grid-template-columns:1fr}.test{gap:14px}main{padding:14px 16px 26px}#names{grid-template-columns:repeat(11,minmax(20px,48px))}.grid>aside{gap:6px}.caption{margin-top:12px}#group{margin:8px 0}.intro{font-size:14px}}
+@media(max-width:480px){main{padding:12px 10px}section,aside{padding:16px 15px}h2{font-size:18px}.flaggrid button{padding:9px 10px}.flaggrid button b{font-size:15px}#names{grid-template-columns:repeat(6,1fr);gap:9px}.fields{gap:7px}.actions{gap:7px}.actions button{padding:6px 10px}header{font-size:12px}.factors div{padding:9px}.test .pad{padding:12px}}
+</style></head>
+<body><main>
+<header><span>HARD SQUARES　 /　 D7</span><div class="actions"><a href="colours.pdf" data-e="Paper · 23 pp.">論文 PDF · 23頁</a><button type="button" id="lang">English</button></div></header>
+<h1 data-e="Eleven squares, twelve possible groups">11枚の正方形と12の候補</h1>
+<p class="intro" data-e="Which three-dimensional cycles of points can be realized by moving eleven labelled unit squares in a four-by-four box? This figure isolates the part of the discrepancy at the prime three. The full geometric answer is still open.">4×4の箱で、名前を付けた11枚の単位正方形を動かします。中心点だけの空間で許される3次元のサイクルのうち、正方形では実現できないものはどれでしょう。ここでは、その差のうち3の累乗に関わる部分を調べます。実際の群は未決です。</p>
+<div class="grid">
+<section>
+ <div class="eyebrow" data-e="01  /  Theorem 11">01　 /　 定理11</div>
+ <h2 data-e="Choose the first successful test">最初に成功する検査を選ぶ</h2>
+ <p class="note" data-e="Work down the six choices in numerical order. A positive test needs one genuine cycle. A negative test needs a proof for all cycles on that quotient.">番号順に調べます。成功には条件を満たす実際のサイクルが一つ必要です。失敗の確定には、その空間の全サイクルについての証明が必要です。</p>
+ <div id="layer" class="flaggrid"></div>
+ <h3 data-e="Independent pair test">独立のペア検査</h3>
+ <div id="pair"></div>
+</section>
+<aside>
+ <div class="eyebrow" data-e="Conditional result">仮定を置いた場合の結論</div>
+ <div aria-live="polite"><div id="group"></div><div class="note" id="power"></div><div class="factors" id="stats"></div><p id="explain"></p></div>
+ <p class="note caption" data-e="The twelve choices are algebraic possibilities. The switches illustrate the theorem. They do not provide cycles in the square space.">選べる12通りは代数的な候補です。ボタンは判定定理の読み方を示します。これらの選択で正方形の運動が得られるわけではありません。</p>
+</aside></div>
+<section class="wide">
+ <div class="eyebrow" data-e="02  /  Four readings and one more">02　 /　 4個の読みと追加の1個</div>
+ <div class="test"><div>
+ <h2 data-e="Where the tests come from">判定に必要な五つの値</h2>
+ <p data-e="Keep the two blocks 0–4 and 5–9 separate, with 10 fixed. Allow affine permutations modulo five in each block. Sum all lifts of a cycle to the labelled space. Four signed counts of angular products give the coordinates.">0〜4と5〜9を別々の組にし、10を固定します。各組で5を法とするアフィン変換を許し、サイクルの持ち上げをすべて加えます。角度の積を符号付きで読むと、四つの座標が得られます。</p>
+ <div class="eq"><span>x₁ = S₀(1, 2, 10)</span> <span>x₂ = S₅(6, 7, 10)</span><br><span>y₁ = S₀(5, 1, 10)</span> <span>y₂ = S₅(0, 6, 10)</span></div>
+ <p class="note" data-e="The fifth reading r uses blocks of sizes 3, 3, 3 and 2. Evaluate with the centre in the first block and a different leaf in each of the three large blocks, in order.">五つ目の r は、3・3・3・2の分け方で測ります。中心を最初の組から、葉を三つの大きな組から順番に選び、全て別の名前を使います。</p>
+ <div class="eq"><span>p = x₁ + x₂ − y₁ − y₂</span> <span>q = x₁ − x₂</span><br><span>h = x₁ + x₂</span> <span>s = y₁ − y₂</span></div>
+ </div>
+ <div class="pad">
+ <h3 data-e="A shorter test for the multiplier">倍率だけを調べる短い検査</h3>
+ <p data-e="Now allow the two five-name blocks to be exchanged as well. Write x = x₁ = x₂ and y = y₁ = y₂. Try illustrative integers below.">さらに二つの組の交換も許すと、x = x₁ = x₂、y = y₁ = y₂ となります。下の数値は計算のための仮例です。</p>
+ <div class="fields"><label>x<input id="x" value="20" inputmode="numeric" maxlength="32" spellcheck="false"></label><label>y<input id="y" value="8" inputmode="numeric" maxlength="32" spellcheck="false"></label></div>
+ <div class="actions" style="margin-top:9px"><button id="example" data-e="Different residues">剰余が違う例</button><button id="equal" data-e="Equal residues">剰余が一致する例</button></div>
+ <div aria-live="polite"><div class="result" id="out"></div><p id="ex"></p></div>
+ <blockquote data-e="D6 supplies the bound 144. D14 reduces it to 36. A multiplier of 48 works exactly when at least one genuine transfer has different residues modulo nine. A single equality cannot settle this.">D6では144倍、後続のD14では36倍で十分です。実際の転送で剰余が一度でも違えば48倍で足り、逆も成り立ちます。1例の一致からは判定できません。</blockquote>
+ </div></div>
+</section>
+<section class="wide">
+<div class="eyebrow" data-e="03  /  The affine rule modulo eleven">03　 /　 11を法とする選び方</div>
+<div class="test"><div><h2 data-e="Which name gets the tag?">どの名前に印を付けるか</h2>
+<p data-e="Choose three names one at a time. On {0,1,2} mark 1. On {0,1,3} mark 0. Affine changes of coordinates modulo eleven carry the two rules to all 165 triples.">三つの名前を選びます。{0,1,2} では 1、{0,1,3} では 0 に印を付けます。11を法とするアフィン変換で、この二つの規則が全165組に広がります。</p>
+<div id="names"></div><p id="tagnote" class="note"></p></div>
+<div><h3 data-e="Select the tag of a flag">旗のタグを選ぶ</h3><div id="trip"></div>
+<div class="display" aria-live="polite"><div id="chi"></div><p id="which"></p></div>
+<p class="note" data-e="The three possible weights sum to zero. The nine weights at any fixed pair also sum to zero. The sum defines an integer test on star tables. See §§10–11 of the paper.">三つの重みの和は0です。どのペアを固定しても残る九つの重みの和は0です。そのため、重みの合計は星型の表に対する整数の検査になります。本文10〜11節を参照してください。</p></div></div></section>
+<footer><span>Hikaru Nakashima · 2026</span><a href="colours.pdf#page=21" data-e="See the decision table · p. 21">判定表を見る · 21頁</a></footer>
+</main>
+<script>
+"use strict";
+const by=id=>document.getElementById(id);
+const words=[...document.querySelectorAll('[data-e]')].map(e=>[e,e.textContent,e.dataset.e]);
+let en=false,choice=4,pair=0;
+const say=(j,e)=>en?e:j;
+const criteria=['p ≢ 0 (mod 3)','q ≢ 0 (mod 3)','h ≢ 0 (mod 3)','r ≢ 0 (mod 3)','p ≢ 0 (mod 9)','—'];
+const labels=[['全体','Full image'],['非常数の三つ組','Nonconstant triples'],['定数の三つ組','Constant triples'],['交代部分','Alternating part'],['中心の直線','Central line'],['全て失敗','All fail']];
+const exps=[0,1,110,111,231,230];
+function press(b,v){b.setAttribute('aria-pressed',v?'true':'false')}
+function button(p,id,text,fn){
+ const b=document.createElement('button');b.id=id;b.type='button';b.textContent=text;b.addEventListener('click',fn);p.append(b);return b
+}
+const layerBtns=criteria.map((criterion,k)=>button(by('layer'),'b'+k,criterion,()=>{choice=k;diagram()}));
+const pairBtns=[0,1].map(k=>button(by('pair'),'a'+k,'',()=>{pair=k;diagram()}));
+function diagram(){
+ layerBtns.forEach((b,k)=>{press(b,k===choice);b.innerHTML='<span>0'+(k+1)+'　'+say(...labels[k])+'</span><b>'+criteria[k]+'</b>'});
+ pairBtns.forEach((b,k)=>{press(b,k===pair);b.textContent=k?say('常に s ≡ 0','Always s ≡ 0'):say('ある s ≢ 0','Some s ≢ 0')});
+ const nine=choice===5,e=exps[choice]+45*pair;
+ let parts=[];if(nine)parts.push('ℤ/9');if(e)parts.push(e===1?'ℤ/3':'(ℤ/3)<sup>'+e+'</sup>');
+ by('group').innerHTML=parts.join(' ⊕ ')||'0';
+ by('power').innerHTML=say('位数 ','Group order ')+(e||nine?'3<sup>'+(e+(nine?2:0))+'</sup>':'1');
+ by('stats').innerHTML='<div><b>'+e+'</b><span>'+say('位数3の因子','Factors of order 3')+'</span></div><div><b>'+Number(nine)+'</b><span>'+say('位数9の因子','Factors of order 9')+'</span></div>';
+ by('explain').textContent=nine?say('この仮定では位数9の因子が残るので、48倍では足りません。','Under these assumptions a factor of order nine survives, so 48 does not suffice.'):e?say('この仮定では48倍で足ります。位数3の因子が残るため、16倍では足りません。','Then 48 suffices. A factor of order three remains, so 16 does not suffice.'):say('この仮定では3の部分が消え、16倍で足ります。2の部分の最小値は別の問題です。','Then the part at three vanishes and 16 suffices. The minimum at two is a separate question.');
+}
+function calc(){
+ const raw=['x','y'].map(t=>by(t).value.trim());
+ if(!raw.every(s=>/^-?[0-9]{1,32}$/.test(s))){by('out').textContent='—';by('ex').textContent=say('半角の整数を二つ入力してください。','Enter two integers.');return}
+ const [x,y]=raw.map(z=>BigInt(z)),r=((x-y)%9n+9n)%9n;
+ by('out').textContent='x − y ≡ '+r+' (mod 9)';
+ by('ex').textContent=(x%20n||y%4n)?say('この仮例は実際の転送が満たす必要条件（x は20の倍数、y は4の倍数）を外れます。','A genuine transfer requires x divisible by 20 and y divisible by 4. This example cannot occur.'):r?say('剰余が異なります。この値をもつ実際のサイクルがあれば、48倍で足ります。','The residues differ. A genuine cycle with these readings would prove that 48 suffices.'):say('剰余は一致します。この一例では、48倍が可能か判定できません。','Equal residues on this example alone leave the question open.');
+}
+by('x').oninput=by('y').oninput=calc;
+by('example').onclick=()=>{by('x').value='20';by('y').value='8';calc()};
+by('equal').onclick=()=>{by('x').value='20';by('y').value='20';calc()};
+const key=a=>a.slice().sort((x,y)=>x-y).join(',');
+const tags=new Map();
+for(let u=1;u<11;u++)for(let v=0;v<11;v++){
+ const f=i=>(u*i+v)%11;
+ for(const [names,t] of [[[0,1,2],1],[[0,1,3],0]]){
+  const k=key(names.map(f));if(tags.has(k)&&tags.get(k)!==f(t))throw Error('Ambiguous tag');tags.set(k,f(t));
+ }
+}
+if(tags.size!==165)throw Error('Missing triple');
+for(let i=0;i<11;i++)for(let j=0;j<i;j++){
+ let s=0;for(let t=0;t<11;t++)if(t!==i&&t!==j)s+=tags.get(key([i,j,t]))===t?-2:1;
+ if(s)throw Error('Pair sum');
+}
+let selected=[0,1,2],tag=1;
+const names=[...Array(11).keys()].map(i=>button(by('names'),'n'+i,String(i),()=>{
+ if(selected.includes(i))selected.splice(selected.indexOf(i),1);
+ else{if(selected.length===3)selected.shift();selected.push(i)}
+ if(!selected.includes(tag))tag=selected[0];flags();
+}));
+const choices=[0,1,2].map(i=>button(by('trip'),'t'+i,'',()=>{tag=selected[i];flags()}));
+function flags(){
+ const winner=tags.get(key(selected));
+ names.forEach((b,i)=>{press(b,selected.includes(i));b.classList.toggle('chosen',winner===i)});
+ const t=selected.slice().sort((a,b)=>a-b);
+ choices.forEach((b,i)=>{b.hidden=i>=selected.length;b.textContent=String(selected[i]??'');press(b,selected[i]===tag)});
+ if(selected.length!==3){
+  by('tagnote').textContent=say('あと'+(3-selected.length)+'個選んでください。','Choose '+(3-selected.length)+' more.');by('chi').textContent='χ = …';by('which').textContent=say('3個の名前が必要です。','Select three names.');return
+ }
+ const pair=t.filter(k=>k!==tag);
+ by('tagnote').textContent=say('印は '+winner+'。別の名前を選ぶと最初の選択が交代します。','Marked name '+winner+'. A new name replaces the earliest choice.');
+ by('chi').textContent='χ(f['+pair.join(',')+'; '+tag+']) = '+(tag===winner?'−2':'1');
+ by('which').textContent=tag===winner?say('タグと印が一致します。','The tag matches the marked name.'):say('タグと印が異なります。','The tag differs from the marked name.');
+}
+function view(){
+ document.documentElement.lang=en?'en':'ja';by('lang').textContent=en?'日本語':'English';
+ words.forEach(([e,j,u])=>e.textContent=say(j,u));document.title=document.querySelector('h1').textContent+' | Hikaru Nakashima';
+ diagram();calc();flags();
+}
+by('lang').onclick=()=>{en=!en;view()};view();
+</script><div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="colours.pdf">D7 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#D7">English guide</a></div></body></html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%275%27 fill=%27%23132f42%27/%3E%3Cpath fill=%27%23fff8e8%27 d=%27M5 5h10v10H5zM17 17h10v10H17z%27/%3E%3Cpath fill=%27%236cd2b3%27 d=%27M17 5h10v10H17z%27/%3E%3C/svg%3E"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11枚で、なぜ72倍で足りるのか</title>
+<style>
+:root{--ink:#153847;--dim:#43606c;--ocean:#006759;--warm:#a73f13;--paper:#f6f5ef;--rule:#c9d9d6;--mint:#e7f4ee;--rose:#fae9df;--sand:#f2f6f4}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.68 system-ui,"Yu Gothic",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1156px;margin:auto;padding:20px 28px 28px}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}header{letter-spacing:.12em;font-size:13px;font-weight:750;color:var(--ocean);border-bottom:1px solid var(--rule);padding-bottom:16px}nav,footer{letter-spacing:0}nav{gap:18px}footer{margin-top:24px;padding-top:18px;border-top:1px solid var(--rule);color:var(--dim);font-size:13px}a{color:var(--ocean);text-underline-offset:3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.5vw,40px);line-height:1.33;letter-spacing:-.02em}html:lang(en) h1{font-family:Georgia,serif}h2{font-size:19px;line-height:1.46}h3{font-size:16px}p,.hint{font-size:14px;color:var(--dim)}.lead{font-size:16px;max-width:58em;margin-top:11px}section{padding:24px;border:1px solid var(--rule);background:white;border-radius:13px;min-width:0}section + section{margin-top:18px}.hero{margin:25px 0 22px}.two{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:20px;align-items:start}.two section{margin:0}.control,select,input,button{min-height:40px;border:1px solid #91aba8;border-radius:8px;background:white;color:var(--ink);padding:7px 14px;font:600 14px/1.35 system-ui,"Yu Gothic",sans-serif;max-width:100%}button,select{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #1a77be;outline-offset:3px}button:hover{border-color:var(--ocean);background:var(--mint)}button.active,button[aria-pressed=true]{background:var(--ocean);border-color:var(--ocean);color:white}button:disabled{opacity:.48;cursor:default}button:disabled:hover{background:white}a,button{-webkit-tap-highlight-color:transparent}.strong{color:var(--ocean);font-weight:700}p+p{margin-top:11px}.minor{color:var(--dim);font-size:13px}.badge{display:inline-flex;background:var(--mint);color:var(--ocean);font-size:13px;font-weight:700;padding:3px 10px;border-radius:5px}.badge.alt{color:var(--warm);background:var(--rose)}.caption{font-size:13px;line-height:1.5;color:var(--dim);margin:10px 0 0}ul{padding-left:1.2em}.tail{margin-top:18px}.pack{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.touch{padding:5px 11px;min-height:35px}#lang{min-height:36px}.rule{border-top:1px solid var(--rule);padding-top:16px;margin-top:18px}.hint{margin-top:8px}.smallcaps{font-size:12px;letter-spacing:.08em;font-weight:700;color:var(--ocean)}.count{font-size:clamp(26px,3vw,37px);font-weight:700;line-height:1.2;letter-spacing:-.04em}.level{background:var(--sand);border-radius:10px;padding:14px 17px;margin-top:15px}.status{border-left:4px solid var(--ocean);padding:0 0 0 13px;margin-top:18px}.status.warning{border-left-color:var(--warm)}
+@media(max-width:850px){.two{grid-template-columns:1fr;gap:14px}main{padding:14px 18px 24px}section{padding:18px}}@media(max-width:480px){main{padding:10px 12px 22px}section{padding:14px}header{font-size:11px;letter-spacing:.04em}nav{gap:12px}.lead{font-size:14px}.hero{margin:19px 0}.smallcaps{font-size:11px}.touch{font-size:13px;padding:7px 8px}}
+@media print{body{background:white}main{padding:0}*{print-color-adjust:exact}section{break-inside:avoid}button,nav{display:none}h1{font-size:26px}}
+.factors{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.factors label{display:grid;grid-template-columns:1fr auto;font-size:14px;font-weight:700;align-items:center}.factors input{width:100%;grid-column:1/3;padding:0;border:0;accent-color:var(--ocean);margin:0}.factors output{font-size:21px}.sheets{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:center;gap:4px;margin:23px 0 10px}.side{display:grid;gap:23px}.tile{text-align:center;border-radius:7px;background:var(--mint);padding:9px 3px;color:var(--ocean);font-size:13px;font-weight:600}.tile.alt{background:var(--rose);color:var(--warm)}.tile b{display:block;font-size:23px;line-height:1.4}.swap{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}.bands{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:11px 0 15px}.band{border:1px solid var(--rule);border-radius:9px;padding:13px}.band strong{display:block;color:var(--ocean);margin-top:10px}.band small{font-size:14px;color:var(--dim)}.tracks{display:grid;gap:13px;margin:16px 0}.rbar{display:grid;grid-template-columns:119px minmax(0,1fr) 59px;gap:8px;align-items:center;line-height:1.3;font-size:14px}.rbar strong{text-align:right}.back{height:14px;border-radius:4px;background:#e6ece9;overflow:hidden}.back>span{display:block;height:100%;background:var(--ocean)}.rbar:first-child .back>span{background:#6e8184}.rule p{line-height:1.6}.sheets svg{width:100%;height:auto;display:block}.maths{font-family:Georgia,serif;font-size:20px;font-weight:500;letter-spacing:0}.witness{display:grid;gap:12px}.step{display:grid;grid-template-columns:39px 1fr;align-items:start;gap:6px}.step i{font:700 14px/36px system-ui;background:var(--ocean);color:white;text-align:center;border-radius:50%;height:36px;width:36px}.step b{font-size:21px}.aux{background:var(--sand);padding:13px 15px;border-radius:9px}.aux p{margin:0}.rowline{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px}@media(max-width:480px){.rbar{grid-template-columns:97px minmax(0,1fr) 52px;gap:6px;font-size:13px}.sheets{grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr)}.tile{font-size:11px}.step b{font-size:17px}.factors{gap:17px}.band{padding:9px}.band small{font-size:12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>HARD SQUARES　/　D12</span><nav><a href="half.pdf">PDF ↗</a><button id="lang">English</button></nav></header>
+<div class="hero">
+<h1 data-en="Why 72 works for eleven squares">11枚で、なぜ72倍で足りるのか</h1>
+<p class="lead" data-en="Separate even and odd labellings. This makes division by two possible while all coefficients stay integral.">ラベルの並びを偶数と奇数に分けると、係数を整数に保ったまま、必要な倍率を半分にできます。</p></div>
+<div class="two">
+<section><div class="smallcaps" data-en="01　/　AN INTEGER EXAMPLE">01　/　整数で試す</div>
+<h2 data-en="Two sheets, one word">一つの色の並びを二つに分ける</h2>
+<p class="minor" data-en="Set the sum x and difference y for an example word. If their parities differ, the lift fails.">例として一つの色の並びで、和 x と差 y を動かしてください。偶奇が違うと整数のまま二つには分けられません。</p>
+<div class="factors">
+<label><span data-en="Sum x">和 x</span><output id="vx">5</output><input aria-label="x" id="x" type="range" min="-9" max="9" value="5"></label>
+<label><span data-en="Difference y">差 y</span><output id="vy">3</output><input aria-label="y" id="y" type="range" min="-9" max="9" value="3"></label>
+</div>
+<div class="swap"><button id="stay" class="touch" data-en="Even slot map">偶置換</button><button id="swap" class="touch" data-en="Odd slot map">奇置換</button><button id="reset" class="touch" data-en="Reset">初期値</button></div>
+<div class="sheets">
+<div class="side"><div class="tile"><span data-en="Even · (x+y)/2">偶 · (x+y)/2</span><b id="a"></b></div><div class="tile alt"><span data-en="Odd · (x−y)/2">奇 · (x−y)/2</span><b id="b"></b></div></div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 176" fill="none" aria-hidden="true"><path id="ta" stroke="#006759" stroke-width="3" d="M0 41H72"/><path id="tb" stroke="#a73f13" stroke-width="3" d="M0 135H72"/></svg>
+<div class="side"><div class="tile"><span data-en="Even after">移動先の偶</span><b id="ea"></b></div><div class="tile alt"><span data-en="Odd after">移動先の奇</span><b id="eb"></b></div></div>
+</div>
+<div id="verdict" role="status"></div>
+<p class="caption" data-en="This example demonstrates the arithmetic. The actual certificate uses the data in the verification archive.">ここは計算の仕組みを試す例です。実際の証明には検証用アーカイブの整数データを使います。</p>
+</section>
+<section><div class="smallcaps" data-en="02　/　THE CERTIFIED CYCLE">02　/　実際の証明</div>
+<h2 data-en="From the walls to a multiplier">境界の消去から倍率へ</h2>
+<div class="witness">
+<div class="step"><i>1</i><div><b>37,620 / 37,620</b><p class="minor" data-en="Every initial pair has the same parity. The two sheets have integer coefficients.">初期係数の全ての組で偶奇が一致します。両方の係数が整数です。</p></div></div>
+<div class="step"><i>2</i><div><b>2,125 × 495 × 2</b><p class="minor" data-en="Both sheets on every wall and every word. All 2,103,750 totals vanish.">境界ごとに495通りの色と両方の偶奇を調べ、2,103,750個の合計が全てゼロになりました。</p></div></div>
+<div class="step"><i>3</i><div><b>6! ÷ 2 × 5 = 1,800</b><p class="minor" data-en="Six unused labels in the largest block can be ordered 720 ways. Half contribute to each sheet. The signed sum is five.">最大の色の組に残る6個のラベルは720通りに並びます。半数ずつの寄与に、符号付きの合計5を掛けます。</p></div></div>
+<div class="step"><i>4</i><div><b>7 × 1,800 − 87 × 144 = 72</b><p class="minor" data-en="Nine relabelled sums isolate a flag. Combining it with the old multiple gives 72.">ラベルを替えた9項の和を使い、必要な成分を取り出します。以前の144倍の結果と組み合わせると72倍になります。</p></div></div>
+</div>
+<div class="aux"><p class="minor" data-en="This proves that 72 suffices. D14 improves the bound to 36. The least multiplier is open.">ここでは72倍で十分です。D14は上界を36倍に改善します。最小の倍率は未解決です。</p></div>
+</section></div>
+<section><div class="smallcaps" data-en="03　/　WHAT REMAINS">03　/　残る候補</div>
+<h2 data-en="Which quotient types remain?">残った商群の型を見る</h2>
+<div class="rowline"><label for="bin" data-en="Filter by the exponent at two">2の部分の指数で絞り込む</label><select id="bin"><option value="0" data-en="All">全体</option><option>1</option><option>2</option><option>4</option><option>8</option><option>16</option></select></div>
+<div class="bands" role="status"><div class="band"><small data-en="Quotient types">商群の型</small><strong class="count" id="ty"></strong></div><div class="band"><small data-en="Invariant subgroups">不変部分群</small><strong class="count" id="sg"></strong></div></div>
+<div class="tracks">
+<div class="rbar"><span data-en="Before · D10">従来 · D10</span><div class="back"><span id="oldbar"></span></div><strong id="old"></strong></div>
+<div class="rbar"><span data-en="Now · D12">今回 · D12</span><div class="back"><span id="newbar"></span></div><strong id="now"></strong></div>
+</div>
+<p class="caption" id="outcome"></p></section>
+<footer><span>Hikaru Nakashima · 2026</span><span data-en="Article text and original figures · CC BY-SA 4.0">論文本文・自作図　CC BY-SA 4.0</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let en=false;
+const t=(ja,english)=>en?english:ja;
+const fmt=n=>n.toLocaleString('en-US');
+const words=Array.from(document.querySelectorAll('[data-en]')).map(e=>[e,e.textContent,e.dataset.en]);
+function language(){
+ document.documentElement.lang=en?'en':'ja';
+ $('lang').textContent=en?'日本語':'English';
+ for(const [e,ja,eng]of words)e.textContent=t(ja,eng);
+ document.title=document.querySelector('h1').textContent+' | Hikaru Nakashima';
+}
+const data=[[1,1,1],[2,66,147],[4,207,612],[8,456,1588],[16,804,3420]];
+let odd=true;
+function view(){
+ const x=Number($('x').value),y=Number($('y').value),a=(x+y)/2,b=(x-y)/2;
+ for(const [k,v] of Object.entries({vx:x,vy:y,a,b,ea:odd?b:a,eb:odd?a:b}))$(k).textContent=v;
+ $('ta').setAttribute('d',odd?'M0 41 L72 135':'M0 41 H72'); $('tb').setAttribute('d',odd?'M0 135 L72 41':'M0 135 H72');
+ $('swap').setAttribute('aria-pressed',odd);$('stay').setAttribute('aria-pressed',!odd);
+ const good=Number.isInteger(a);
+ $('verdict').className='status'+(good?'':' warning');
+ $('verdict').textContent=good?t('両方とも整数。移動後の和は '+x+'、差は '+(odd?-y:y)+' です。','Both are integers. The new sum is '+x+' and the new difference is '+(odd?-y:y)+'.'):t('偶奇が異なるため、半整数が残ります。どちらかを1だけ動かしてください。','Different parities give half-integers. Change either input by one.');
+ const e=Number($('bin').value),v=data.filter(k=>!e||k[0]===e),kept=v.filter(k=>k[0]<16),count=(s,i)=>12*s.reduce((z,w)=>z+w[i],0),old=count(v,1),now=count(kept,1);
+ $('ty').textContent=$('now').textContent=fmt(now);$('sg').textContent=fmt(count(kept,2));$('old').textContent=fmt(old);
+ $('oldbar').style.width='100%';$('newbar').style.width=(100*now/old)+'%';
+ $('outcome').textContent=t('棒の長さは選択範囲での商群の型の数です。今回、2の部分の指数が16の型を全て除外しました。残りのどれが実際の群かは未確定です。','The bars compare type counts for this selection. The new cycle excludes every row of binary exponent 16. Identifying the actual group remains open.');
+}
+$('x').oninput=$('y').oninput=$('bin').onchange=view;
+$('swap').onclick=()=>{odd=true;view()};$('stay').onclick=()=>{odd=false;view()};
+$('reset').onclick=()=>{$('x').value=5;$('y').value=3;odd=true;view()};
+$('lang').onclick=()=>{en=!en;language();view()};
+language();view();
+</script>
+<div class="hs-return" style="display:flex;flex-wrap:wrap;justify-content:center;gap:1.2em;clear:both;padding:18px 10px;font:14px/1.55 system-ui,sans-serif;background:#f2f6f5;color:#193c49"><a style="color:#135868" href="half.pdf">D12 · 論文 / Paper PDF</a><a style="color:#135868" href="../../CONTENTS.md">書誌 / Contents</a><a style="color:#135868" href="../../figures.html#D12">English guide</a></div></body></html>
